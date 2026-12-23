@@ -1,0 +1,62 @@
+AICompanion — подключение AI Brain v0.2.1
+========================================
+
+Перед установкой закрой Starbound и сделай копию папки мода AICompanion.
+
+1. Распакуй архив в папку:
+   D:\SteamLibrary\steamapps\common\Starbound\mods\AICompanion
+
+   Сохрани структуру каталогов. Новые файлы должны оказаться в:
+   AICompanion\npc\scripts\
+
+2. Открой:
+   AICompanion\npc\scripts\companion.lua
+
+   В самый конец файла, ПОСЛЕ всех существующих функций и обработчиков,
+   добавь только одну строку:
+
+   require "/npc/scripts/companion_ai_integration.lua"
+
+   Не вставляй её внутрь функции. Не удаляй и не заменяй существующие require.
+
+3. Сохрани файл. Другие файлы на этом этапе не меняй:
+   - companion.npctype;
+   - ai_companion.behavior;
+   - ai_companion_initiative.behavior;
+   - ai_companion_converse.behavior;
+   - companion_mining.lua и связанные mining behavior.
+
+ЧТО ДЕЛАЕТ ИНТЕГРАЦИОННЫЙ ФАЙЛ
+-----------------------------
+- Загружает пять новых модулей.
+- Оборачивает уже существующий extraInit(), затем инициализирует AI Brain.
+- Оборачивает уже существующий update(dt): сначала запускает старую логику NPC,
+  затем собирает контекст мира и обновляет мозг.
+- Оборачивает существующий handleInteract(args): старая память игрока обновляется
+  как раньше, а личность получает один сигнал о реальном взаимодействии.
+- Оборачивает существующий damage(args): сначала вызывает старый обработчик,
+  который остаётся владельцем per-player памяти и aggression, а затем передаёт
+  личности сигнал player_attacked только при подтверждённом уроне от игрока.
+- Не создаёт второй handleInteract() и не дублирует старые записи памяти игрока.
+
+ЧТО ПРОВЕРИТЬ В starbound.log
+-----------------------------
+Ожидаемые диагностические строки:
+
+[AICompanion][Brain] READY | version=0.2.1 | dominantTrait=...
+[AICompanion] AI BRAIN INTEGRATED | v0.2.1
+[AICompanion][Brain] INTENT | ...
+[AICompanion][Brain] NO_ACTION_ADAPTER | ...
+
+NO_ACTION_ADAPTER на этой стадии ожидаем: мозг выбрал намерение, но исполнитель
+для движения/атаки/диалога ещё не подключён. Это не означает, что само решение
+не сработало.
+
+ОТКАТ
+-----
+Удали из companion.lua одну строку:
+   require "/npc/scripts/companion_ai_integration.lua"
+
+После этого можешь удалить пять модулей AI Brain и companion_ai_integration.lua.
+Остальные файлы не меняй. Существующие storage.playersMemory и
+companionInventory эти модули не очищают.

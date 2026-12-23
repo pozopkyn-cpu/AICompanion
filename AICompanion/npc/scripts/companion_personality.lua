@@ -1,0 +1,160 @@
+-- AICompanion: persistent traits, mood and gradual character development
+-- Version: 0.2.1
+
+local Personality = {}
+local STORAGE_KEY = "aicPersonalityV1"
+
+local TRAITS = {
+  "curiosity", "sociability", "loyalty", "courage", "independence",
+  "patience", "caution", "generosity", "discipline"
+}
+
+local EVENT_EFFECTS = {
+  new_area_discovered = { curiosity = 0.45, independence = 0.08 },
+  unfamiliar_object_seen = { curiosity = 0.25 },
+  item_picked_up = { curiosity = 0.08, independence = 0.04 },
+  player_helped = { loyalty = 0.35, sociability = 0.18, generosity = 0.18 },
+  player_gifted = { loyalty = 0.18, generosity = 0.30 },
+  player_attacked = { caution = 0.25, sociability = -0.12 },
+  combat_survived = { courage = 0.20, caution = 0.08 },
+  retreated_from_danger = { caution = 0.22, patience = 0.05 },
+  task_completed = { discipline = 0.22, patience = 0.12 },
+  task_failed = { patience = 0.08, caution = 0.08 },
+  waited_for_player = { loyalty = 0.10, patience = 0.10 },
+  abandoned_by_player = { sociability = -0.08, independence = 0.08 },
+  player_interaction = { sociability = 0.08, loyalty = 0.04 },
+  protected_player = { loyalty = 0.25, courage = 0.12 },
+  discovered_safe_route = { curiosity = 0.08, caution = 0.06 },
+  goal_completed = { discipline = 0.05 },
+  goal_failed = { patience = 0.04 }
+}
+
+local function clamp(value, minimum, maximum)
+  value = tonumber(value) or 0
+  if value < minimum then return minimum end
+  if value > maximum then return maximum end
+  return value
+end
+
+local function getProfile()
+  if type(storage) ~= "table" then return nil end
+  if type(storage[STORAGE_KEY]) ~= "table" then
+    local traits, baseTraits = {}, {}
+    for _, name in ipairs(TRAITS) do
+      local value = type(math.random) == "function" and math.random(35, 65) or 50
+      traits[name], baseTraits[name] = value, value
+    end
+    storage[STORAGE_KEY] = {
+      version = 2,
+      traits = traits,
+      baseTraits = baseTraits,
+      experience = {},
+      mood = "neutral",
+      moodStrength = 0,
+      moodTime = 0,
+      eventsLearned = 0
+    }
+  end
+
+  local profile = storage[STORAGE_KEY]
+  profile.version = 2
+  if type(profile.traits) ~= "table" then profile.traits = {} end
+  if type(profile.baseTraits) ~= "table" then profile.baseTraits = {} end
+  if type(profile.experience) ~= "table" then profile.experience = {} end
+  for _, name in ipairs(TRAITS) do
+    if type(profile.traits[name]) ~= "number" then profile.traits[name] = 50 end
+    if type(profile.baseTraits[name]) ~= "number" then profile.baseTraits[name] = profile.traits[name] end
+    profile.traits[name] = clamp(profile.traits[name], 0, 100)
+  end
+  profile.mood = type(profile.mood) == "string" and profile.mood or "neutral"
+  profile.moodStrength = clamp(profile.moodStrength or 0, 0, 1)
+  profile.moodTime = math.max(0, tonumber(profile.moodTime) or 0)
+  profile.eventsLearned = math.max(0, tonumber(profile.eventsLearned) or 0)
+  return profile
+end
+
+function Personality.init()
+  return getProfile() ~= nil
+end
+
+function Personality.getTrait(name)
+  local profile = getProfile()
+  return profile and profile.traits[name] or 50
+end
+
+function Personality.getTraits()
+  local profile = getProfile()
+  local result = {}
+  if not profile then return result end
+  for _, name in ipairs(TRAITS) do result[name] = profile.traits[name] end
+  return result
+end
+
+function Personality.applyExperience(eventName, intensity)
+  local profile = getProfile()
+  local effects = EVENT_EFFECTS[eventName]
+  if not profile or type(effects) ~= "table" then return false end
+  intensity = clamp(intensity or 1, 0, 3)
+  if intensity == 0 then return true end
+
+  local count = (tonumber(profile.experience[eventName]) or 0) + 1
+  profile.experience[eventName] = count
+  profile.eventsLearned = profile.eventsLearned + 1
+  local diminishing = 1 / math.sqrt(1 + (count - 1) * 0.35)
+  for trait, change in pairs(effects) do
+    if profile.traits[trait] ~= nil then
+      profile.traits[trait] = clamp(profile.traits[trait] + change * intensity * diminishing, 0, 100)
+    end
+  end
+  return true
+end
+
+function Personality.setMood(mood, strength, duration)
+  local profile = getProfile()
+  if not profile then return false end
+  profile.mood = type(mood) == "string" and string.sub(mood, 1, 32) or "neutral"
+  profile.moodStrength = clamp(strength or 0.5, 0, 1)
+  profile.moodTime = math.max(0, tonumber(duration) or 30)
+  return true
+end
+
+function Personality.update(dt)
+  local profile = getProfile()
+  if not profile then return end
+  profile.moodTime = math.max(0, profile.moodTime - math.max(0, tonumber(dt) or 0))
+  if profile.moodTime <= 0 then
+    profile.mood = "neutral"
+    profile.moodStrength = 0
+  end
+end
+
+function Personality.getMood()
+  local profile = getProfile()
+  return profile and profile.mood or "neutral", profile and profile.moodStrength or 0
+end
+
+function Personality.getProfileSummary()
+  local profile = getProfile()
+  if not profile then return { available = false } end
+  local traits = Personality.getTraits()
+  local labels = {
+    curiosity = "curious", sociability = "sociable", loyalty = "loyal",
+    courage = "brave", independence = "independent", patience = "patient",
+    caution = "cautious", generosity = "generous", discipline = "disciplined"
+  }
+  local dominant, highest = "balanced", 55
+  for name, value in pairs(traits) do
+    if value > highest then highest, dominant = value, labels[name] or name end
+  end
+  return {
+    available = true,
+    traits = traits,
+    dominantTrait = dominant,
+    mood = profile.mood,
+    moodStrength = profile.moodStrength,
+    eventsLearned = profile.eventsLearned
+  }
+end
+
+CompanionPersonality = Personality
+return Personality

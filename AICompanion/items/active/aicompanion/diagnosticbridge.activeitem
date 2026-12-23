@@ -1,0 +1,20 @@
+{
+  "itemName" : "aicompanion_diagnosticbridge",
+  "price" : 0,
+  "maxStack" : 1,
+  "rarity" : "common",
+  "description" : "Temporary diagnostic tool for communicating with AICompanion through Starbound entity messages.",
+  "shortdescription" : "AICompanion Diagnostic Bridge",
+  "twoHanded" : true,
+  "category" : "Tool",
+  "itemTags" : ["tool"],
+  "inventoryIcon" : "/items/active/unsorted/oredetector/oredetectoricon.png",
+  "animation" : "/items/active/unsorted/oredetector/oredetector.animation",
+  "animationParts" : {
+    "detector" : "/items/active/unsorted/oredetector/oredetector.png",
+    "detectorfullbright" : "/items/active/unsorted/oredetector/oredetectorfullbright.png"
+  },
+  "animationCustom" : {},
+  "scripts" : ["/items/active/aicompanion/diagnosticbridge.lua"],
+  "scriptDelta" : 1
+}

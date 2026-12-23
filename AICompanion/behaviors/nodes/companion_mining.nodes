@@ -1,0 +1,20 @@
+{
+  "companionMiningMoveToTarget": {
+    "type": "action",
+    "name": "companionMiningMoveToTarget",
+    "title": "Move to mining target",
+    "properties": {},
+    "category": "AICompanion Mining",
+    "script": "/npc/scripts/companion_mining_actions.lua",
+    "output": {}
+  },
+  "companionMiningWaitForCompletion": {
+    "type": "action",
+    "name": "companionMiningWaitForCompletion",
+    "title": "Wait for mining completion",
+    "properties": {},
+    "category": "AICompanion Mining",
+    "script": "/npc/scripts/companion_mining_actions.lua",
+    "output": {}
+  }
+}

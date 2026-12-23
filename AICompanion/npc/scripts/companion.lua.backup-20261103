@@ -1,0 +1,465 @@
+function getRelationship(aggression)
+
+  aggression = aggression or 0
+
+  if aggression <= 0 then
+    return "friendly"
+  elseif aggression < 5 then
+    return "cautious"
+  elseif aggression < 15 then
+    return "angry"
+  else
+    return "hostile"
+  end
+
+end
+function extraInit()
+    storage.playersMemory = storage.playersMemory or {}
+  
+    sb.logInfo("[AICompanion] ===== PLAYER MEMORY LOADED =====")
+  
+    local playerCount = 0
+  
+    for playerId, memory in pairs(storage.playersMemory) do
+      playerCount = playerCount + 1
+  
+      local aggression = memory.aggression or 0
+      local relationship = getRelationship(aggression)
+      
+      sb.logInfo(
+        "[AICompanion] Player: " ..
+        tostring(memory.name) ..
+        " | Interactions: " ..
+        tostring(memory.interactions) ..
+        " | Memories: " ..
+        tostring(#memory.memories) ..
+        " | Aggression: " ..
+        tostring(aggression) ..
+        " | Relationship: " ..
+        relationship
+      )
+    end
+  
+    sb.logInfo(
+      "[AICompanion] Known players: " ..
+      playerCount
+    )
+  
+    sb.logInfo("[AICompanion] ===============================")
+  end
+  
+  
+  function handleInteract(args)
+    local playerId = args.sourceId
+  
+    local uniqueId = world.entityUniqueId(playerId)
+  
+    if uniqueId == nil then
+      uniqueId = tostring(playerId)
+    else
+      uniqueId = tostring(uniqueId)
+    end
+  
+  
+    -- ==========================================
+    -- ПЕРВАЯ ВСТРЕЧА
+    -- ==========================================
+  
+    if storage.playersMemory[uniqueId] == nil then
+  
+      storage.playersMemory[uniqueId] = {
+        name = world.entityName(playerId),
+        interactions = 0,
+        memories = {}
+      }
+  
+      sb.logInfo(
+        "[AICompanion] ===== FIRST MEETING ====="
+      )
+  
+      sb.logInfo(
+        "[AICompanion] Name: " ..
+        tostring(storage.playersMemory[uniqueId].name)
+      )
+  
+      sb.logInfo(
+        "[AICompanion] ID: " ..
+        uniqueId
+      )
+  
+      sb.logInfo(
+        "[AICompanion] This player is new to me."
+      )
+  
+      sb.logInfo(
+        "[AICompanion] ==========================="
+      )
+  
+    else
+  
+      -- ==========================================
+      -- ПОВТОРНАЯ ВСТРЕЧА
+      -- ==========================================
+  
+      sb.logInfo(
+        "[AICompanion] ===== KNOWN PLAYER ====="
+      )
+  
+      sb.logInfo(
+        "[AICompanion] Welcome back, " ..
+        tostring(storage.playersMemory[uniqueId].name)
+      )
+  
+      sb.logInfo(
+        "[AICompanion] Previous interactions: " ..
+        tostring(storage.playersMemory[uniqueId].interactions)
+      )
+  
+      sb.logInfo(
+        "[AICompanion] Previous memories: " ..
+        tostring(#storage.playersMemory[uniqueId].memories)
+      )
+  
+      sb.logInfo(
+        "[AICompanion] =========================="
+      )
+    end
+  
+  
+    local memory = storage.playersMemory[uniqueId]
+  
+    memory.interactions =
+      memory.interactions + 1
+  
+    memory.name = world.entityName(playerId)
+  
+  -- ==========================================
+-- ОПРЕДЕЛЯЕМ ОТНОШЕНИЕ К ИГРОКУ
+-- ==========================================
+
+local aggression = memory.aggression or 0
+local relationship = getRelationship(aggression)
+
+sb.logInfo(
+  "[AICompanion] ===== RELATIONSHIP REACTION ====="
+)
+
+sb.logInfo(
+  "[AICompanion] Player: " ..
+  tostring(memory.name)
+)
+
+sb.logInfo(
+  "[AICompanion] Aggression: " ..
+  tostring(aggression)
+)
+
+sb.logInfo(
+  "[AICompanion] Relationship: " ..
+  relationship
+)
+
+
+-- ==========================================
+-- РЕАКЦИЯ NPC
+-- ==========================================
+
+local reaction = ""
+
+if relationship == "friendly" then
+
+  reaction = "Я рад тебя видеть."
+
+elseif relationship == "cautious" then
+
+  reaction = "Я помню тебя. Но будь осторожнее."
+
+elseif relationship == "angry" then
+
+  reaction = "После того, что ты сделал, я тебе не доверяю."
+
+elseif relationship == "hostile" then
+
+  reaction = "Не подходи ко мне."
+
+end
+
+
+sb.logInfo(
+  "[AICompanion] Reaction: " ..
+  reaction
+)
+
+sb.logInfo(
+  "[AICompanion] ==================================="
+)
+    -- ==========================================
+    -- ВОСПОМИНАНИЕ О ВСТРЕЧЕ
+    -- ==========================================
+  
+    local meetingNumber = memory.interactions
+  
+    local newMemory = {
+      type = "interaction",
+      person = memory.name,
+      meeting = meetingNumber,
+  
+      text = memory.name ..
+        " поговорил со мной. Это встреча №" ..
+        tostring(meetingNumber) .. ".",
+  
+      importance = 1
+    }
+  
+  
+    table.insert(
+      memory.memories,
+      newMemory
+    )
+  
+  
+    -- ==========================================
+    -- ИТОГ
+    -- ==========================================
+  
+    sb.logInfo(
+      "[AICompanion] ===== PLAYER MEMORY ====="
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Name: " ..
+      tostring(memory.name)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Player ID: " ..
+      uniqueId
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Interactions: " ..
+      tostring(memory.interactions)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Memories: " ..
+      tostring(#memory.memories)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Meeting number: " ..
+      tostring(meetingNumber)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Last memory: " ..
+      newMemory.text
+    )
+  
+    sb.logInfo(
+      "[AICompanion] ==========================="
+    )
+  
+  
+    return nil
+  end
+  
+  
+  -- ==========================================
+  -- БОЕВОЕ СОБЫТИЕ
+  -- ==========================================
+  
+  local originalDamage = damage
+  
+  function damage(args)
+
+    -- ==========================================
+    -- СОХРАНЯЕМ ОБЫЧНУЮ ОБРАБОТКУ УРОНА
+    -- ==========================================
+  
+    originalDamage(args)
+  
+  
+    -- ==========================================
+    -- ПРОВЕРЯЕМ ИСТОЧНИК УРОНА
+    -- ==========================================
+  
+    local playerId = args.sourceId
+  
+    if playerId == nil then
+      return
+    end
+  
+    if not world.entityExists(playerId) then
+      return
+    end
+  
+    if world.entityType(playerId) ~= "player" then
+      return
+    end
+  
+  
+    -- ==========================================
+    -- ПОЛУЧАЕМ УНИКАЛЬНЫЙ ID ИГРОКА
+    -- ==========================================
+  
+    local uniqueId = world.entityUniqueId(playerId)
+  
+    if uniqueId == nil then
+      uniqueId = tostring(playerId)
+    else
+      uniqueId = tostring(uniqueId)
+    end
+  
+  
+    -- ==========================================
+    -- ЕСЛИ ИГРОК ЕЩЁ НЕ ЗНАКОМ
+    -- ==========================================
+  
+    if storage.playersMemory[uniqueId] == nil then
+  
+      storage.playersMemory[uniqueId] = {
+        name = world.entityName(playerId),
+        interactions = 0,
+        memories = {},
+        aggression = 0
+      }
+  
+      sb.logInfo(
+        "[AICompanion] ===== PLAYER FOUND IN COMBAT ====="
+      )
+  
+      sb.logInfo(
+        "[AICompanion] Name: " ..
+        tostring(storage.playersMemory[uniqueId].name)
+      )
+  
+      sb.logInfo(
+        "[AICompanion] This player was not known before."
+      )
+  
+      sb.logInfo(
+        "[AICompanion] =================================="
+      )
+    end
+  
+  
+    -- Получаем память игрока
+    local memory = storage.playersMemory[uniqueId]
+  
+    memory.name = world.entityName(playerId)
+  
+  
+    -- ==========================================
+    -- ПОЛУЧАЕМ ФАКТИЧЕСКИЙ УРОН
+    -- ==========================================
+  
+    local damageAmount = tonumber(args.damage) or 0
+  
+    local weapon = tostring(
+      args.sourceKind or "unknown"
+    )
+  
+  
+    -- ==========================================
+    -- НАКАПЛИВАЕМ ОБИДУ
+    -- ==========================================
+  
+    memory.aggression =
+      (memory.aggression or 0) + damageAmount
+  
+  
+    -- ==========================================
+    -- ОПРЕДЕЛЯЕМ ВАЖНОСТЬ СОБЫТИЯ
+    -- ==========================================
+  
+    local importance = 2
+  
+    if damageAmount >= 10 then
+      importance = 6
+    elseif damageAmount >= 5 then
+      importance = 4
+    end
+  
+  
+    -- ==========================================
+    -- СОЗДАЁМ ВОСПОМИНАНИЕ
+    -- ==========================================
+  
+    local damageMemory = {
+      type = "damage",
+  
+      person = memory.name,
+  
+      damage = damageAmount,
+  
+      weapon = weapon,
+  
+      importance = importance,
+  
+      text = memory.name ..
+        " причинил мне " ..
+        tostring(damageAmount) ..
+        " урона оружием " ..
+        weapon .. "."
+    }
+  
+  
+    table.insert(
+      memory.memories,
+      damageMemory
+    )
+  
+  
+    -- ==========================================
+    -- ВЫВОДИМ РЕЗУЛЬТАТ В ЛОГ
+    -- ==========================================
+  
+    sb.logInfo(
+      "[AICompanion] ===== DAMAGE MEMORY ====="
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Name: " ..
+      tostring(memory.name)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Player ID: " ..
+      uniqueId
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Damage: " ..
+      tostring(damageAmount)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Weapon: " ..
+      weapon
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Importance: " ..
+      tostring(importance)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Total aggression: " ..
+      tostring(memory.aggression)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Total memories: " ..
+      tostring(#memory.memories)
+    )
+  
+    sb.logInfo(
+      "[AICompanion] Memory: " ..
+      damageMemory.text
+    )
+  
+    sb.logInfo(
+      "[AICompanion] ==========================="
+    )
+  end

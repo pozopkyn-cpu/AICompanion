@@ -1,0 +1,1171 @@
+
+function getRelationship(aggression)
+
+  aggression = aggression or 0
+
+  if aggression <= 0 then
+    return "friendly"
+  elseif aggression < 5 then
+    return "cautious"
+  elseif aggression < 15 then
+    return "angry"
+  else
+    return "hostile"
+  end
+
+end
+
+-- ==========================================
+-- CONTEXTUAL DIALOGUE SYSTEM
+-- ==========================================
+
+function chooseDialogue(memory, relationship)
+
+  local dialogues = {}
+
+  -- Первая встреча
+  if memory.interactions == 1 and relationship == "friendly" then
+
+    dialogues = {
+      "Привет. Кажется, я тебя раньше не видел.",
+      "Здравствуй. Рад знакомству.",
+      "О, новый человек. Как тебя зовут?"
+    }
+
+  -- Повторные встречи
+  elseif relationship == "friendly" then
+
+    dialogues = {
+      "Опять ты. Уже начинаю привыкать.",
+      "Рад тебя видеть.",
+      "Хорошо, что ты заглянул.",
+      "Как твои дела?",
+      "Давно мы не разговаривали."
+    }
+
+  elseif relationship == "cautious" then
+
+    dialogues = {
+      "Я помню тебя. Но будь осторожнее.",
+      "Снова ты. Надеюсь, на этот раз без неприятностей.",
+      "Я пока не решил, можно ли тебе доверять."
+    }
+
+  elseif relationship == "angry" then
+
+    dialogues = {
+      "После того, что ты сделал, я тебе не доверяю.",
+      "Не думай, что я забыл случившееся.",
+      "Мне неприятно снова тебя видеть."
+    }
+
+  elseif relationship == "hostile" then
+
+    dialogues = {
+      "Не подходи ко мне.",
+      "Убирайся. Я не хочу тебя видеть.",
+      "Ещё один шаг — и пожалеешь."
+    }
+
+  end
+
+  if #dialogues == 0 then
+    return ""
+  end
+
+  -- Исключаем последнюю произнесённую реплику
+  local available = {}
+
+  for _, dialogue in ipairs(dialogues) do
+    if dialogue ~= memory.lastDialogue then
+      table.insert(available, dialogue)
+    end
+  end
+
+  if #available == 0 then
+    available = dialogues
+  end
+
+  local selected = available[math.random(#available)]
+
+  memory.lastDialogue = selected
+
+  return selected
+end
+
+-- ==========================================
+-- СОХРАНЕНИЕ ПРЕДПОЧТЕНИЙ ИГРОКА
+-- ==========================================
+
+function addPlayerPreference(memory, category, value, source, importance)
+
+  if not memory or type(value) ~= "string" then
+    return false
+  end
+
+  local allowedCategories = {
+    activities = true,
+    items = true,
+    dislikes = true
+  }
+
+  if not allowedCategories[category] then
+    return false
+  end
+
+  value = value:gsub("^%s+", ""):gsub("%s+$", "")
+
+  if value == "" then
+    return false
+  end
+
+  memory.facts = memory.facts or {}
+  memory.facts.preferences = memory.facts.preferences or {}
+
+  local preferences = memory.facts.preferences
+  preferences[category] = preferences[category] or {}
+
+  local list = preferences[category]
+
+  for _, preference in ipairs(list) do
+
+    if preference.value:lower() == value:lower() then
+
+      preference.source = source or preference.source
+      preference.importance = importance or preference.importance
+
+      sb.logInfo(
+        "[AICompanion] PREFERENCE UPDATED | " ..
+        category .. ": " .. value
+      )
+
+      return true
+    end
+
+  end
+
+  table.insert(list, {
+    value = value,
+    source = source or "unknown",
+    importance = importance or 1
+  })
+
+  sb.logInfo(
+    "[AICompanion] PREFERENCE SAVED | " ..
+    category .. ": " .. value
+  )
+
+  return true
+end
+
+-- ==========================================
+-- ИНИЦИАЛИЗАЦИЯ ПАМЯТИ NPC
+-- ==========================================
+
+-- ==========================================
+-- COMPANION INVENTORY
+-- ==========================================
+
+function initializeCompanionInventory()
+
+  storage.companionInventory =
+    storage.companionInventory or {}
+
+  local inventory = storage.companionInventory
+
+  inventory.slots = inventory.slots or {}
+  inventory.capacity = inventory.capacity or 20
+
+  sb.logInfo(
+    "[AICompanion] INVENTORY INITIALIZED | Slots: " ..
+    tostring(#inventory.slots) ..
+    "/" .. tostring(inventory.capacity)
+  )
+
+end
+
+
+function inventoryGetCount(itemName)
+
+  local inventory = storage.companionInventory
+  if not inventory then return 0 end
+
+  local total = 0
+
+  for _, item in ipairs(inventory.slots) do
+    if item.name == itemName then
+      total = total + (item.count or 1)
+    end
+  end
+
+  return total
+
+end
+
+
+function inventoryAddDescriptor(descriptor, amount)
+
+  if type(descriptor) == "string" then
+    descriptor = { name = descriptor, count = 1 }
+  end
+
+  if type(descriptor) ~= "table" or
+     type(descriptor.name) ~= "string" then
+    return false
+  end
+
+  amount = amount or descriptor.count or 1
+
+  if type(amount) ~= "number" or amount < 1 then
+    return false
+  end
+
+  amount = math.floor(amount)
+
+  local inventory = storage.companionInventory
+
+  if not inventory then
+    initializeCompanionInventory()
+    inventory = storage.companionInventory
+  end
+
+  local hasParameters =
+    type(descriptor.parameters) == "table" and
+    next(descriptor.parameters) ~= nil
+
+  -- Предметы без индивидуальных параметров можно складывать.
+  if not hasParameters then
+
+    for _, existing in ipairs(inventory.slots) do
+
+      local existingHasParameters =
+        type(existing.parameters) == "table" and
+        next(existing.parameters) ~= nil
+
+      if existing.name == descriptor.name and
+         not existingHasParameters then
+
+        existing.count = (existing.count or 1) + amount
+
+        sb.logInfo(
+          "[AICompanion] INVENTORY STACKED | " ..
+          descriptor.name .. " x" .. tostring(existing.count)
+        )
+
+        return true
+      end
+
+    end
+
+  end
+
+  if #inventory.slots >= inventory.capacity then
+    sb.logInfo("[AICompanion] INVENTORY FULL")
+    return false
+  end
+
+  -- Сохраняем все поля описания предмета.
+  local stored = {}
+
+  for key, value in pairs(descriptor) do
+    stored[key] = value
+  end
+
+  stored.count = amount
+
+  table.insert(inventory.slots, stored)
+
+  sb.logInfo(
+    "[AICompanion] ITEM ADDED | " ..
+    stored.name .. " x" .. tostring(amount)
+  )
+
+  return true
+
+end
+
+
+function inventoryAddItem(itemName, amount)
+
+  if type(itemName) ~= "string" or itemName == "" then
+    return false
+  end
+
+  amount = amount or 1
+
+  if type(amount) ~= "number" or amount < 1 then
+    return false
+  end
+
+  amount = math.floor(amount)
+
+  -- Создаём штатное описание предмета Starbound.
+  local descriptor = root.createItem(
+    { name = itemName, count = amount },
+    npc.level()
+  )
+
+  if not descriptor then
+    sb.logInfo(
+      "[AICompanion] ITEM CREATION FAILED | " .. itemName
+    )
+    return false
+  end
+
+  return inventoryAddDescriptor(descriptor, amount)
+
+end
+
+
+function inventoryRemoveItem(itemName, amount)
+
+  amount = amount or 1
+
+  if type(amount) ~= "number" or amount < 1 then
+    return false
+  end
+
+  amount = math.floor(amount)
+
+  local inventory = storage.companionInventory
+  if not inventory then return false end
+
+  if inventoryGetCount(itemName) < amount then
+    return false
+  end
+
+  for i = #inventory.slots, 1, -1 do
+
+    local item = inventory.slots[i]
+
+    if item.name == itemName then
+
+      local removed = math.min(item.count or 1, amount)
+
+      item.count = (item.count or 1) - removed
+      amount = amount - removed
+
+      if item.count <= 0 then
+        table.remove(inventory.slots, i)
+      end
+
+      if amount <= 0 then
+        return true
+      end
+
+    end
+
+  end
+
+  return true
+
+end
+
+
+function inventoryEquipItem(itemName, equipmentSlot)
+
+  local allowedSlots = {
+    primary = true,
+    alt = true,
+    head = true,
+    chest = true,
+    legs = true,
+    back = true
+  }
+
+  if not allowedSlots[equipmentSlot] then
+    return false
+  end
+
+  local inventory = storage.companionInventory
+  if not inventory then return false end
+
+  -- Находим конкретный экземпляр предмета.
+  local inventoryIndex = nil
+
+  for i, item in ipairs(inventory.slots) do
+    if item.name == itemName and (item.count or 1) > 0 then
+      inventoryIndex = i
+      break
+    end
+  end
+
+  if not inventoryIndex then
+    return false
+  end
+
+  -- Проверяем соответствие типа предмета слоту.
+  local expectedTypes = {
+    head = "headarmor",
+    chest = "chestarmor",
+    legs = "legsarmor",
+    back = "backarmor"
+  }
+
+  local expectedType = expectedTypes[equipmentSlot]
+
+  if expectedType and root.itemType(itemName) ~= expectedType then
+    sb.logInfo(
+      "[AICompanion] WRONG EQUIPMENT TYPE | " ..
+      itemName .. " -> " .. equipmentSlot
+    )
+    return false
+  end
+
+  -- Проверяем наличие штатной функции экипировки.
+  if type(setNpcItemSlot) ~= "function" then
+    sb.logInfo("[AICompanion] setNpcItemSlot UNAVAILABLE")
+    return false
+  end
+
+  local incoming = inventory.slots[inventoryIndex]
+
+  local descriptor = {}
+
+  for key, value in pairs(incoming) do
+    descriptor[key] = value
+  end
+
+  descriptor.count = 1
+
+  -- Получаем текущую экипировку.
+  local previous = npc.getItemSlot(equipmentSlot)
+
+  if type(previous) == "string" then
+    previous = {
+      name = previous,
+      count = 1
+    }
+  end
+
+  -- Сначала сохраняем старую экипировку.
+  -- Если места нет, ничего не меняем.
+  if previous and previous.name then
+
+    if not inventoryAddDescriptor(previous, 1) then
+      sb.logInfo("[AICompanion] CANNOT SWAP | INVENTORY FULL")
+      return false
+    end
+
+  end
+
+  -- Используем штатную функцию bmain.lua.
+  setNpcItemSlot(equipmentSlot, descriptor)
+
+  -- Убираем один экземпляр надетого предмета.
+  incoming.count = (incoming.count or 1) - 1
+
+  if incoming.count <= 0 then
+    table.remove(inventory.slots, inventoryIndex)
+  end
+
+  sb.logInfo(
+    "[AICompanion] ITEM EQUIPPED | " ..
+    itemName .. " -> " .. equipmentSlot
+  )
+
+  return true
+
+end
+
+function extraInit()
+
+  initializeCompanionInventory()
+
+
+  storage.playersMemory = storage.playersMemory or {}
+
+  local playerCount = 0
+
+  sb.logInfo("[AICompanion] ===== PLAYER MEMORY LOADED =====")
+
+  for playerId, memory in pairs(storage.playersMemory) do
+
+    playerCount = playerCount + 1
+
+    -- Совместимость со старыми сохранениями
+    memory.interactions = memory.interactions or 0
+    memory.memories = memory.memories or {}
+    memory.recentEvents = memory.recentEvents or {}
+    memory.facts = memory.facts or {}
+
+    -- Восстановление структуры наблюдений
+    memory.facts.observations =
+      memory.facts.observations or {}
+
+    memory.facts.observations.combatSourceKinds =
+      memory.facts.observations.combatSourceKinds or {}
+
+    -- Восстановление предпочтений
+    memory.facts.preferences =
+      memory.facts.preferences or {}
+
+    memory.aggression = memory.aggression or 0
+
+    sb.logInfo(
+      "[AICompanion] FACTS LOADED | Player: " ..
+      tostring(memory.name) ..
+      " | Name fact: " ..
+      tostring(memory.facts.playerName and memory.facts.playerName.value or "none")
+    )
+
+    local aggression = memory.aggression
+    local relationship = getRelationship(aggression)
+
+    sb.logInfo(
+      "[AICompanion] Player: " ..
+      tostring(memory.name) ..
+      " | Interactions: " ..
+      tostring(memory.interactions) ..
+      " | Memories: " ..
+      tostring(#memory.memories) ..
+      " | Aggression: " ..
+      tostring(aggression) ..
+      " | Relationship: " ..
+      relationship
+    )
+
+  end
+
+  sb.logInfo(
+    "[AICompanion] Known players: " ..
+    tostring(playerCount)
+  )
+
+  sb.logInfo("[AICompanion] ===============================")
+
+end
+
+-- ==========================================
+-- ОБРАБОТКА ВЗАИМОДЕЙСТВИЯ
+-- ==========================================
+
+function handleInteract(args)
+
+  storage.playersMemory = storage.playersMemory or {}
+
+  local playerId = args.sourceId
+
+  local uniqueId = world.entityUniqueId(playerId)
+
+  if uniqueId == nil then
+    uniqueId = tostring(playerId)
+  else
+    uniqueId = tostring(uniqueId)
+  end
+
+  -- ==========================================
+  -- ПЕРВАЯ ВСТРЕЧА
+  -- ==========================================
+
+  if storage.playersMemory[uniqueId] == nil then
+
+    storage.playersMemory[uniqueId] = {
+      name = world.entityName(playerId),
+      interactions = 0,
+      memories = {},
+      recentEvents = {},
+      aggression = 0
+    }
+
+    sb.logInfo("[AICompanion] ===== FIRST MEETING =====")
+
+    sb.logInfo(
+      "[AICompanion] Name: " ..
+      tostring(storage.playersMemory[uniqueId].name)
+    )
+
+    sb.logInfo(
+      "[AICompanion] ID: " ..
+      uniqueId
+    )
+
+    sb.logInfo(
+      "[AICompanion] This player is new to me."
+    )
+
+    sb.logInfo("[AICompanion] ===========================")
+
+  else
+
+    -- ==========================================
+    -- ПОВТОРНАЯ ВСТРЕЧА
+    -- ==========================================
+
+    sb.logInfo("[AICompanion] ===== KNOWN PLAYER =====")
+
+    sb.logInfo(
+      "[AICompanion] Welcome back, " ..
+      tostring(storage.playersMemory[uniqueId].name)
+    )
+
+    sb.logInfo(
+      "[AICompanion] Previous interactions: " ..
+      tostring(storage.playersMemory[uniqueId].interactions)
+    )
+
+    sb.logInfo(
+      "[AICompanion] Previous memories: " ..
+      tostring(#storage.playersMemory[uniqueId].memories)
+    )
+
+    sb.logInfo("[AICompanion] ==========================")
+
+  end
+
+  local memory = storage.playersMemory[uniqueId]
+
+  -- Восстанавливаем отсутствующие поля
+  memory.interactions = memory.interactions or 0
+  memory.memories = memory.memories or {}
+  memory.recentEvents = memory.recentEvents or {}
+  memory.aggression = memory.aggression or 0
+
+  memory.interactions = memory.interactions + 1
+
+  memory.name = world.entityName(playerId)
+
+  -- ==========================================
+  -- ДОЛГОСРОЧНЫЕ ФАКТЫ О ИГРОКЕ
+  -- ==========================================
+
+  memory.facts = memory.facts or {}
+
+  -- Запоминаем имя игрока как постоянный факт
+  memory.facts.playerName = {
+    value = memory.name,
+    source = "player_identity",
+    importance = 5
+  }
+
+  -- ==========================================
+  -- ПРЕДПОЧТЕНИЯ ИГРОКА
+  -- ==========================================
+
+  memory.facts.preferences =
+    memory.facts.preferences or {}
+
+  -- Любимые занятия
+  memory.facts.preferences.activities =
+    memory.facts.preferences.activities or {}
+
+  -- Предпочитаемые предметы
+  memory.facts.preferences.items =
+    memory.facts.preferences.items or {}
+
+  -- Нелюбимые занятия
+  memory.facts.preferences.dislikes =
+    memory.facts.preferences.dislikes or {}
+
+  sb.logInfo(
+    "[AICompanion] PREFERENCES READY | Player: " ..
+    tostring(memory.name) ..
+    " | Activities: " ..
+    tostring(#memory.facts.preferences.activities) ..
+    " | Items: " ..
+    tostring(#memory.facts.preferences.items) ..
+    " | Dislikes: " ..
+    tostring(#memory.facts.preferences.dislikes)
+  )
+
+  sb.logInfo(
+    "[AICompanion] LONG-TERM FACT SAVED | Player name: " ..
+    tostring(memory.facts.playerName.value)
+  )
+
+  -- ==========================================
+  -- ОПРЕДЕЛЯЕМ ОТНОШЕНИЕ К ИГРОКУ
+  -- ==========================================
+
+  local aggression = memory.aggression or 0
+  local relationship = getRelationship(aggression)
+
+  sb.logInfo("[AICompanion] ===== RELATIONSHIP REACTION =====")
+
+  sb.logInfo(
+    "[AICompanion] Player: " ..
+    tostring(memory.name)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Aggression: " ..
+    tostring(aggression)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Relationship: " ..
+    relationship
+  )
+
+  -- ==========================================
+  -- РЕАКЦИЯ NPC
+  -- ==========================================
+
+  local reaction = chooseDialogue(memory, relationship)
+
+  if reaction ~= "" then
+    npc.say(reaction, {}, {})
+  end
+
+  sb.logInfo(
+    "[AICompanion] Reaction: " ..
+    reaction
+  )
+
+  sb.logInfo("[AICompanion] ===================================")
+
+  -- ==========================================
+  -- СОХРАНЯЕМ СОДЕРЖАНИЕ ВСТРЕЧИ
+  -- ==========================================
+
+  local meetingNumber = memory.interactions
+
+  local newMemory = {
+    type = "interaction",
+    person = memory.name,
+    meeting = meetingNumber,
+
+    dialogue = reaction,
+
+    relationship = relationship,
+
+    text = memory.name ..
+      " пришёл ко мне. Во время встречи №" ..
+      tostring(meetingNumber) ..
+      " я сказал: " ..
+      tostring(reaction),
+
+    importance = 2
+  }
+
+  -- Кратковременная память: последние 10 событий
+  table.insert(memory.recentEvents, newMemory)
+
+  while #memory.recentEvents > 10 do
+    table.remove(memory.recentEvents, 1)
+  end
+
+  -- Долговременная история
+  table.insert(memory.memories, newMemory)
+
+  sb.logInfo("[AICompanion] ===== PLAYER MEMORY =====")
+
+  sb.logInfo(
+    "[AICompanion] Name: " ..
+    tostring(memory.name)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Player ID: " ..
+    uniqueId
+  )
+
+  sb.logInfo(
+    "[AICompanion] Interactions: " ..
+    tostring(memory.interactions)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Memories: " ..
+    tostring(#memory.memories)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Meeting number: " ..
+    tostring(meetingNumber)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Last memory: " ..
+    newMemory.text
+  )
+
+  sb.logInfo("[AICompanion] ===========================")
+
+  return nil
+
+end
+
+-- ==========================================
+-- БОЕВОЕ СОБЫТИЕ
+-- ==========================================
+
+local originalDamage = damage
+
+function damage(args)
+
+  -- ==========================================
+  -- СОХРАНЯЕМ ОБЫЧНУЮ ОБРАБОТКУ УРОНА
+  -- ==========================================
+
+  originalDamage(args)
+
+  -- ==========================================
+  -- ПРОВЕРЯЕМ ИСТОЧНИК УРОНА
+  -- ==========================================
+
+  local playerId = args.sourceId
+
+  if playerId == nil then
+    return
+  end
+
+  if not world.entityExists(playerId) then
+    return
+  end
+
+  if world.entityType(playerId) ~= "player" then
+    return
+  end
+
+  -- ==========================================
+  -- ПОЛУЧАЕМ УНИКАЛЬНЫЙ ID ИГРОКА
+  -- ==========================================
+
+  local uniqueId = world.entityUniqueId(playerId)
+
+  if uniqueId == nil then
+    uniqueId = tostring(playerId)
+  else
+    uniqueId = tostring(uniqueId)
+  end
+
+  -- ==========================================
+  -- ЕСЛИ ИГРОК ЕЩЁ НЕ ЗНАКОМ
+  -- ==========================================
+
+  storage.playersMemory = storage.playersMemory or {}
+
+  if storage.playersMemory[uniqueId] == nil then
+
+    storage.playersMemory[uniqueId] = {
+      name = world.entityName(playerId),
+      interactions = 0,
+      memories = {},
+      recentEvents = {},
+      aggression = 0
+    }
+
+    sb.logInfo("[AICompanion] ===== PLAYER FOUND IN COMBAT =====")
+
+    sb.logInfo(
+      "[AICompanion] Name: " ..
+      tostring(storage.playersMemory[uniqueId].name)
+    )
+
+    sb.logInfo(
+      "[AICompanion] This player was not known before."
+    )
+
+    sb.logInfo("[AICompanion] ==================================")
+
+  end
+
+  -- Получаем память игрока
+  local memory = storage.playersMemory[uniqueId]
+
+  memory.name = world.entityName(playerId)
+
+  -- ==========================================
+  -- ПОЛУЧАЕМ ФАКТИЧЕСКИЙ УРОН
+  -- ==========================================
+
+  local damageAmount = tonumber(args.damage) or 0
+
+  local weapon = tostring(
+    args.sourceKind or "unknown"
+  )
+
+  -- ==========================================
+  -- НАБЛЮДЕНИЯ ЗА ДЕЙСТВИЯМИ ИГРОКА
+  -- ==========================================
+
+  if weapon ~= "unknown" then
+
+    memory.facts = memory.facts or {}
+
+    memory.facts.observations =
+      memory.facts.observations or {}
+
+    memory.facts.observations.combatSourceKinds =
+      memory.facts.observations.combatSourceKinds or {}
+
+    local observations =
+      memory.facts.observations.combatSourceKinds
+
+    if observations[weapon] == nil then
+
+      observations[weapon] = {
+        value = weapon,
+        count = 0,
+        importance = 1
+      }
+
+    end
+
+    local observation = observations[weapon]
+
+    observation.count = observation.count + 1
+
+    if observation.count >= 5 then
+      observation.importance = 3
+    elseif observation.count >= 2 then
+      observation.importance = 2
+    end
+
+    sb.logInfo(
+      "[AICompanion] BEHAVIOR OBSERVED | Source: " ..
+      weapon ..
+      " | Count: " ..
+      tostring(observation.count) ..
+      " | Importance: " ..
+      tostring(observation.importance)
+    )
+
+  end
+
+  -- ==========================================
+  -- НАКАПЛИВАЕМ ОБИДУ
+  -- ==========================================
+
+  memory.aggression =
+    (memory.aggression or 0) + damageAmount
+
+  -- ==========================================
+  -- ОПРЕДЕЛЯЕМ ВАЖНОСТЬ СОБЫТИЯ
+  -- ==========================================
+
+  local importance = 2
+
+  if damageAmount >= 10 then
+    importance = 6
+  elseif damageAmount >= 5 then
+    importance = 4
+  end
+
+  -- ==========================================
+  -- СОЗДАЁМ ВОСПОМИНАНИЕ
+  -- ==========================================
+
+  local damageMemory = {
+    type = "damage",
+
+    person = memory.name,
+
+    damage = damageAmount,
+
+    weapon = weapon,
+
+    importance = importance,
+
+    text = memory.name ..
+      " причинил мне " ..
+      tostring(damageAmount) ..
+      " урона оружием " ..
+      weapon .. "."
+  }
+
+  table.insert(memory.recentEvents, damageMemory)
+
+  while #memory.recentEvents > 10 do
+    table.remove(memory.recentEvents, 1)
+  end
+
+  table.insert(memory.memories, damageMemory)
+
+  -- ==========================================
+  -- ВЫВОДИМ РЕЗУЛЬТАТ В ЛОГ
+  -- ==========================================
+
+  sb.logInfo("[AICompanion] ===== DAMAGE MEMORY =====")
+
+  sb.logInfo(
+    "[AICompanion] Name: " ..
+    tostring(memory.name)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Player ID: " ..
+    uniqueId
+  )
+
+  sb.logInfo(
+    "[AICompanion] Damage: " ..
+    tostring(damageAmount)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Weapon: " ..
+    weapon
+  )
+
+  sb.logInfo(
+    "[AICompanion] Importance: " ..
+    tostring(importance)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Total aggression: " ..
+    tostring(memory.aggression)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Total memories: " ..
+    tostring(#memory.memories)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Memory: " ..
+    damageMemory.text
+  )
+
+  sb.logInfo("[AICompanion] ===========================")
+
+end
+
+
+-- ==========================================
+-- COMPANION ITEM PICKUP
+-- ==========================================
+
+function inventoryCanAddDescriptor(descriptor)
+
+  if type(descriptor) ~= "table" or
+     type(descriptor.name) ~= "string" then
+    return false
+  end
+
+  local inventory = storage.companionInventory
+  if not inventory then return false end
+
+  local hasParameters =
+    type(descriptor.parameters) == "table" and
+    next(descriptor.parameters) ~= nil
+
+  if not hasParameters then
+
+    for _, existing in ipairs(inventory.slots) do
+
+      local existingHasParameters =
+        type(existing.parameters) == "table" and
+        next(existing.parameters) ~= nil
+
+      if existing.name == descriptor.name and
+         not existingHasParameters then
+        return true
+      end
+
+    end
+
+  end
+
+  return #inventory.slots < inventory.capacity
+
+end
+
+
+function companionPickupUpdate(dt)
+
+  self.companionPickupTimer =
+    (self.companionPickupTimer or 0) - dt
+
+  if self.companionPickupTimer > 0 then
+    return
+  end
+
+  -- Проверяем предметы два раза в секунду.
+  self.companionPickupTimer = 0.5
+
+  if type(world.itemDropQuery) ~= "function" or
+     type(world.itemDropItem) ~= "function" or
+     type(world.takeItemDrop) ~= "function" then
+    return
+  end
+
+  local position = mcontroller.position()
+
+  -- Ищем выпавшие предметы в радиусе трёх блоков.
+  local drops = world.itemDropQuery(position, 3)
+
+  if type(drops) ~= "table" then
+    return
+  end
+
+  for _, dropId in ipairs(drops) do
+
+    if world.entityExists(dropId) then
+
+      local descriptor = world.itemDropItem(dropId)
+
+      if descriptor and inventoryCanAddDescriptor(descriptor) then
+
+        local dropPosition = world.entityPosition(dropId)
+
+        -- Забираем предмет с визуальным перемещением к NPC.
+        local taken = world.takeItemDrop(dropId, entity.id())
+
+        if taken then
+
+          local added = inventoryAddDescriptor(
+            taken,
+            taken.count or 1
+          )
+
+          if not added then
+
+            -- Защита от потери предмета, если добавление не удалось.
+            world.spawnItem(
+              taken.name,
+              dropPosition,
+              taken.count or 1,
+              taken.parameters
+            )
+
+          else
+
+            sb.logInfo(
+              "[AICompanion] PICKED UP | " ..
+              taken.name .. " x" ..
+              tostring(taken.count or 1)
+            )
+
+          end
+
+        end
+
+      end
+
+    end
+
+  end
+
+end
+
+
+-- Подключаем подбор к штатному циклу NPC,
+-- не изменяя оригинальный bmain.lua.
+
+local companionOriginalExtraInit = extraInit
+
+function extraInit()
+
+  companionOriginalExtraInit()
+
+  if not self.companionPickupInstalled then
+
+    local originalUpdate = update
+
+    update = function(dt)
+
+      originalUpdate(dt)
+      companionPickupUpdate(dt)
+
+    end
+
+    self.companionPickupInstalled = true
+
+    sb.logInfo("[AICompanion] ITEM PICKUP SYSTEM INSTALLED")
+
+  end
+
+end

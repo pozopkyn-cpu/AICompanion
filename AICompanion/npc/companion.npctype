@@ -1,0 +1,28 @@
+{
+  "type": "ai_companion",
+  "baseType": "villager",
+  "persistent": true,
+  "scripts": [
+    "/npcs/bmain.lua",
+    "/npc/scripts/companion.lua"
+  ],
+  "scriptConfig": {
+    "behavior": "ai_companion"
+  },
+  "statusControllerSettings": {
+    "stats": {
+      "maxHealth": {
+        "baseValue": 100.0
+      },
+      "powerMultiplier": {
+        "baseValue": 0.5
+      },
+      "protection": {
+        "baseValue": 1.0
+      },
+      "healthRegen": {
+        "baseValue": 0.0
+      }
+    }
+  }
+}

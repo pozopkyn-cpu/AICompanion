@@ -1,0 +1,80 @@
+
+{
+  "name": "ai_companion_initiative",
+  "description": "Autonomous player greeting",
+  "scripts": [
+    "/scripts/behavior.lua",
+    "/scripts/actions/query.lua",
+    "/scripts/actions/math.lua",
+    "/scripts/actions/dialog.lua",
+    "/scripts/actions/movement.lua",
+    "/scripts/actions/entity.lua"
+  ],
+  "parameters": {},
+  "root": {
+    "title": "Initiative Cooldown",
+    "type": "decorator",
+    "name": "cooldown",
+    "parameters": {
+      "cooldown": {"value": 30},
+      "onFail": {"value": false},
+      "onSuccess": {"value": true}
+    },
+    "child": {
+      "title": "Initiative",
+      "type": "composite",
+      "name": "sequence",
+      "parameters": {},
+      "children": [
+        {
+          "title": "Find Player",
+          "type": "action",
+          "name": "queryEntity",
+          "parameters": {
+            "entityTypes": {"value": ["player"]},
+            "orderBy": {"value": "nearest"},
+            "position": {"key": "self"},
+            "range": {"value": 12},
+            "withoutEntity": {"key": "self"}
+          },
+          "output": {
+            "entity": "initiativePlayer"
+          }
+        },
+        {
+          "title": "Check Visibility",
+          "type": "action",
+          "name": "entityInSight",
+          "parameters": {
+            "entity": {"key": "initiativePlayer"}
+          }
+        },
+        {
+          "title": "Greeting Chance",
+          "type": "action",
+          "name": "chance",
+          "parameters": {
+            "chance": {"value": 0.25}
+          }
+        },
+        {
+          "title": "Face Player",
+          "type": "action",
+          "name": "faceEntity",
+          "parameters": {
+            "entity": {"key": "initiativePlayer"}
+          }
+        },
+        {
+          "title": "Autonomous Speech",
+          "type": "action",
+          "name": "runFunction",
+          "parameters": {
+            "func": {"value": "companionAutonomousSpeech"},
+            "script": {"value": "/npc/scripts/companion_ai.lua"}
+          }
+        }
+      ]
+    }
+  }
+}

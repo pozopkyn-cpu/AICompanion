@@ -1,0 +1,1222 @@
+
+function getRelationship(aggression)
+
+  aggression = aggression or 0
+
+  if aggression <= 0 then
+    return "friendly"
+  elseif aggression < 5 then
+    return "cautious"
+  elseif aggression < 15 then
+    return "angry"
+  else
+    return "hostile"
+  end
+
+end
+
+-- ==========================================
+-- CONTEXTUAL DIALOGUE SYSTEM
+-- ==========================================
+
+function chooseDialogue(memory, relationship)
+
+  local dialogues = {}
+
+  -- РџРµСЂРІР°СЏ РІСЃС‚СЂРµС‡Р°
+  if memory.interactions == 1 and relationship == "friendly" then
+
+    dialogues = {
+      "РџСЂРёРІРµС‚. РљР°Р¶РµС‚СЃСЏ, СЏ С‚РµР±СЏ СЂР°РЅСЊС€Рµ РЅРµ РІРёРґРµР».",
+      "Р—РґСЂР°РІСЃС‚РІСѓР№. Р Р°Рґ Р·РЅР°РєРѕРјСЃС‚РІСѓ.",
+      "Рћ, РЅРѕРІС‹Р№ С‡РµР»РѕРІРµРє. РљР°Рє С‚РµР±СЏ Р·РѕРІСѓС‚?"
+    }
+
+  -- РџРѕРІС‚РѕСЂРЅС‹Рµ РІСЃС‚СЂРµС‡Рё
+  elseif relationship == "friendly" then
+
+    dialogues = {
+      "РћРїСЏС‚СЊ С‚С‹. РЈР¶Рµ РЅР°С‡РёРЅР°СЋ РїСЂРёРІС‹РєР°С‚СЊ.",
+      "Р Р°Рґ С‚РµР±СЏ РІРёРґРµС‚СЊ.",
+      "РҐРѕСЂРѕС€Рѕ, С‡С‚Рѕ С‚С‹ Р·Р°РіР»СЏРЅСѓР».",
+      "РљР°Рє С‚РІРѕРё РґРµР»Р°?",
+      "Р”Р°РІРЅРѕ РјС‹ РЅРµ СЂР°Р·РіРѕРІР°СЂРёРІР°Р»Рё."
+    }
+
+  elseif relationship == "cautious" then
+
+    dialogues = {
+      "РЇ РїРѕРјРЅСЋ С‚РµР±СЏ. РќРѕ Р±СѓРґСЊ РѕСЃС‚РѕСЂРѕР¶РЅРµРµ.",
+      "РЎРЅРѕРІР° С‚С‹. РќР°РґРµСЋСЃСЊ, РЅР° СЌС‚РѕС‚ СЂР°Р· Р±РµР· РЅРµРїСЂРёСЏС‚РЅРѕСЃС‚РµР№.",
+      "РЇ РїРѕРєР° РЅРµ СЂРµС€РёР», РјРѕР¶РЅРѕ Р»Рё С‚РµР±Рµ РґРѕРІРµСЂСЏС‚СЊ."
+    }
+
+  elseif relationship == "angry" then
+
+    dialogues = {
+      "РџРѕСЃР»Рµ С‚РѕРіРѕ, С‡С‚Рѕ С‚С‹ СЃРґРµР»Р°Р», СЏ С‚РµР±Рµ РЅРµ РґРѕРІРµСЂСЏСЋ.",
+      "РќРµ РґСѓРјР°Р№, С‡С‚Рѕ СЏ Р·Р°Р±С‹Р» СЃР»СѓС‡РёРІС€РµРµСЃСЏ.",
+      "РњРЅРµ РЅРµРїСЂРёСЏС‚РЅРѕ СЃРЅРѕРІР° С‚РµР±СЏ РІРёРґРµС‚СЊ."
+    }
+
+  elseif relationship == "hostile" then
+
+    dialogues = {
+      "РќРµ РїРѕРґС…РѕРґРё РєРѕ РјРЅРµ.",
+      "РЈР±РёСЂР°Р№СЃСЏ. РЇ РЅРµ С…РѕС‡Сѓ С‚РµР±СЏ РІРёРґРµС‚СЊ.",
+      "Р•С‰С‘ РѕРґРёРЅ С€Р°Рі вЂ” Рё РїРѕР¶Р°Р»РµРµС€СЊ."
+    }
+
+  end
+
+  if #dialogues == 0 then
+    return ""
+  end
+
+  -- РСЃРєР»СЋС‡Р°РµРј РїРѕСЃР»РµРґРЅСЋСЋ РїСЂРѕРёР·РЅРµСЃС‘РЅРЅСѓСЋ СЂРµРїР»РёРєСѓ
+  local available = {}
+
+  for _, dialogue in ipairs(dialogues) do
+    if dialogue ~= memory.lastDialogue then
+      table.insert(available, dialogue)
+    end
+  end
+
+  if #available == 0 then
+    available = dialogues
+  end
+
+  local selected = available[math.random(#available)]
+
+  memory.lastDialogue = selected
+
+  return selected
+end
+
+-- ==========================================
+-- РЎРћРҐР РђРќР•РќРР• РџР Р•Р”РџРћР§РўР•РќРР™ РР“Р РћРљРђ
+-- ==========================================
+
+function addPlayerPreference(memory, category, value, source, importance)
+
+  if not memory or type(value) ~= "string" then
+    return false
+  end
+
+  local allowedCategories = {
+    activities = true,
+    items = true,
+    dislikes = true
+  }
+
+  if not allowedCategories[category] then
+    return false
+  end
+
+  value = value:gsub("^%s+", ""):gsub("%s+$", "")
+
+  if value == "" then
+    return false
+  end
+
+  memory.facts = memory.facts or {}
+  memory.facts.preferences = memory.facts.preferences or {}
+
+  local preferences = memory.facts.preferences
+  preferences[category] = preferences[category] or {}
+
+  local list = preferences[category]
+
+  for _, preference in ipairs(list) do
+
+    if preference.value:lower() == value:lower() then
+
+      preference.source = source or preference.source
+      preference.importance = importance or preference.importance
+
+      sb.logInfo(
+        "[AICompanion] PREFERENCE UPDATED | " ..
+        category .. ": " .. value
+      )
+
+      return true
+    end
+
+  end
+
+  table.insert(list, {
+    value = value,
+    source = source or "unknown",
+    importance = importance or 1
+  })
+
+  sb.logInfo(
+    "[AICompanion] PREFERENCE SAVED | " ..
+    category .. ": " .. value
+  )
+
+  return true
+end
+
+-- ==========================================
+-- РРќРР¦РРђР›РР—РђР¦РРЇ РџРђРњРЇРўР NPC
+-- ==========================================
+
+-- ==========================================
+-- COMPANION INVENTORY
+-- ==========================================
+
+function initializeCompanionInventory()
+
+  storage.companionInventory =
+    storage.companionInventory or {}
+
+  local inventory = storage.companionInventory
+
+  inventory.slots = inventory.slots or {}
+  inventory.capacity = inventory.capacity or 20
+
+  sb.logInfo(
+    "[AICompanion] INVENTORY INITIALIZED | Slots: " ..
+    tostring(#inventory.slots) ..
+    "/" .. tostring(inventory.capacity)
+  )
+
+end
+
+
+function inventoryGetCount(itemName)
+
+  local inventory = storage.companionInventory
+  if not inventory then return 0 end
+
+  local total = 0
+
+  for _, item in ipairs(inventory.slots) do
+    if item.name == itemName then
+      total = total + (item.count or 1)
+    end
+  end
+
+  return total
+
+end
+
+
+function inventoryAddDescriptor(descriptor, amount)
+
+  if type(descriptor) == "string" then
+    descriptor = { name = descriptor, count = 1 }
+  end
+
+  if type(descriptor) ~= "table" or
+     type(descriptor.name) ~= "string" then
+    return false
+  end
+
+  amount = amount or descriptor.count or 1
+
+  if type(amount) ~= "number" or amount < 1 then
+    return false
+  end
+
+  amount = math.floor(amount)
+
+  local inventory = storage.companionInventory
+
+  if not inventory then
+    initializeCompanionInventory()
+    inventory = storage.companionInventory
+  end
+
+  local hasParameters =
+    type(descriptor.parameters) == "table" and
+    next(descriptor.parameters) ~= nil
+
+  -- РџСЂРµРґРјРµС‚С‹ Р±РµР· РёРЅРґРёРІРёРґСѓР°Р»СЊРЅС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ РјРѕР¶РЅРѕ СЃРєР»Р°РґС‹РІР°С‚СЊ.
+  if not hasParameters then
+
+    for _, existing in ipairs(inventory.slots) do
+
+      local existingHasParameters =
+        type(existing.parameters) == "table" and
+        next(existing.parameters) ~= nil
+
+      if existing.name == descriptor.name and
+         not existingHasParameters then
+
+        existing.count = (existing.count or 1) + amount
+
+        sb.logInfo(
+          "[AICompanion] INVENTORY STACKED | " ..
+          descriptor.name .. " x" .. tostring(existing.count)
+        )
+
+        return true
+      end
+
+    end
+
+  end
+
+  if #inventory.slots >= inventory.capacity then
+    sb.logInfo("[AICompanion] INVENTORY FULL")
+    return false
+  end
+
+  -- РЎРѕС…СЂР°РЅСЏРµРј РІСЃРµ РїРѕР»СЏ РѕРїРёСЃР°РЅРёСЏ РїСЂРµРґРјРµС‚Р°.
+  local stored = {}
+
+  for key, value in pairs(descriptor) do
+    stored[key] = value
+  end
+
+  stored.count = amount
+
+  table.insert(inventory.slots, stored)
+
+  sb.logInfo(
+    "[AICompanion] ITEM ADDED | " ..
+    stored.name .. " x" .. tostring(amount)
+  )
+
+  return true
+
+end
+
+
+function inventoryAddItem(itemName, amount)
+
+  if type(itemName) ~= "string" or itemName == "" then
+    return false
+  end
+
+  amount = amount or 1
+
+  if type(amount) ~= "number" or amount < 1 then
+    return false
+  end
+
+  amount = math.floor(amount)
+
+  -- РЎРѕР·РґР°С‘Рј С€С‚Р°С‚РЅРѕРµ РѕРїРёСЃР°РЅРёРµ РїСЂРµРґРјРµС‚Р° Starbound.
+  local descriptor = root.createItem(
+    { name = itemName, count = amount },
+    npc.level()
+  )
+
+  if not descriptor then
+    sb.logInfo(
+      "[AICompanion] ITEM CREATION FAILED | " .. itemName
+    )
+    return false
+  end
+
+  return inventoryAddDescriptor(descriptor, amount)
+
+end
+
+
+function inventoryRemoveItem(itemName, amount)
+
+  amount = amount or 1
+
+  if type(amount) ~= "number" or amount < 1 then
+    return false
+  end
+
+  amount = math.floor(amount)
+
+  local inventory = storage.companionInventory
+  if not inventory then return false end
+
+  if inventoryGetCount(itemName) < amount then
+    return false
+  end
+
+  for i = #inventory.slots, 1, -1 do
+
+    local item = inventory.slots[i]
+
+    if item.name == itemName then
+
+      local removed = math.min(item.count or 1, amount)
+
+      item.count = (item.count or 1) - removed
+      amount = amount - removed
+
+      if item.count <= 0 then
+        table.remove(inventory.slots, i)
+      end
+
+      if amount <= 0 then
+        return true
+      end
+
+    end
+
+  end
+
+  return true
+
+end
+
+
+function inventoryEquipItem(itemName, equipmentSlot)
+
+  local allowedSlots = {
+    primary = true,
+    alt = true,
+    head = true,
+    chest = true,
+    legs = true,
+    back = true
+  }
+
+  if not allowedSlots[equipmentSlot] then
+    return false
+  end
+
+  local inventory = storage.companionInventory
+  if not inventory then return false end
+
+  -- РќР°С…РѕРґРёРј РєРѕРЅРєСЂРµС‚РЅС‹Р№ СЌРєР·РµРјРїР»СЏСЂ РїСЂРµРґРјРµС‚Р°.
+  local inventoryIndex = nil
+
+  for i, item in ipairs(inventory.slots) do
+    if item.name == itemName and (item.count or 1) > 0 then
+      inventoryIndex = i
+      break
+    end
+  end
+
+  if not inventoryIndex then
+    return false
+  end
+
+  -- РџСЂРѕРІРµСЂСЏРµРј СЃРѕРѕС‚РІРµС‚СЃС‚РІРёРµ С‚РёРїР° РїСЂРµРґРјРµС‚Р° СЃР»РѕС‚Сѓ.
+  local expectedTypes = {
+    head = "headarmor",
+    chest = "chestarmor",
+    legs = "legsarmor",
+    back = "backarmor"
+  }
+
+  local expectedType = expectedTypes[equipmentSlot]
+
+  if expectedType and root.itemType(itemName) ~= expectedType then
+    sb.logInfo(
+      "[AICompanion] WRONG EQUIPMENT TYPE | " ..
+      itemName .. " -> " .. equipmentSlot
+    )
+    return false
+  end
+
+  -- РџСЂРѕРІРµСЂСЏРµРј РЅР°Р»РёС‡РёРµ С€С‚Р°С‚РЅРѕР№ С„СѓРЅРєС†РёРё СЌРєРёРїРёСЂРѕРІРєРё.
+  if type(setNpcItemSlot) ~= "function" then
+    sb.logInfo("[AICompanion] setNpcItemSlot UNAVAILABLE")
+    return false
+  end
+
+  local incoming = inventory.slots[inventoryIndex]
+
+  local descriptor = {}
+
+  for key, value in pairs(incoming) do
+    descriptor[key] = value
+  end
+
+  descriptor.count = 1
+
+  -- РџРѕР»СѓС‡Р°РµРј С‚РµРєСѓС‰СѓСЋ СЌРєРёРїРёСЂРѕРІРєСѓ.
+  local previous = npc.getItemSlot(equipmentSlot)
+
+  if type(previous) == "string" then
+    previous = {
+      name = previous,
+      count = 1
+    }
+  end
+
+  -- РЎРЅР°С‡Р°Р»Р° СЃРѕС…СЂР°РЅСЏРµРј СЃС‚Р°СЂСѓСЋ СЌРєРёРїРёСЂРѕРІРєСѓ.
+  -- Р•СЃР»Рё РјРµСЃС‚Р° РЅРµС‚, РЅРёС‡РµРіРѕ РЅРµ РјРµРЅСЏРµРј.
+  if previous and previous.name then
+
+    if not inventoryAddDescriptor(previous, 1) then
+      sb.logInfo("[AICompanion] CANNOT SWAP | INVENTORY FULL")
+      return false
+    end
+
+  end
+
+  -- РСЃРїРѕР»СЊР·СѓРµРј С€С‚Р°С‚РЅСѓСЋ С„СѓРЅРєС†РёСЋ bmain.lua.
+  setNpcItemSlot(equipmentSlot, descriptor)
+
+  -- РЈР±РёСЂР°РµРј РѕРґРёРЅ СЌРєР·РµРјРїР»СЏСЂ РЅР°РґРµС‚РѕРіРѕ РїСЂРµРґРјРµС‚Р°.
+  incoming.count = (incoming.count or 1) - 1
+
+  if incoming.count <= 0 then
+    table.remove(inventory.slots, inventoryIndex)
+  end
+
+  sb.logInfo(
+    "[AICompanion] ITEM EQUIPPED | " ..
+    itemName .. " -> " .. equipmentSlot
+  )
+
+  return true
+
+end
+
+function extraInit()
+
+  initializeCompanionInventory()
+
+
+  storage.playersMemory = storage.playersMemory or {}
+
+  local playerCount = 0
+
+  sb.logInfo("[AICompanion] ===== PLAYER MEMORY LOADED =====")
+
+  for playerId, memory in pairs(storage.playersMemory) do
+
+    playerCount = playerCount + 1
+
+    -- РЎРѕРІРјРµСЃС‚РёРјРѕСЃС‚СЊ СЃРѕ СЃС‚Р°СЂС‹РјРё СЃРѕС…СЂР°РЅРµРЅРёСЏРјРё
+    memory.interactions = memory.interactions or 0
+    memory.memories = memory.memories or {}
+    memory.recentEvents = memory.recentEvents or {}
+    memory.facts = memory.facts or {}
+
+    -- Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ СЃС‚СЂСѓРєС‚СѓСЂС‹ РЅР°Р±Р»СЋРґРµРЅРёР№
+    memory.facts.observations =
+      memory.facts.observations or {}
+
+    memory.facts.observations.combatSourceKinds =
+      memory.facts.observations.combatSourceKinds or {}
+
+    -- Р’РѕСЃСЃС‚Р°РЅРѕРІР»РµРЅРёРµ РїСЂРµРґРїРѕС‡С‚РµРЅРёР№
+    memory.facts.preferences =
+      memory.facts.preferences or {}
+
+    memory.aggression = memory.aggression or 0
+
+    sb.logInfo(
+      "[AICompanion] FACTS LOADED | Player: " ..
+      tostring(memory.name) ..
+      " | Name fact: " ..
+      tostring(memory.facts.playerName and memory.facts.playerName.value or "none")
+    )
+
+    local aggression = memory.aggression
+    local relationship = getRelationship(aggression)
+
+    sb.logInfo(
+      "[AICompanion] Player: " ..
+      tostring(memory.name) ..
+      " | Interactions: " ..
+      tostring(memory.interactions) ..
+      " | Memories: " ..
+      tostring(#memory.memories) ..
+      " | Aggression: " ..
+      tostring(aggression) ..
+      " | Relationship: " ..
+      relationship
+    )
+
+  end
+
+  sb.logInfo(
+    "[AICompanion] Known players: " ..
+    tostring(playerCount)
+  )
+
+  sb.logInfo("[AICompanion] ===============================")
+
+end
+
+-- ==========================================
+-- РћР‘Р РђР‘РћРўРљРђ Р’Р—РђРРњРћР”Р•Р™РЎРўР’РРЇ
+-- ==========================================
+
+function handleInteract(args)
+
+  storage.playersMemory = storage.playersMemory or {}
+
+  local playerId = args.sourceId
+
+  local uniqueId = world.entityUniqueId(playerId)
+
+  if uniqueId == nil then
+    uniqueId = tostring(playerId)
+  else
+    uniqueId = tostring(uniqueId)
+  end
+
+  -- ==========================================
+  -- РџР•Р Р’РђРЇ Р’РЎРўР Р•Р§Рђ
+  -- ==========================================
+
+  if storage.playersMemory[uniqueId] == nil then
+
+    storage.playersMemory[uniqueId] = {
+      name = world.entityName(playerId),
+      interactions = 0,
+      memories = {},
+      recentEvents = {},
+      aggression = 0
+    }
+
+    sb.logInfo("[AICompanion] ===== FIRST MEETING =====")
+
+    sb.logInfo(
+      "[AICompanion] Name: " ..
+      tostring(storage.playersMemory[uniqueId].name)
+    )
+
+    sb.logInfo(
+      "[AICompanion] ID: " ..
+      uniqueId
+    )
+
+    sb.logInfo(
+      "[AICompanion] This player is new to me."
+    )
+
+    sb.logInfo("[AICompanion] ===========================")
+
+  else
+
+    -- ==========================================
+    -- РџРћР’РўРћР РќРђРЇ Р’РЎРўР Р•Р§Рђ
+    -- ==========================================
+
+    sb.logInfo("[AICompanion] ===== KNOWN PLAYER =====")
+
+    sb.logInfo(
+      "[AICompanion] Welcome back, " ..
+      tostring(storage.playersMemory[uniqueId].name)
+    )
+
+    sb.logInfo(
+      "[AICompanion] Previous interactions: " ..
+      tostring(storage.playersMemory[uniqueId].interactions)
+    )
+
+    sb.logInfo(
+      "[AICompanion] Previous memories: " ..
+      tostring(#storage.playersMemory[uniqueId].memories)
+    )
+
+    sb.logInfo("[AICompanion] ==========================")
+
+  end
+
+  local memory = storage.playersMemory[uniqueId]
+
+  -- Р’РѕСЃСЃС‚Р°РЅР°РІР»РёРІР°РµРј РѕС‚СЃСѓС‚СЃС‚РІСѓСЋС‰РёРµ РїРѕР»СЏ
+  memory.interactions = memory.interactions or 0
+  memory.memories = memory.memories or {}
+  memory.recentEvents = memory.recentEvents or {}
+  memory.aggression = memory.aggression or 0
+
+  memory.interactions = memory.interactions + 1
+
+  memory.name = world.entityName(playerId)
+
+  -- ==========================================
+  -- Р”РћР›Р“РћРЎР РћР§РќР«Р• Р¤РђРљРўР« Рћ РР“Р РћРљР•
+  -- ==========================================
+
+  memory.facts = memory.facts or {}
+
+  -- Р—Р°РїРѕРјРёРЅР°РµРј РёРјСЏ РёРіСЂРѕРєР° РєР°Рє РїРѕСЃС‚РѕСЏРЅРЅС‹Р№ С„Р°РєС‚
+  memory.facts.playerName = {
+    value = memory.name,
+    source = "player_identity",
+    importance = 5
+  }
+
+  -- ==========================================
+  -- РџР Р•Р”РџРћР§РўР•РќРРЇ РР“Р РћРљРђ
+  -- ==========================================
+
+  memory.facts.preferences =
+    memory.facts.preferences or {}
+
+  -- Р›СЋР±РёРјС‹Рµ Р·Р°РЅСЏС‚РёСЏ
+  memory.facts.preferences.activities =
+    memory.facts.preferences.activities or {}
+
+  -- РџСЂРµРґРїРѕС‡РёС‚Р°РµРјС‹Рµ РїСЂРµРґРјРµС‚С‹
+  memory.facts.preferences.items =
+    memory.facts.preferences.items or {}
+
+  -- РќРµР»СЋР±РёРјС‹Рµ Р·Р°РЅСЏС‚РёСЏ
+  memory.facts.preferences.dislikes =
+    memory.facts.preferences.dislikes or {}
+
+  sb.logInfo(
+    "[AICompanion] PREFERENCES READY | Player: " ..
+    tostring(memory.name) ..
+    " | Activities: " ..
+    tostring(#memory.facts.preferences.activities) ..
+    " | Items: " ..
+    tostring(#memory.facts.preferences.items) ..
+    " | Dislikes: " ..
+    tostring(#memory.facts.preferences.dislikes)
+  )
+
+  sb.logInfo(
+    "[AICompanion] LONG-TERM FACT SAVED | Player name: " ..
+    tostring(memory.facts.playerName.value)
+  )
+
+  -- ==========================================
+  -- РћРџР Р•Р”Р•Р›РЇР•Рњ РћРўРќРћРЁР•РќРР• Рљ РР“Р РћРљРЈ
+  -- ==========================================
+
+  local aggression = memory.aggression or 0
+  local relationship = getRelationship(aggression)
+
+  sb.logInfo("[AICompanion] ===== RELATIONSHIP REACTION =====")
+
+  sb.logInfo(
+    "[AICompanion] Player: " ..
+    tostring(memory.name)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Aggression: " ..
+    tostring(aggression)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Relationship: " ..
+    relationship
+  )
+
+  -- ==========================================
+  -- Р Р•РђРљР¦РРЇ NPC
+  -- ==========================================
+
+  local reaction = chooseDialogue(memory, relationship)
+
+  if reaction ~= "" then
+    npc.say(reaction, {}, {})
+  end
+
+  sb.logInfo(
+    "[AICompanion] Reaction: " ..
+    reaction
+  )
+
+  sb.logInfo("[AICompanion] ===================================")
+
+  -- ==========================================
+  -- РЎРћРҐР РђРќРЇР•Рњ РЎРћР”Р•Р Р–РђРќРР• Р’РЎРўР Р•Р§Р
+  -- ==========================================
+
+  local meetingNumber = memory.interactions
+
+  local newMemory = {
+    type = "interaction",
+    person = memory.name,
+    meeting = meetingNumber,
+
+    dialogue = reaction,
+
+    relationship = relationship,
+
+    text = memory.name ..
+      " РїСЂРёС€С‘Р» РєРѕ РјРЅРµ. Р’Рѕ РІСЂРµРјСЏ РІСЃС‚СЂРµС‡Рё в„–" ..
+      tostring(meetingNumber) ..
+      " СЏ СЃРєР°Р·Р°Р»: " ..
+      tostring(reaction),
+
+    importance = 2
+  }
+
+  -- РљСЂР°С‚РєРѕРІСЂРµРјРµРЅРЅР°СЏ РїР°РјСЏС‚СЊ: РїРѕСЃР»РµРґРЅРёРµ 10 СЃРѕР±С‹С‚РёР№
+  table.insert(memory.recentEvents, newMemory)
+
+  while #memory.recentEvents > 10 do
+    table.remove(memory.recentEvents, 1)
+  end
+
+  -- Р”РѕР»РіРѕРІСЂРµРјРµРЅРЅР°СЏ РёСЃС‚РѕСЂРёСЏ
+  table.insert(memory.memories, newMemory)
+
+  sb.logInfo("[AICompanion] ===== PLAYER MEMORY =====")
+
+  sb.logInfo(
+    "[AICompanion] Name: " ..
+    tostring(memory.name)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Player ID: " ..
+    uniqueId
+  )
+
+  sb.logInfo(
+    "[AICompanion] Interactions: " ..
+    tostring(memory.interactions)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Memories: " ..
+    tostring(#memory.memories)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Meeting number: " ..
+    tostring(meetingNumber)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Last memory: " ..
+    newMemory.text
+  )
+
+  sb.logInfo("[AICompanion] ===========================")
+
+  return nil
+
+end
+
+-- ==========================================
+-- Р‘РћР•Р’РћР• РЎРћР‘Р«РўРР•
+-- ==========================================
+
+local originalDamage = damage
+
+function damage(args)
+
+  -- ==========================================
+  -- РЎРћРҐР РђРќРЇР•Рњ РћР‘Р«Р§РќРЈР® РћР‘Р РђР‘РћРўРљРЈ РЈР РћРќРђ
+  -- ==========================================
+
+  originalDamage(args)
+
+  -- ==========================================
+  -- РџР РћР’Р•Р РЇР•Рњ РРЎРўРћР§РќРРљ РЈР РћРќРђ
+  -- ==========================================
+
+  local playerId = args.sourceId
+
+  if playerId == nil then
+    return
+  end
+
+  if not world.entityExists(playerId) then
+    return
+  end
+
+  if world.entityType(playerId) ~= "player" then
+    return
+  end
+
+  -- ==========================================
+  -- РџРћР›РЈР§РђР•Рњ РЈРќРРљРђР›Р¬РќР«Р™ ID РР“Р РћРљРђ
+  -- ==========================================
+
+  local uniqueId = world.entityUniqueId(playerId)
+
+  if uniqueId == nil then
+    uniqueId = tostring(playerId)
+  else
+    uniqueId = tostring(uniqueId)
+  end
+
+  -- ==========================================
+  -- Р•РЎР›Р РР“Р РћРљ Р•Р©РЃ РќР• Р—РќРђРљРћРњ
+  -- ==========================================
+
+  storage.playersMemory = storage.playersMemory or {}
+
+  if storage.playersMemory[uniqueId] == nil then
+
+    storage.playersMemory[uniqueId] = {
+      name = world.entityName(playerId),
+      interactions = 0,
+      memories = {},
+      recentEvents = {},
+      aggression = 0
+    }
+
+    sb.logInfo("[AICompanion] ===== PLAYER FOUND IN COMBAT =====")
+
+    sb.logInfo(
+      "[AICompanion] Name: " ..
+      tostring(storage.playersMemory[uniqueId].name)
+    )
+
+    sb.logInfo(
+      "[AICompanion] This player was not known before."
+    )
+
+    sb.logInfo("[AICompanion] ==================================")
+
+  end
+
+  -- РџРѕР»СѓС‡Р°РµРј РїР°РјСЏС‚СЊ РёРіСЂРѕРєР°
+  local memory = storage.playersMemory[uniqueId]
+
+  memory.name = world.entityName(playerId)
+
+  -- ==========================================
+  -- РџРћР›РЈР§РђР•Рњ Р¤РђРљРўРР§Р•РЎРљРР™ РЈР РћРќ
+  -- ==========================================
+
+  local damageAmount = tonumber(args.damage) or 0
+
+  local weapon = tostring(
+    args.sourceKind or "unknown"
+  )
+
+  -- ==========================================
+  -- РќРђР‘Р›Р®Р”Р•РќРРЇ Р—Рђ Р”Р•Р™РЎРўР’РРЇРњР РР“Р РћРљРђ
+  -- ==========================================
+
+  if weapon ~= "unknown" then
+
+    memory.facts = memory.facts or {}
+
+    memory.facts.observations =
+      memory.facts.observations or {}
+
+    memory.facts.observations.combatSourceKinds =
+      memory.facts.observations.combatSourceKinds or {}
+
+    local observations =
+      memory.facts.observations.combatSourceKinds
+
+    if observations[weapon] == nil then
+
+      observations[weapon] = {
+        value = weapon,
+        count = 0,
+        importance = 1
+      }
+
+    end
+
+    local observation = observations[weapon]
+
+    observation.count = observation.count + 1
+
+    if observation.count >= 5 then
+      observation.importance = 3
+    elseif observation.count >= 2 then
+      observation.importance = 2
+    end
+
+    sb.logInfo(
+      "[AICompanion] BEHAVIOR OBSERVED | Source: " ..
+      weapon ..
+      " | Count: " ..
+      tostring(observation.count) ..
+      " | Importance: " ..
+      tostring(observation.importance)
+    )
+
+  end
+
+  -- ==========================================
+  -- РќРђРљРђРџР›РР’РђР•Рњ РћР‘РР”РЈ
+  -- ==========================================
+
+  memory.aggression =
+    (memory.aggression or 0) + damageAmount
+
+  -- ==========================================
+  -- РћРџР Р•Р”Р•Р›РЇР•Рњ Р’РђР–РќРћРЎРўР¬ РЎРћР‘Р«РўРРЇ
+  -- ==========================================
+
+  local importance = 2
+
+  if damageAmount >= 10 then
+    importance = 6
+  elseif damageAmount >= 5 then
+    importance = 4
+  end
+
+  -- ==========================================
+  -- РЎРћР—Р”РђРЃРњ Р’РћРЎРџРћРњРРќРђРќРР•
+  -- ==========================================
+
+  local damageMemory = {
+    type = "damage",
+
+    person = memory.name,
+
+    damage = damageAmount,
+
+    weapon = weapon,
+
+    importance = importance,
+
+    text = memory.name ..
+      " РїСЂРёС‡РёРЅРёР» РјРЅРµ " ..
+      tostring(damageAmount) ..
+      " СѓСЂРѕРЅР° РѕСЂСѓР¶РёРµРј " ..
+      weapon .. "."
+  }
+
+  table.insert(memory.recentEvents, damageMemory)
+
+  while #memory.recentEvents > 10 do
+    table.remove(memory.recentEvents, 1)
+  end
+
+  table.insert(memory.memories, damageMemory)
+
+  -- ==========================================
+  -- Р’Р«Р’РћР”РРњ Р Р•Р—РЈР›Р¬РўРђРў Р’ Р›РћР“
+  -- ==========================================
+
+  sb.logInfo("[AICompanion] ===== DAMAGE MEMORY =====")
+
+  sb.logInfo(
+    "[AICompanion] Name: " ..
+    tostring(memory.name)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Player ID: " ..
+    uniqueId
+  )
+
+  sb.logInfo(
+    "[AICompanion] Damage: " ..
+    tostring(damageAmount)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Weapon: " ..
+    weapon
+  )
+
+  sb.logInfo(
+    "[AICompanion] Importance: " ..
+    tostring(importance)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Total aggression: " ..
+    tostring(memory.aggression)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Total memories: " ..
+    tostring(#memory.memories)
+  )
+
+  sb.logInfo(
+    "[AICompanion] Memory: " ..
+    damageMemory.text
+  )
+
+  sb.logInfo("[AICompanion] ===========================")
+
+end
+
+
+-- ==========================================
+-- COMPANION ITEM PICKUP
+-- ==========================================
+
+function inventoryCanAddDescriptor(descriptor)
+
+  if type(descriptor) ~= "table" or
+     type(descriptor.name) ~= "string" then
+    return false
+  end
+
+  local inventory = storage.companionInventory
+  if not inventory then return false end
+
+  local hasParameters =
+    type(descriptor.parameters) == "table" and
+    next(descriptor.parameters) ~= nil
+
+  -- РџРѕРІС‚РѕСЂСЏРµРј РїСЂР°РІРёР»Р° inventoryAddDescriptor:
+  -- РїСЂРµРґРјРµС‚ Р±РµР· РёРЅРґРёРІРёРґСѓР°Р»СЊРЅС‹С… РїР°СЂР°РјРµС‚СЂРѕРІ РјРѕР¶РЅРѕ СЃР»РѕР¶РёС‚СЊ
+  -- РІ СѓР¶Рµ СЃСѓС‰РµСЃС‚РІСѓСЋС‰РёР№ СЃР»РѕС‚ СЃ С‚Р°РєРёРј Р¶Рµ РїСЂРµРґРјРµС‚РѕРј.
+  if not hasParameters then
+    for _, existing in ipairs(inventory.slots) do
+
+      local existingHasParameters =
+        type(existing.parameters) == "table" and
+        next(existing.parameters) ~= nil
+
+      if existing.name == descriptor.name and
+         not existingHasParameters then
+        return true
+      end
+    end
+  end
+
+  local sameNameFound = false
+  local sameNameHasParameters = false
+
+  for _, existing in ipairs(inventory.slots) do
+    if existing.name == descriptor.name then
+      sameNameFound = true
+      sameNameHasParameters =
+        type(existing.parameters) == "table" and
+        next(existing.parameters) ~= nil
+      break
+    end
+  end
+
+  local hasFreeSlot = #inventory.slots < inventory.capacity
+
+  sb.logInfo(
+    "[AICompanion] PICKUP BLOCKED | item=" ..
+    descriptor.name ..
+    " | slots=" .. tostring(#inventory.slots) ..
+    "/" .. tostring(inventory.capacity) ..
+    " | incomingParameters=" .. tostring(hasParameters) ..
+    " | sameNameFound=" .. tostring(sameNameFound) ..
+    " | sameNameHasParameters=" .. tostring(sameNameHasParameters) ..
+    " | freeSlot=" .. tostring(hasFreeSlot)
+  )
+
+  return hasFreeSlot
+end
+
+
+function companionPickupUpdate(dt)
+
+  self.companionPickupTimer =
+    (self.companionPickupTimer or 0) - dt
+
+  if self.companionPickupTimer > 0 then
+    return
+  end
+
+  -- РџСЂРѕРІРµСЂСЏРµРј РїСЂРµРґРјРµС‚С‹ РґРІР° СЂР°Р·Р° РІ СЃРµРєСѓРЅРґСѓ.
+  self.companionPickupTimer = 0.5
+
+  if type(world.entityQuery) ~= "function" or
+     type(world.takeItemDrop) ~= "function" or
+     type(world.spawnItem) ~= "function" then
+    return
+  end
+
+  local position = mcontroller.position()
+
+  local drops = world.entityQuery(position, 3, {
+    includedTypes = {"itemdrop"}
+  })
+
+  if type(drops) ~= "table" then
+    return
+  end
+
+  self.companionPickupDiagTimer =
+    (self.companionPickupDiagTimer or 0) - dt
+
+  if self.companionPickupDiagTimer <= 0 then
+    self.companionPickupDiagTimer = 2
+    sb.logInfo(
+      "[AICompanion] PICKUP SCAN | drops=" ..
+      tostring(#drops)
+    )
+  end
+
+  for _, dropId in ipairs(drops) do
+
+    if world.entityExists(dropId) then
+
+      local dropPosition = world.entityPosition(dropId)
+        or position
+
+      -- РЁС‚Р°С‚РЅР°СЏ С„СѓРЅРєС†РёСЏ РїСЂРёРЅРёРјР°РµС‚ С‚РѕР»СЊРєРѕ dropId.
+      local taken = world.takeItemDrop(dropId)
+if type(taken) == "table" and
+         type(taken.name) == "string" then
+
+        local amount = tonumber(taken.count) or 1
+
+        if inventoryCanAddDescriptor(taken) then
+
+          local added = inventoryAddDescriptor(
+            taken,
+            amount
+          )
+
+          if added then
+            sb.logInfo(
+              "[AICompanion] PICKED UP | " ..
+              taken.name .. " x" .. tostring(amount)
+            )
+          else
+            -- Р•СЃР»Рё РґРѕР±Р°РІР»РµРЅРёРµ РЅРµРѕР¶РёРґР°РЅРЅРѕ РЅРµ СѓРґР°Р»РѕСЃСЊ,
+            -- РІРѕР·РІСЂР°С‰Р°РµРј РїСЂРµРґРјРµС‚ РІ РјРёСЂ.
+            world.spawnItem(
+              taken.name,
+              dropPosition,
+              amount,
+              taken.parameters
+            )
+
+            sb.logInfo(
+              "[AICompanion] PICKUP FAILED, ITEM RESTORED | " ..
+              taken.name
+            )
+          end
+
+        else
+          -- РРЅРІРµРЅС‚Р°СЂСЊ РЅРµ РјРѕР¶РµС‚ РїСЂРёРЅСЏС‚СЊ РїСЂРµРґРјРµС‚:
+          -- РІРѕР·РІСЂР°С‰Р°РµРј РµРіРѕ РЅР° РїСЂРµР¶РЅРµРµ РјРµСЃС‚Рѕ.
+          world.spawnItem(
+            taken.name,
+            dropPosition,
+            amount,
+            taken.parameters
+          )
+        end
+
+      end
+    end
+  end
+end
+
+
+-- РџРѕРґРєР»СЋС‡Р°РµРј РїРѕРґР±РѕСЂ Рє С€С‚Р°С‚РЅРѕРјСѓ С†РёРєР»Сѓ NPC.
+-- РСЃС…РѕРґРЅСѓСЋ extraInit СЃРѕС…СЂР°РЅСЏРµРј Рё РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ РІС‹Р·С‹РІР°РµРј.
+
+local companionOriginalExtraInit = extraInit
+
+function extraInit()
+
+  companionOriginalExtraInit()
+
+  if not self.companionPickupInstalled then
+
+    local originalUpdate = update
+
+    if type(originalUpdate) == "function" then
+
+      update = function(dt)
+        originalUpdate(dt)
+        companionPickupUpdate(dt)
+      end
+
+      self.companionPickupInstalled = true
+
+      sb.logInfo(
+        "[AICompanion] ITEM PICKUP SYSTEM INSTALLED"
+      )
+
+    else
+      sb.logInfo(
+        "[AICompanion] ERROR: ORIGINAL UPDATE NOT FOUND"
+      )
+    end
+  end
+end

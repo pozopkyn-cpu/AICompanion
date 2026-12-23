@@ -1,0 +1,30 @@
+{
+  "name": "ai_companion_mining",
+  "description": "Navigate to an assigned mining target and wait for mining completion",
+  "scripts": [
+    "/scripts/behavior.lua",
+    "/scripts/actions/movement.lua",
+    "/npc/scripts/companion_mining_actions.lua"
+  ],
+  "parameters": {},
+  "root": {
+    "title": "Companion Mining Task",
+    "type": "composite",
+    "name": "sequence",
+    "parameters": {},
+    "children": [
+      {
+        "title": "Move beside assigned block",
+        "type": "action",
+        "name": "companionMiningMoveToTarget",
+        "parameters": {}
+      },
+      {
+        "title": "Wait until block is mined or task is stopped",
+        "type": "action",
+        "name": "companionMiningWaitForCompletion",
+        "parameters": {}
+      }
+    ]
+  }
+}

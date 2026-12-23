@@ -1,0 +1,289 @@
+-- AICompanion: safe snapshot of nearby players and hostile creatures
+-- Version: 0.2.4
+-- Uses documented Starbound world/entity queries. No movement or combat actions here.
+
+local Context = {}
+local UPDATE_INTERVAL = 1.0
+local elapsed = 0
+local cachedContext = nil
+local diagnosticElapsed = 0
+local DIAGNOSTIC_INTERVAL = 5.0
+
+local function safeCall(owner, methodName, ...)
+  if type(owner) ~= "table" or type(owner[methodName]) ~= "function" then return nil end
+  local ok, result = pcall(owner[methodName], ...)
+  if ok then return result end
+  return nil
+end
+
+local function vectorDistance(a, b)
+  if type(world) == "table" and type(world.magnitude) == "function" then
+    local ok, value = pcall(world.magnitude, a, b)
+    if ok and type(value) == "number" then return value end
+  end
+  if type(a) == "table" and type(b) == "table" then
+    local dx = (tonumber(a[1]) or 0) - (tonumber(b[1]) or 0)
+    local dy = (tonumber(a[2]) or 0) - (tonumber(b[2]) or 0)
+    return math.sqrt(dx * dx + dy * dy)
+  end
+  return nil
+end
+
+local function healthRatio(entityId)
+  local health = safeCall(world, "entityHealth", entityId)
+  if type(health) ~= "table" then return 1 end
+  local current = tonumber(health[1])
+  local maximum = tonumber(health[2])
+  if not current or not maximum or maximum <= 0 then return 1 end
+  return math.max(0, math.min(1, current / maximum))
+end
+
+local function queryPlayers(center, radius)
+  if type(world) ~= "table" or type(world.playerQuery) ~= "function" then
+    return {}, false, "playerQuery_unavailable"
+  end
+  local ok, result = pcall(world.playerQuery, center, radius, { order = "nearest" })
+  if not ok then return {}, false, tostring(result) end
+  if type(result) ~= "table" then return {}, false, "playerQuery_non_table_result" end
+  return result, true, nil
+end
+
+local function playerIdentity(playerId)
+  local uniqueId = safeCall(world, "entityUniqueId", playerId)
+  if type(uniqueId) == "string" and uniqueId ~= "" then
+    -- Keep the raw key: current companion.lua already indexes storage.playersMemory by it.
+    return uniqueId, true
+  end
+  -- Current legacy handler falls back to tostring(playerId); same behavior, but marked session-only.
+  return tostring(playerId), false
+end
+
+local function findNearbyHostiles(center, radius, targetId)
+  local result = { count = 0, nearestDistance = nil, nearestId = nil }
+  local monsters = safeCall(world, "monsterQuery", center, radius, { order = "nearest" }) or {}
+  if type(monsters) ~= "table" then return result end
+
+  for _, monsterId in ipairs(monsters) do
+    local aggressive = safeCall(world, "entityAggressive", monsterId) == true
+    local canDamage = targetId ~= nil and safeCall(world, "entityCanDamage", monsterId, targetId) == true
+    if aggressive and canDamage then
+      local position = safeCall(world, "entityPosition", monsterId)
+      local distance = position and vectorDistance(center, position) or nil
+      result.count = result.count + 1
+      if distance and (result.nearestDistance == nil or distance < result.nearestDistance) then
+        result.nearestDistance = distance
+        result.nearestId = monsterId
+      end
+    end
+  end
+  return result
+end
+
+local function inventoryHasRoom()
+  if type(storage) ~= "table" or type(storage.companionInventory) ~= "table" then
+    return true -- inventory may be initialized later in the NPC init sequence
+  end
+  local inventory = storage.companionInventory
+  local slots = type(inventory.slots) == "table" and inventory.slots or {}
+  local used = 0
+  for _, descriptor in pairs(slots) do
+    if type(descriptor) == "table" and descriptor.name then used = used + 1 end
+  end
+  local capacity = math.max(0, tonumber(inventory.capacity) or 20)
+  return used < capacity
+end
+
+local function findUsefulItem(center, radius)
+  if not inventoryHasRoom() then return nil end
+  local drops = safeCall(world, "itemDropQuery", center, radius, { order = "nearest" }) or {}
+  if type(drops) ~= "table" then return nil end
+  for _, dropId in ipairs(drops) do
+    local descriptor = safeCall(world, "itemDropItem", dropId)
+    if type(descriptor) == "table" and type(descriptor.name) == "string" and descriptor.name ~= "" then
+      local position = safeCall(world, "entityPosition", dropId)
+      return {
+        entityId = dropId,
+        name = descriptor.name,
+        count = tonumber(descriptor.count) or 1,
+        position = position,
+        distance = position and vectorDistance(center, position) or nil
+      }
+    end
+  end
+  return nil
+end
+
+local function build(options, memory)
+  options = type(options) == "table" and options or {}
+  local selfId = safeCall(entity, "id")
+  local selfPosition = safeCall(entity, "position")
+  if selfId == nil or type(selfPosition) ~= "table" then
+    return {
+      threatLevel = 0,
+      healthRatio = 1,
+      playerVisible = false,
+      explorationAllowed = options.explorationAllowed ~= false,
+      activeTask = options.activeTask == true,
+      taskBlocked = options.taskBlocked == true,
+      usefulItemNearby = options.usefulItemNearby == true,
+      pointOfInterest = options.pointOfInterest == true,
+      sensorSelfAvailable = false,
+      sensorSelfId = selfId,
+      sensorPlayerQueryOk = false,
+      sensorPlayerQueryError = "self_entity_state_unavailable",
+      sensorPlayerCount = 0,
+      sensorVisiblePlayerCount = 0,
+      sensorNearestPlayerId = nil,
+      sensorNearestPlayerDistance = nil,
+      sensorNearestPlayerVisible = false,
+      sensorNearestPlayerIdentity = nil
+    }
+  end
+
+  local selfHealth = healthRatio(selfId)
+  local ownThreats = findNearbyHostiles(selfPosition, tonumber(options.threatRadius) or 14, selfId)
+  local nearbyItem = findUsefulItem(selfPosition, tonumber(options.itemRadius) or 8)
+  local threatLevel = math.min(1, ownThreats.count * 0.28)
+  if ownThreats.nearestDistance and ownThreats.nearestDistance < 5 then
+    threatLevel = math.max(threatLevel, 0.75)
+  end
+
+  local players, playerQueryOk, playerQueryError = queryPlayers(
+    selfPosition, tonumber(options.playerRadius) or 24
+  )
+  local nearest = nil
+  local visiblePlayerCount = 0
+  if type(players) == "table" then
+    for _, playerId in ipairs(players) do
+      local position = safeCall(world, "entityPosition", playerId)
+      local distance = position and vectorDistance(selfPosition, position) or nil
+      if position and distance then
+        local identity, stable = playerIdentity(playerId)
+        local displayName = safeCall(world, "entityName", playerId) or "Unknown player"
+        if memory and type(memory.observePlayer) == "function" then
+          memory.observePlayer(identity, displayName, playerId, stable)
+        end
+        local visible = safeCall(entity, "entityInSight", playerId) == true
+        if visible then visiblePlayerCount = visiblePlayerCount + 1 end
+        local candidate = {
+          id = playerId,
+          identity = identity,
+          identityStable = stable,
+          name = displayName,
+          position = position,
+          distance = distance,
+          visible = visible,
+          healthRatio = healthRatio(playerId)
+        }
+        if not nearest or distance < nearest.distance then nearest = candidate end
+      end
+    end
+  end
+
+  local playerNeedsHelp = false
+  local playerThreatCount = 0
+  if nearest then
+    local playerThreats = findNearbyHostiles(nearest.position, tonumber(options.playerThreatRadius) or 10, nearest.id)
+    playerThreatCount = playerThreats.count
+    playerNeedsHelp = nearest.healthRatio <= (tonumber(options.helpHealthThreshold) or 0.45) and playerThreatCount > 0
+  end
+
+  local playerTrust = 0
+  local playerRelationship = "unknown"
+  if nearest and memory and type(memory.getPlayer) == "function" then
+    local profile = memory.getPlayer(nearest.identity)
+    if type(profile) == "table" then
+      playerTrust = -(tonumber(profile.aggression) or 0)
+      playerRelationship = profile.relationship or "friendly"
+    end
+  end
+
+  return {
+    threatLevel = threatLevel,
+    hostileCount = ownThreats.count,
+    nearestHostileDistance = ownThreats.nearestDistance,
+    underAttack = ownThreats.nearestDistance ~= nil and ownThreats.nearestDistance <= 4.5,
+    healthRatio = selfHealth,
+    playerVisible = nearest ~= nil and nearest.visible,
+    playerId = nearest and nearest.id or nil,
+    playerIdentity = nearest and nearest.identity or nil,
+    playerName = nearest and nearest.name or nil,
+    playerDistance = nearest and nearest.distance or nil,
+    playerHealthRatio = nearest and nearest.healthRatio or nil,
+    playerNeedsHelp = playerNeedsHelp,
+    playerThreatCount = playerThreatCount,
+    playerTrust = playerTrust,
+    playerRelationship = playerRelationship,
+    playerNeedsCompany = options.playerNeedsCompany == true,
+    activeTask = options.activeTask == true,
+    taskBlocked = options.taskBlocked == true,
+    usefulItemNearby = nearbyItem ~= nil or options.usefulItemNearby == true,
+    nearbyItem = nearbyItem,
+    pointOfInterest = options.pointOfInterest == true,
+    explorationAllowed = options.explorationAllowed ~= false,
+    sensorSelfAvailable = true,
+    sensorSelfId = selfId,
+    sensorPlayerQueryOk = playerQueryOk,
+    sensorPlayerQueryError = playerQueryError,
+    sensorPlayerCount = #players,
+    sensorVisiblePlayerCount = visiblePlayerCount,
+    sensorNearestPlayerId = nearest and nearest.id or nil,
+    sensorNearestPlayerDistance = nearest and nearest.distance or nil,
+    sensorNearestPlayerVisible = nearest and nearest.visible or false,
+    sensorNearestPlayerIdentity = nearest and nearest.identity or nil
+  }
+end
+
+local function logSensorSnapshot(context)
+  if type(sb) ~= "table" or type(sb.logInfo) ~= "function" then return end
+  local function value(v, fallback)
+    if v == nil then return fallback or "none" end
+    return tostring(v)
+  end
+  local distance = type(context.sensorNearestPlayerDistance) == "number"
+    and string.format("%.2f", context.sensorNearestPlayerDistance) or "none"
+  sb.logInfo(string.format(
+    "[AICompanion][Sense] npcId=%s | selfAvailable=%s | playerQuery=%s | players=%s | visiblePlayers=%s | nearestId=%s | distance=%s | nearestVisible=%s | playerVisible=%s | identity=%s | relationship=%s | threat=%.2f | hostileCount=%s | playerNeedsHelp=%s",
+    value(context.sensorSelfId),
+    value(context.sensorSelfAvailable, "false"),
+    context.sensorPlayerQueryOk and "ok" or "failed",
+    value(context.sensorPlayerCount, "0"),
+    value(context.sensorVisiblePlayerCount, "0"),
+    value(context.sensorNearestPlayerId),
+    distance,
+    value(context.sensorNearestPlayerVisible, "false"),
+    value(context.playerVisible, "false"),
+    value(context.sensorNearestPlayerIdentity),
+    value(context.playerRelationship, "unknown"),
+    tonumber(context.threatLevel) or 0,
+    value(context.hostileCount, "0"),
+    value(context.playerNeedsHelp, "false")
+  ))
+  if context.sensorPlayerQueryError then
+    sb.logInfo("[AICompanion][Sense] playerQueryError | " .. string.sub(tostring(context.sensorPlayerQueryError), 1, 180))
+  end
+end
+
+function Context.update(dt, options, memory)
+  local step = math.max(0, tonumber(dt) or 0)
+  elapsed = elapsed + step
+  diagnosticElapsed = diagnosticElapsed + step
+  if cachedContext and elapsed < UPDATE_INTERVAL then return cachedContext end
+  elapsed = elapsed % UPDATE_INTERVAL
+  cachedContext = build(options, memory)
+  if diagnosticElapsed >= DIAGNOSTIC_INTERVAL then
+    diagnosticElapsed = diagnosticElapsed % DIAGNOSTIC_INTERVAL
+    logSensorSnapshot(cachedContext)
+  end
+  return cachedContext
+end
+
+function Context.buildNow(options, memory)
+  cachedContext = build(options, memory)
+  elapsed = 0
+  return cachedContext
+end
+
+Context.version = "0.2.4"
+CompanionAIContext = Context
+return Context

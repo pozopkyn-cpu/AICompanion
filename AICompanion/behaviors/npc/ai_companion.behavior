@@ -1,0 +1,104 @@
+{
+  "name": "ai_companion",
+  "description": "",
+  "scripts": [],
+  "parameters": {
+    "play": true
+  },
+  "root": {
+    "title": "Villager",
+    "type": "composite",
+    "name": "dynamic",
+    "parameters": {},
+    "children": [
+      {
+        "title": "Retaliatory Combat (vanilla hostile tracking)",
+        "type": "composite",
+        "name": "selector",
+        "parameters": {},
+        "children": [
+          {
+            "title": "Track and fight the aggressor",
+            "type": "composite",
+            "name": "parallel",
+            "parameters": {
+              "fail": {
+                "value": 1
+              },
+              "success": {
+                "value": -1
+              }
+            },
+            "children": [
+              {
+                "title": "Track only attackers",
+                "type": "module",
+                "name": "hostiletracking",
+                "parameters": {
+                  "queryRange": {
+                    "value": 0.1
+                  },
+                  "trackingRange": {
+                    "value": 50
+                  }
+                }
+              },
+              {
+                "title": "Use vanilla NPC combat",
+                "type": "module",
+                "name": "npccombat",
+                "parameters": {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "AI Companion Mining / Navigate to assigned block",
+        "type": "module",
+        "name": "ai_companion_mining",
+        "parameters": {}
+      },
+      {
+        "title": "Tenant Baseline Behavior",
+        "type": "module",
+        "name": "Tenant Baseline Behavior",
+        "parameters": {}
+      },
+      {
+        "title": null,
+        "type": "module",
+        "name": "flee",
+        "parameters": {}
+      },
+      {
+        "title": "accuse",
+        "type": "module",
+        "name": "accuse",
+        "parameters": {}
+      },
+      {
+        "title": "AI Companion Initiative",
+        "type": "module",
+        "name": "ai_companion_initiative",
+        "parameters": {}
+      },
+      {
+        "title": null,
+        "type": "module",
+        "name": "ai_companion_converse",
+        "parameters": {}
+      },
+      {
+        "title": "NPC Idle",
+        "type": "module",
+        "name": "NPC Idle",
+        "parameters": {
+          "play": {
+            "value": "<play>"
+          }
+        }
+      }
+    ]
+  }
+}
