@@ -1,5 +1,5 @@
 -- AICompanion: persistent traits, mood and gradual character development
--- Version: 0.2.1
+-- Version: 0.3.0
 
 local Personality = {}
 local STORAGE_KEY = "aicPersonalityV1"
