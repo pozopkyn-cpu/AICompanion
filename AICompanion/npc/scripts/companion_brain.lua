@@ -1,5 +1,5 @@
 -- AICompanion: central autonomous decision coordinator
--- Version: 0.2.4
+-- Version: 0.3.0
 -- The brain chooses and tracks goals; concrete game actions are delegated to adapters.
 
 local Brain = {}
@@ -147,15 +147,16 @@ function Brain.init(memoryModule, personalityModule, goalsModule)
   state.elapsed = 0
   state.lastDispatchIntent = nil
   state.decisionDiagnosticElapsed = 0
+  state.nextDispatchAt = 0
   state.initialized = goals ~= nil and type(goals.evaluate) == "function"
 
   if state.initialized then
-    recordEvent("brain_initialized", { version = "0.2.4" }, 1)
+    recordEvent("brain_initialized", { version = "0.3.0" }, 1)
   end
 
   if personality and type(personality.getProfileSummary) == "function" then
     local profile = personality.getProfileSummary()
-    logInfo("READY | version=0.2.4 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
+    logInfo("READY | version=0.3.0 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
   end
   return state.initialized
 end
@@ -374,6 +375,6 @@ function Brain.update(dt, context, actions)
   return decision
 end
 
-Brain.version = "0.2.4"
+Brain.version = "0.3.0"
 CompanionBrain = Brain
 return Brain
