@@ -1,5 +1,5 @@
 -- AICompanion: persistent traits, mood and gradual character development
--- Version: 0.2.1
+-- Version: 0.3.0
 
 local Personality = {}
 local STORAGE_KEY = "aicPersonalityV1"
@@ -27,6 +27,23 @@ local EVENT_EFFECTS = {
   discovered_safe_route = { curiosity = 0.08, caution = 0.06 },
   goal_completed = { discipline = 0.05 },
   goal_failed = { patience = 0.04 }
+}
+
+-- Short-lived emotional responses. Traits remain long-term; mood changes decay
+-- through Personality.update() and never permanently overwrite the trait profile.
+local MOOD_EFFECTS = {
+  new_area_discovered = { mood = "curious", duration = 35 },
+  unfamiliar_object_seen = { mood = "curious", duration = 20 },
+  player_helped = { mood = "grateful", duration = 45 },
+  player_gifted = { mood = "happy", duration = 45 },
+  player_attacked = { mood = "wary", duration = 50 },
+  combat_survived = { mood = "confident", duration = 30 },
+  retreated_from_danger = { mood = "wary", duration = 25 },
+  task_completed = { mood = "satisfied", duration = 30 },
+  task_failed = { mood = "frustrated", duration = 25 },
+  abandoned_by_player = { mood = "lonely", duration = 45 },
+  protected_player = { mood = "proud", duration = 40 },
+  discovered_safe_route = { mood = "confident", duration = 25 }
 }
 
 local function clamp(value, minimum, maximum)
@@ -105,6 +122,13 @@ function Personality.applyExperience(eventName, intensity)
     if profile.traits[trait] ~= nil then
       profile.traits[trait] = clamp(profile.traits[trait] + change * intensity * diminishing, 0, 100)
     end
+  end
+
+  local moodEffect = MOOD_EFFECTS[eventName]
+  if moodEffect then
+    profile.mood = moodEffect.mood
+    profile.moodStrength = clamp(0.30 + intensity * 0.18, 0.25, 0.9)
+    profile.moodTime = moodEffect.duration
   end
   return true
 end

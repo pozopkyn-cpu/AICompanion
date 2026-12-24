@@ -1,5 +1,9 @@
--- AICompanion integration hook for AI Brain v0.2.3
+-- AICompanion integration hook for AI Brain v0.3.0
 -- Load this file at the VERY END of companion.lua, after existing callbacks are defined.
+--
+-- companion.lua installs its legacy update wrapper inside extraInit().
+-- Install the AI wrapper only AFTER that function has completed, otherwise the
+-- legacy wrapper would overwrite the brain's update loop.
 
 require "/npc/scripts/companion_memory.lua"
 require "/npc/scripts/companion_personality.lua"
@@ -16,28 +20,50 @@ local aicContext = CompanionAIContext
 local aicActions = CompanionAIActions
 
 local previousExtraInit = extraInit
+local aiUpdateInstalled = false
+
+local function installAIUpdate()
+  if aiUpdateInstalled then return true end
+
+  -- Capture the FINAL callback, including the legacy equipment, combat,
+  -- pickup, mining and world-interface update chain.
+  local previousUpdate = update
+  if type(previousUpdate) ~= "function" then
+    if type(sb) == "table" and type(sb.logInfo) == "function" then
+      sb.logInfo("[AICompanion][Integration] ERROR | update callback unavailable")
+    end
+    return false
+  end
+
+  update = function(dt)
+    previousUpdate(dt)
+
+    local context = aicContext.update(dt, { itemRadius = 3.0 }, aicMemory)
+    aicBrain.update(dt, context)
+    aicActions.update(dt, context)
+  end
+
+  aiUpdateInstalled = true
+  if type(sb) == "table" and type(sb.logInfo) == "function" then
+    sb.logInfo("[AICompanion][Integration] UPDATE CHAIN INSTALLED | legacy+brain")
+  end
+  return true
+end
+
 function extraInit()
+  -- First allow companion.lua to install all of its existing systems.
   if type(previousExtraInit) == "function" then
     previousExtraInit()
   end
+
+  -- Then initialize the autonomous layer and its verified action adapters.
   aicBrain.init(aicMemory, aicPersonality, aicGoals)
   aicActions.install(aicBrain)
+  installAIUpdate()
+
   if type(sb) == "table" and type(sb.logInfo) == "function" then
-    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.2.3")
+    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.3.0")
   end
-end
-
-local previousUpdate = update
-function update(dt)
-  if type(previousUpdate) == "function" then
-    previousUpdate(dt)
-  end
-
-  -- Match the radius of the existing legacy pickup routine. The brain must not
-  -- select a pickup target that the current pickup system cannot reach.
-  local context = aicContext.update(dt, { itemRadius = 3.0 }, aicMemory)
-  aicBrain.update(dt, context)
-  aicActions.update(dt, context)
 end
 
 local function safeWorldCall(methodName, ...)
@@ -47,8 +73,8 @@ local function safeWorldCall(methodName, ...)
   return nil
 end
 
--- Existing per-player memory remains authoritative; the brain stores a separate
--- autobiographical event without incrementing legacy interaction counters again.
+-- Preserve the legacy interaction handler, then add an autobiographical entry
+-- to the same player profile. The legacy handler remains the source of counters.
 local previousHandleInteract = handleInteract
 function handleInteract(args)
   local result
@@ -58,17 +84,17 @@ function handleInteract(args)
 
   if type(args) == "table" and args.sourceId ~= nil then
     local uniqueId = safeWorldCall("entityUniqueId", args.sourceId)
-    local playerName = safeWorldCall("entityName", args.sourceId)
-    aicBrain.reportEvent("player_interaction", {
-      playerIdentity = uniqueId or tostring(args.sourceId),
-      playerName = playerName or "Unknown player"
-    }, 1, 0.5)
+    local identity = uniqueId or tostring(args.sourceId)
+    local playerName = safeWorldCall("entityName", args.sourceId) or "Unknown player"
+    aicBrain.rememberPlayerInteraction(identity, "interacted", {
+      playerName = playerName
+    }, 0, uniqueId ~= nil)
   end
   return result
 end
 
--- The legacy damage handler updates the relationship/aggression record. The brain
--- only receives a second, global learning signal after confirmed player damage.
+-- The legacy damage handler already increases this player's aggression by the
+-- confirmed damage amount. Record the event without applying aggression twice.
 local previousDamage = damage
 function damage(args)
   local result
@@ -81,13 +107,13 @@ function damage(args)
     local damageAmount = tonumber(args.damage) or 0
     if sourceType == "player" and damageAmount > 0 then
       local uniqueId = safeWorldCall("entityUniqueId", args.sourceId)
+      local identity = uniqueId or tostring(args.sourceId)
       local playerName = safeWorldCall("entityName", args.sourceId) or "Unknown player"
-      aicBrain.reportEvent("player_attacked", {
-        playerIdentity = uniqueId or tostring(args.sourceId),
+      aicBrain.rememberPlayerInteraction(identity, "attacked_companion", {
         playerName = playerName,
         damage = damageAmount,
         sourceKind = tostring(args.sourceKind or "unknown")
-      }, 3, 1)
+      }, 0, uniqueId ~= nil)
     end
   end
   return result

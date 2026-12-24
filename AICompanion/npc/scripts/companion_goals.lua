@@ -1,5 +1,5 @@
 -- AICompanion: autonomous desire and goal selection
--- Version: 0.2.1
+-- Version: 0.3.0
 -- This module selects intentions only. It never directly moves, attacks or mines.
 
 local Goals = {}
@@ -168,7 +168,28 @@ function Goals.evaluate(context, personality, memory)
 
   addCandidate(candidates, "idle", 10 + patience * 0.08, "no_higher_priority_goal", 0)
 
+  -- A temporary mood biases choices without overriding urgent survival decisions.
+  local mood, moodStrength = "neutral", 0
+  if personality and type(personality.getMood) == "function" then
+    mood, moodStrength = personality.getMood()
+  end
+  local moodWeight = clamp(moodStrength, 0, 1)
   for _, candidate in ipairs(candidates) do
+    if mood == "curious" and (candidate.intent == "explore" or candidate.intent == "investigate") then
+      candidate.score = candidate.score + 9 * moodWeight
+    elseif (mood == "happy" or mood == "grateful" or mood == "lonely")
+      and (candidate.intent == "socialize" or candidate.intent == "stay_near_player") then
+      candidate.score = candidate.score + 8 * moodWeight
+    elseif mood == "wary" and (candidate.intent == "keep_distance" or candidate.intent == "evade_threat") then
+      candidate.score = candidate.score + 8 * moodWeight
+    elseif (mood == "confident" or mood == "proud")
+      and (candidate.intent == "defend" or candidate.intent == "assist_player") then
+      candidate.score = candidate.score + 6 * moodWeight
+    elseif mood == "frustrated" and candidate.intent == "rethink_task" then
+      candidate.score = candidate.score + 7 * moodWeight
+    elseif mood == "satisfied" and candidate.intent == "idle" then
+      candidate.score = candidate.score + 3 * moodWeight
+    end
     candidate.score = candidate.score - recentOutcomePenalty(memory, candidate.intent)
   end
 
