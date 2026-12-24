@@ -18,7 +18,9 @@ local state = {
   goalStartedAt = 0,
   elapsed = 0,
   lastDispatchIntent = nil,
-  decisionDiagnosticElapsed = 0
+  decisionDiagnosticElapsed = 0,
+  nextDispatchAt = 0,
+  dispatchRetryDelay = 3.0
 }
 
 local function currentNpcId(context)
@@ -81,8 +83,9 @@ local function dispatchGoal(decision, context)
       confirmed = false
     }
     -- Leave this unset so a later adapter registration can start this same intent.
-    state.lastDispatchIntent = nil
-    logInfo("NO_ACTION_ADAPTER | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | intention selected, execution not connected")
+    state.lastDispatchIntent = intent
+    state.nextDispatchAt = state.elapsed + 5.0
+    logInfo("NO_ACTION_ADAPTER | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | intention selected, execution not connected; retry in 5s")
     return false
   end
 
@@ -92,6 +95,7 @@ local function dispatchGoal(decision, context)
   state.currentGoalStarted = true
   state.goalStartedAt = state.elapsed
   state.lastDispatchIntent = intent
+  state.nextDispatchAt = 0
 
   local accepted, detail = safeCall(callback, decision, context or {})
   -- An adapter can complete the goal synchronously from inside its callback.
@@ -104,9 +108,11 @@ local function dispatchGoal(decision, context)
       intent = intent,
       status = "adapter_rejected",
       detail = tostring(detail or "adapter_rejected"),
-      confirmed = false
+      confirmed = false,
+      retryAt = state.elapsed + state.dispatchRetryDelay
     }
-    logInfo("ACTION_ADAPTER_REJECTED | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | " .. tostring(detail))
+    state.nextDispatchAt = state.elapsed + state.dispatchRetryDelay
+    logInfo("ACTION_ADAPTER_REJECTED | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | " .. tostring(detail) .. " | retryIn=" .. tostring(state.dispatchRetryDelay))
     return false
   end
 
@@ -158,6 +164,7 @@ function Brain.setActions(actions)
   registeredActions = {}
   registeredCancels = {}
   state.lastDispatchIntent = nil
+  state.nextDispatchAt = 0
   if type(actions) ~= "table" then return true end
   for intent, entry in pairs(actions) do
     if type(intent) == "string" then
@@ -178,6 +185,7 @@ function Brain.registerAction(intent, callback, cancelCallback)
   if type(cancelCallback) == "function" then registeredCancels[intent] = cancelCallback end
   if not state.currentGoalStarted and state.lastDecision and state.lastDecision.intent == intent then
     state.lastDispatchIntent = nil
+    state.nextDispatchAt = 0
   end
   return true
 end
@@ -355,7 +363,10 @@ function Brain.update(dt, context, actions)
     -- An adapter may be registered after the intent was first selected.
     -- Retry only when an adapter now exists and no action is running.
     if not state.currentGoalStarted and type(registeredActions[decision.intent]) == "function"
-      and state.lastDispatchIntent ~= decision.intent then
+      and (state.lastDispatchIntent ~= decision.intent or state.elapsed >= state.nextDispatchAt) then
+      dispatchGoal(decision, context)
+    elseif not state.currentGoalStarted and state.lastDispatchIntent == decision.intent
+      and state.elapsed >= state.nextDispatchAt then
       dispatchGoal(decision, context)
     end
   end
