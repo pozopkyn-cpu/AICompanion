@@ -1,5 +1,5 @@
 -- AICompanion: safe snapshot of nearby players and hostile creatures
--- Version: 0.2.4
+-- Version: 0.3.0
 -- Uses documented Starbound world/entity queries. No movement or combat actions here.
 
 local Context = {}
@@ -291,6 +291,6 @@ function Context.buildNow(options, memory)
   return cachedContext
 end
 
-Context.version = "0.2.4"
+Context.version = "0.3.0"
 CompanionAIContext = Context
 return Context
