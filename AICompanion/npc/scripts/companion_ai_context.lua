@@ -152,6 +152,7 @@ local function build(options, memory)
     selfPosition, tonumber(options.playerRadius) or 24
   )
   local nearest = nil
+  local nearestVisible = nil
   local visiblePlayerCount = 0
   if type(players) == "table" then
     for _, playerId in ipairs(players) do
@@ -176,9 +177,15 @@ local function build(options, memory)
           healthRatio = healthRatio(playerId)
         }
         if not nearest or distance < nearest.distance then nearest = candidate end
+        -- Prefer the closest visible player. A nearer player behind a wall must
+        -- not hide another player the companion can actually see and approach.
+        if visible and (not nearestVisible or distance < nearestVisible.distance) then
+          nearestVisible = candidate
+        end
       end
     end
   end
+  nearest = nearestVisible or nearest
 
   local playerNeedsHelp = false
   local playerThreatCount = 0
