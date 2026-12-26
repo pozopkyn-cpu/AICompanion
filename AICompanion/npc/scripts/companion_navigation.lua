@@ -18,6 +18,11 @@ function Navigation.begin(intent, position, metadata)
   if type(intent) ~= "string" or not validPosition(position) then
     return false, "invalid_navigation_request"
   end
+  -- A replacement request may supersede a cancelled path. The old behavior
+  -- coroutine will ignore its stale request id when it eventually returns.
+  if activeRequest and activeRequest.cancelRequested then
+    activeRequest = nil
+  end
   if activeRequest then
     return false, "navigation_busy"
   end
