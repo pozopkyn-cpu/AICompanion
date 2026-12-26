@@ -83,7 +83,29 @@ local function getAimedPlant(tile)
   for _, plantId in ipairs(ids) do
     local spacesOk, spaces = pcall(world.objectSpaces, plantId)
     if spacesOk and type(spaces) == "table" and #spaces > 0 then
-      return plantId
+      local origin
+      if type(world.entityPosition) == "function" then
+        local positionOk, position = pcall(world.entityPosition, plantId)
+        if positionOk and type(position) == "table" and
+           type(position[1]) == "number" and type(position[2]) == "number" then
+          origin = position
+        end
+      end
+
+      -- objectSpaces can be absolute world cells or local offsets from origin.
+      -- A nearby plant is selected only if the cursor tile belongs to it.
+      for _, space in ipairs(spaces) do
+        if type(space) == "table" and
+           type(space[1]) == "number" and type(space[2]) == "number" then
+          local x, y = math.floor(space[1]), math.floor(space[2])
+          if x == tile[1] and y == tile[2] then return plantId end
+          if origin then
+            x = math.floor(origin[1] + space[1])
+            y = math.floor(origin[2] + space[2])
+            if x == tile[1] and y == tile[2] then return plantId end
+          end
+        end
+      end
     end
   end
   return nil
@@ -144,8 +166,10 @@ function activate(fireMode, shiftHeld)
         local plantId = getAimedPlant(tile)
         if plantId then
           sendRequest(targetId, senderId, "mine_plant", {
-            plantId = plantId
+            plantId = plantId,
+            position = tile
           }, "mine_plant")
+          log("AIM TARGET | kind=plant | plantId=%s | tile=%d,%d", tostring(plantId), tile[1], tile[2])
           log("SENT | command=mine_plant | plantId=%s | cursorTile=%d,%d | npcId=%s | playerId=%s | distance=%.2f",
             tostring(plantId), tile[1], tile[2], targetId, senderId, distance or -1)
         else
@@ -153,6 +177,7 @@ function activate(fireMode, shiftHeld)
             position = tile,
             layer = "foreground"
           }, "mine_tile")
+          log("AIM TARGET | kind=tile | tile=%d,%d | layer=foreground", tile[1], tile[2])
           log("SENT | command=mine_tile | tile=%d,%d | npcId=%s | playerId=%s | distance=%.2f",
             tile[1], tile[2], targetId, senderId, distance or -1)
         end
