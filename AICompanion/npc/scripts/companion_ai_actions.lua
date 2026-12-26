@@ -409,6 +409,16 @@ local function finishAutonomousResourceTask(dt)
   local status = type(mining) == "table" and type(mining.getStatus) == "function"
     and mining.getStatus() or nil
   if type(status) == "table" and status.active == true then
+    local stage = status.reason == "working" and "mining" or "approaching"
+    if pending.lastStage ~= stage then
+      pending.lastStage = stage
+      if taskRuntime and pending.taskId and type(taskRuntime.progress) == "function" then
+        taskRuntime.progress(pending.taskId, stage, stage == "mining" and 0.65 or 0.15, {
+          material = pending.material,
+          position = pending.position
+        })
+      end
+    end
     if status.reason == "no mining tool" then
       mining.clearTarget("no_usable_mining_tool")
       status = mining.getStatus()
@@ -428,6 +438,10 @@ local function finishAutonomousResourceTask(dt)
     taskId = pending.taskId
   }
   if reason == "tile mined" then
+    if type(CompanionResourcePlanner) == "table"
+      and type(CompanionResourcePlanner.clearFailure) == "function" then
+      CompanionResourcePlanner.clearFailure(pending.position)
+    end
     if taskRuntime and pending.taskId and type(taskRuntime.complete) == "function" then
       taskRuntime.complete(details)
     end
@@ -441,6 +455,10 @@ local function finishAutonomousResourceTask(dt)
     logInfo("GATHER RESOURCE COMPLETE | material=" .. pending.material)
   else
     details.reason = tostring(reason)
+    if type(CompanionResourcePlanner) == "table"
+      and type(CompanionResourcePlanner.markFailed) == "function" then
+      CompanionResourcePlanner.markFailed(pending.position, reason, 30)
+    end
     if taskRuntime and pending.taskId and type(taskRuntime.fail) == "function" then
       taskRuntime.fail(reason, details)
     end
@@ -529,6 +547,10 @@ end
 function Actions.update(dt)
   local step = math.max(0, tonumber(dt) or 0)
   speechCooldown = math.max(0, speechCooldown - step)
+  if type(CompanionResourcePlanner) == "table"
+    and type(CompanionResourcePlanner.update) == "function" then
+    CompanionResourcePlanner.update(step)
+  end
   if type(navigation) == "table" and type(navigation.update) == "function" then
     navigation.update(step)
   end
