@@ -1,8 +1,10 @@
--- AICompanion v0.4.1 sensor empty-area hysteresis regression test
+-- AICompanion v0.4.2 sensor and pickup-range regression test
 -- Run from the AICompanion mod root:
 --   lua tests/sensor_hysteresis_mock.lua
 
 local queryMode = "empty"
+local itemAvailable = false
+local itemDistance = 4.5
 local playerId = 77
 world = {
   playerQuery = function()
@@ -11,12 +13,16 @@ world = {
     return {}
   end,
   monsterQuery = function() return {} end,
-  itemDropQuery = function() return {} end,
+  itemDropQuery = function() return itemAvailable and { 99 } or {} end,
+  itemDropItem = function(id) return id == 99 and { name = "test_item", count = 1 } or nil end,
   objectQuery = function() return {} end,
   entityHealth = function() return { 100, 100 } end,
   entityAggressive = function() return false end,
   entityCanDamage = function() return false end,
-  entityPosition = function(id) return { 2, 0 } end,
+  entityPosition = function(id)
+    if id == 99 then return { itemDistance, 0 } end
+    return { 2, 0 }
+  end,
   entityUniqueId = function(id) return "player-unique-id" end,
   entityName = function(id) return "Test Player" end,
   magnitude = function(a, b)
@@ -29,7 +35,7 @@ entity = {
   position = function() return { 0, 0 } end,
   entityInSight = function() return true end
 }
-storage = {}
+storage = { companionInventory = { slots = {}, capacity = 20 } }
 sb = { logInfo = function() end }
 
 local Context = dofile("npc/scripts/companion_ai_context.lua")
@@ -55,4 +61,16 @@ queryMode = "empty"
 local afterPlayer = Context.buildNow({}, nil)
 assert(afterPlayer.sensorNoPlayersConfirmed == false, "empty confirmation must restart after player detection")
 
-print("PASS: sensor empty-area hysteresis regression tests")
+itemAvailable = true
+itemDistance = 4.5
+local distantDrop = Context.buildNow({}, nil)
+assert(distantDrop.nearbyItem ~= nil, "sensor should still retain a nearby drop observation")
+assert(distantDrop.usefulItemNearby == false,
+  "drop beyond legacy pickup radius must not dispatch an impossible collect action")
+
+itemDistance = 2.5
+local reachableDrop = Context.buildNow({}, nil)
+assert(reachableDrop.usefulItemNearby == true,
+  "drop inside legacy pickup radius should remain eligible for collection")
+
+print("PASS: sensor and pickup-range regression tests")
