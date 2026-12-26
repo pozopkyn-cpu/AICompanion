@@ -253,7 +253,8 @@ function Mining.init()
     enabled = true,
     lastStatus = nil,
     pathFailures = 0,
-    pathRetryTimer = 0
+    pathRetryTimer = 0,
+    outOfReachElapsed = 0
   }
   log("MODULE INITIALIZED | explicit-target mode")
 end
@@ -277,6 +278,7 @@ function Mining.setTarget(position, layer)
   self.companionMining.lastStatus = nil
   self.companionMining.pathFailures = 0
   self.companionMining.pathRetryTimer = 0
+  self.companionMining.outOfReachElapsed = 0
   self.companionMining.approachSide = nil
   log("TARGET SET | " .. self.companionMining.target.position[1] .. "," ..
     self.companionMining.target.position[2] .. " | " .. layer)
@@ -311,6 +313,7 @@ function Mining.setPlantTarget(plantId)
   self.companionMining.lastStatus = nil
   self.companionMining.pathFailures = 0
   self.companionMining.pathRetryTimer = 0
+  self.companionMining.outOfReachElapsed = 0
   self.companionMining.approachSide = nil
   log("PLANT TARGET SET | id=" .. tostring(plantId) .. " | tile=" ..
     targetTile[1] .. "," .. targetTile[2])
@@ -398,6 +401,18 @@ function Mining.update(dt)
   local state = self.companionMining
   if type(state) ~= "table" or not state.enabled or not state.target then
     return
+  end
+
+  if state.lastStatus == "out of reach" then
+    state.outOfReachElapsed = (state.outOfReachElapsed or 0) + dt
+    if state.outOfReachElapsed >= 12.0 then
+      local targetKind = state.target.kind or "tile"
+      Mining.clearTarget("target unreachable")
+      log("TARGET CANCELLED | kind=" .. tostring(targetKind) .. " | reason=out_of_reach_timeout")
+      return
+    end
+  else
+    state.outOfReachElapsed = 0
   end
 
   state.timer = math.max(0, (state.timer or 0) - dt)
