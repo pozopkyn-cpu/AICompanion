@@ -409,7 +409,7 @@ function Brain.update(dt, context, actions)
     state.decisionDiagnosticElapsed = state.decisionDiagnosticElapsed % 10.0
     local distance = tonumber(context.playerDistance)
     logInfo(string.format(
-      "STATE | npcId=%s | intent=%s | reason=%s | selfAvailable=%s | queryOk=%s | players=%s | visiblePlayers=%s | nearestVisible=%s | playerVisible=%s | distance=%s | identity=%s | relationship=%s | adapter=%s",
+      "STATE | npcId=%s | intent=%s | reason=%s | selfAvailable=%s | queryOk=%s | players=%s | visiblePlayers=%s | nearestVisible=%s | playerVisible=%s | distance=%s | identity=%s | relationship=%s | adapter=%s | resource=%s | oreCandidates=%s | scanTiles=%s | toolCount=%s | tool=%s",
       currentNpcId(context),
       tostring(decision.intent), tostring(decision.reason),
       tostring(context.sensorSelfAvailable == true),
@@ -422,7 +422,12 @@ function Brain.update(dt, context, actions)
       tostring(context.playerIdentity or context.sensorNearestPlayerIdentity or "none"),
       tostring(context.playerRelationship or "unknown"),
       decision.intent == "idle" and "not_required"
-        or (type(registeredActions[decision.intent]) == "function" and "connected" or "missing")
+        or (type(registeredActions[decision.intent]) == "function" and "connected" or "missing"),
+      tostring(context.resourceScanReason or "unknown"),
+      tostring(context.resourceOreCandidates or 0),
+      tostring(context.resourceScanTiles or 0),
+      tostring(context.resourceToolCount or 0),
+      tostring(context.resourceSelectedTool or "none")
     ))
   end
 
