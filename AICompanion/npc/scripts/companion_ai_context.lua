@@ -125,7 +125,8 @@ local function findPointOfInterest(center, radius, memory)
       local distance = vectorDistance(center, position)
       if distance and distance >= 2.5 then
         local tileX, tileY = math.floor(position[1]), math.floor(position[2])
-        local key = "poi:" .. name .. ":" .. tostring(tileX) .. ":" .. tostring(tileY)
+        local keyName = string.sub(name, 1, 32)
+        local key = "poi:" .. keyName .. ":" .. tostring(tileX) .. ":" .. tostring(tileY)
         local known = memory and type(memory.getFact) == "function" and memory.getFact(key) ~= nil
         if not known then
           return {
