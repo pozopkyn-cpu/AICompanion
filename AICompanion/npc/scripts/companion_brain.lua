@@ -309,7 +309,7 @@ function Brain.completeGoal(success, outcome, details)
   elseif success == true and intent == "collect_item" then
     state.intentCooldowns[intent] = state.elapsed + 5.0
   elseif success ~= true then
-    local retry = intent == "explore" and 20.0 or state.dispatchRetryDelay
+    local retry = (intent == "explore" and 20.0) or (intent == "investigate" and 15.0) or state.dispatchRetryDelay
     state.intentCooldowns[intent] = state.elapsed + retry
   end
 
