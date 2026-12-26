@@ -9,7 +9,7 @@ local MAX_HISTORY = 8
 
 local function copy(value, depth)
   depth = depth or 0
-  if depth > 4 then return nil end
+  if depth > 6 then return nil end
   local kind = type(value)
   if kind == "string" or kind == "number" or kind == "boolean" then return value end
   if kind ~= "table" then return nil end
