@@ -107,3 +107,12 @@ The existing combat pipeline remains vanilla hostiletracking + npccombat, with t
 ### LLM integration status
 
 This release is LLM-ready at the action-contract level only. It does not include an external model, network transport, or trusted player-side relay. The controller must continue to use structured observations, named actions, bounded arguments, polling, and explicit result confirmation; arbitrary Lua execution is not permitted.
+
+
+## v0.5.1 resource readiness and tool acquisition
+
+The resource planner uses a bounded direct scan of foreground tile materials around the NPC; it does not depend on radialTileQuery's return shape. It checks only the ore whitelist, respects protected tiles when the protection API is available, and exposes diagnostics (scan reason, inspected cells, ore candidates, protected/cooling-down targets, selected tool).
+
+Mining.getToolStatus is a read-only capability probe. When no usable mining tool is available, the context sensor prioritizes actual nearby miningtool/beamminingtool item drops over ordinary loot. The normal collect_item adapter approaches and confirms the acquired item; it does not take items from the player's inventory.
+
+New interaction memories no longer encode an artificial meeting number. They retain the player's identity, dialogue text, and relationship as an event record.
