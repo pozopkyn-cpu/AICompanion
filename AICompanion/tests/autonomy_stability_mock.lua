@@ -48,6 +48,17 @@ local cooldown = evaluate(5, { intentCooldowns = { socialize = 10 } })
 assert(cooldown.intent ~= "socialize",
   "socialize must respect Brain cooldowns")
 
+local manualTaskWithTargets = Goals.evaluate({
+  manualActionActive = true,
+  usefulItemNearby = true,
+  pointOfInterest = true,
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 0,
+  explorationAllowed = true
+}, personality, nil)
+assert(manualTaskWithTargets.intent == "idle",
+  "manual tasks must suppress autonomous pickup, investigation and exploration")
+
 local queryFailed = Goals.evaluate({
   sensorPlayerQueryOk = false,
   sensorPlayerCount = 0,
