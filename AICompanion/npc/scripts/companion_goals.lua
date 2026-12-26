@@ -152,8 +152,11 @@ function Goals.evaluate(context, personality, memory)
       addCandidate(candidates, "socialize",
         18 + desires.companionship * 0.30 + distanceBonus,
         "player_is_nearby", 0.15)
-      if context.playerNeedsCompany == true or (playerDistance and playerDistance > 9) then
-        local followDistanceBonus = playerDistance and clamp((playerDistance - 8) * 0.9, 0, 12) or 0
+      -- Follow only after a meaningful separation. The action adapter uses a
+      -- lower completion threshold, creating hysteresis instead of a 7-9 tile
+      -- band that can repeatedly start and stop movement.
+      if context.playerNeedsCompany == true or (playerDistance and playerDistance > 12) then
+        local followDistanceBonus = playerDistance and clamp((playerDistance - 10) * 0.65, 0, 12) or 0
         addCandidate(candidates, "stay_near_player",
           31 + loyalty * 0.24 - independence * 0.10
             + math.max(0, relationshipScore) * 0.8 + followDistanceBonus,
@@ -163,10 +166,15 @@ function Goals.evaluate(context, personality, memory)
     end
   end
 
-  if context.explorationAllowed ~= false and (context.playerVisible ~= true or independence >= 65) then
+  -- Do not send the companion wandering merely because a nearby player is
+  -- temporarily behind terrain or outside line of sight. Explore only after a
+  -- successful player query confirms nobody is within the sensor radius.
+  local noNearbyPlayers = context.sensorPlayerQueryOk == true
+    and (tonumber(context.sensorPlayerCount) or 0) == 0
+  if context.explorationAllowed ~= false and noNearbyPlayers then
     addCandidate(candidates, "explore",
       18 + desires.discovery * 0.25 + desires.autonomy * 0.24 - caution * threat * 0.15,
-      context.playerVisible and "independent_exploration_preference" or "no_player_in_sight", 0.1)
+      "no_player_detected", 0.1)
   end
 
   addCandidate(candidates, "idle", 10 + patience * 0.08, "no_higher_priority_goal", 0)
