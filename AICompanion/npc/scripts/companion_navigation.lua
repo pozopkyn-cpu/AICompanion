@@ -74,6 +74,10 @@ function Navigation.markRunning(id)
     return false
   end
   activeRequest.status = "running"
+  if type(taskRuntime) == "table" and activeRequest.taskId
+    and type(taskRuntime.progress) == "function" then
+    taskRuntime.progress(activeRequest.taskId, "pathfinding")
+  end
   return true
 end
 
