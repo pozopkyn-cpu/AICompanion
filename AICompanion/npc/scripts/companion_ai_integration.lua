@@ -1,4 +1,4 @@
--- AICompanion integration hook for AI Brain v0.3.0
+-- AICompanion integration hook for AI Brain v0.3.1
 -- Load this file at the VERY END of companion.lua, after existing callbacks are defined.
 --
 -- companion.lua installs its legacy update wrapper inside extraInit().
@@ -62,7 +62,7 @@ function extraInit()
   installAIUpdate()
 
   if type(sb) == "table" and type(sb.logInfo) == "function" then
-    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.3.0")
+    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.3.1")
   end
 end
 
