@@ -1017,23 +1017,13 @@ function handleInteract(args)
   -- Р РЋР С›Р ТђР В Р С’Р СњР Р‡Р вЂўР Сљ Р РЋР С›Р вЂќР вЂўР В Р вЂ“Р С’Р СњР ВР вЂў Р вЂ™Р РЋР СћР В Р вЂўР В§Р В
   -- ==========================================
 
-  local meetingNumber = memory.interactions
-
   local newMemory = {
     type = "interaction",
     person = memory.name,
-    meeting = meetingNumber,
-
     dialogue = reaction,
-
     relationship = relationship,
-
     text = memory.name ..
-      " пришёл ко мне. Во время встречи №" ..
-      tostring(meetingNumber) ..
-      " я сказал: " ..
-      tostring(reaction),
-
+      " поговорил со мной: " .. tostring(reaction),
     importance = 2
   }
 
@@ -1067,11 +1057,6 @@ function handleInteract(args)
   sb.logInfo(
     "[AICompanion] Memories: " ..
     tostring(#memory.memories)
-  )
-
-  sb.logInfo(
-    "[AICompanion] Meeting number: " ..
-    tostring(meetingNumber)
   )
 
   sb.logInfo(
