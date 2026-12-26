@@ -1,5 +1,5 @@
 -- AICompanion: central autonomous decision coordinator
--- Version: 0.3.1
+-- Version: 0.4.0
 -- The brain chooses and tracks goals; concrete game actions are delegated to adapters.
 
 local Brain = {}
@@ -169,12 +169,12 @@ function Brain.init(memoryModule, personalityModule, goalsModule)
   state.initialized = goals ~= nil and type(goals.evaluate) == "function"
 
   if state.initialized then
-    recordEvent("brain_initialized", { version = "0.3.1" }, 1)
+    recordEvent("brain_initialized", { version = "0.4.0" }, 1)
   end
 
   if personality and type(personality.getProfileSummary) == "function" then
     local profile = personality.getProfileSummary()
-    logInfo("READY | version=0.3.1 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
+    logInfo("READY | version=0.4.0 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
   end
   return state.initialized
 end
@@ -293,15 +293,17 @@ function Brain.completeGoal(success, outcome, details)
   end
 
   if success == true and intent == "socialize" then
-    -- Match the dialogue adapter's cooldown: do not immediately choose
-    -- the same social goal again while speech is intentionally suppressed.
     state.intentCooldowns[intent] = state.elapsed + 25.0
   elseif success == true and intent == "explore" then
-    -- Exploration is a deliberate short excursion, not a permanent patrol
-    -- loop. Pause before selecting another random destination.
-    state.intentCooldowns[intent] = state.elapsed + 10.0
+    -- Longer recovery prevents repetitive random excursions.
+    state.intentCooldowns[intent] = state.elapsed + 45.0
+  elseif success == true and intent == "investigate" then
+    state.intentCooldowns[intent] = state.elapsed + 18.0
+  elseif success == true and intent == "collect_item" then
+    state.intentCooldowns[intent] = state.elapsed + 5.0
   elseif success ~= true then
-    state.intentCooldowns[intent] = state.elapsed + state.dispatchRetryDelay
+    local retry = intent == "explore" and 20.0 or state.dispatchRetryDelay
+    state.intentCooldowns[intent] = state.elapsed + retry
   end
 
   state.lastActionResult = {
@@ -331,6 +333,8 @@ function Brain.getStatus()
     currentGoalStarted = state.currentGoalStarted,
     decision = state.lastDecision,
     lastActionResult = state.lastActionResult,
+    activeGoalAge = state.currentGoalStarted and math.max(0, state.elapsed - state.goalStartedAt) or 0,
+    intentCooldowns = state.intentCooldowns,
     memory = memory and type(memory.getSummary) == "function" and memory.getSummary() or nil,
     personality = personality and type(personality.getProfileSummary) == "function" and personality.getProfileSummary() or nil
   }
@@ -439,6 +443,6 @@ function Brain.update(dt, context, actions)
   return decision
 end
 
-Brain.version = "0.3.1"
+Brain.version = "0.4.0"
 CompanionBrain = Brain
 return Brain
