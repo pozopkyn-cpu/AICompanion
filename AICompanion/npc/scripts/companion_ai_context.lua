@@ -8,6 +8,8 @@ local elapsed = 0
 local cachedContext = nil
 local diagnosticElapsed = 0
 local DIAGNOSTIC_INTERVAL = 5.0
+local emptyPlayerQuerySeconds = 0
+local EMPTY_QUERY_CONFIRM_SECONDS = 3.0
 
 local function safeCall(owner, methodName, ...)
   if type(owner) ~= "table" or type(owner[methodName]) ~= "function" then return nil end
@@ -162,6 +164,7 @@ local function build(options, memory)
       sensorSelfId = selfId,
       sensorPlayerQueryOk = false,
       sensorPlayerQueryError = "self_entity_state_unavailable",
+      sensorNoPlayersConfirmed = false,
       sensorPlayerCount = 0,
       sensorVisiblePlayerCount = 0,
       sensorNearestPlayerId = nil,
@@ -185,6 +188,19 @@ local function build(options, memory)
   local players, playerQueryOk, playerQueryError = queryPlayers(
     selfPosition, tonumber(options.playerRadius) or 24
   )
+  if playerQueryOk then
+    if #players == 0 then
+      emptyPlayerQuerySeconds = math.min(EMPTY_QUERY_CONFIRM_SECONDS, emptyPlayerQuerySeconds + UPDATE_INTERVAL)
+    else
+      emptyPlayerQuerySeconds = 0
+    end
+  else
+    -- A failed query is unknown, never evidence that the area is empty.
+    emptyPlayerQuerySeconds = 0
+  end
+
+  local noPlayersConfirmed = playerQueryOk and #players == 0
+    and emptyPlayerQuerySeconds >= EMPTY_QUERY_CONFIRM_SECONDS
   local nearest = nil
   local nearestVisible = nil
   local visiblePlayerCount = 0
@@ -277,6 +293,7 @@ local function build(options, memory)
     sensorSelfId = selfId,
     sensorPlayerQueryOk = playerQueryOk,
     sensorPlayerQueryError = playerQueryError,
+    sensorNoPlayersConfirmed = noPlayersConfirmed,
     sensorPlayerCount = #players,
     sensorVisiblePlayerCount = visiblePlayerCount,
     sensorNearestPlayerId = nearest and nearest.id or nil,
