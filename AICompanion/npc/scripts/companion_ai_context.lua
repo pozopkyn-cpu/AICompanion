@@ -115,7 +115,7 @@ local function findUsefulItem(center, radius)
 
   local needsMiningTool = type(CompanionMining) == "table"
     and type(CompanionMining.canMine) == "function"
-    and CompanionMining.canMine() ~= true
+    and safeCall(CompanionMining, "canMine") ~= true
   local bestItem, bestTool
   for _, dropId in ipairs(drops) do
     local descriptor = safeCall(world, "itemDropItem", dropId)
