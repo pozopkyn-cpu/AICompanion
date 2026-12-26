@@ -1,660 +1,468 @@
-[20:45:56.348] [Info] Root: Preparing Root...
-[20:45:56.351] [Info] Root: Done preparing Root.
-[20:45:56.351] [Info] Client Version 1.4.4 (windows x86_64) Source ID: 8cbe6faf22282659828a194e06a08999f213769e Protocol: 747
-[20:45:56.351] [Info] Root: Scanning for asset sources in directory '..\assets\'
-[20:45:57.387] [Info] Root: Scanning for asset sources in directory '..\mods\'
-[20:45:57.390] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
-[20:45:57.390] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
-[20:45:57.390] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
-[20:45:57.390] [Info] Root: Detected unnamed asset source at '..\assets\user'
-[20:45:57.390] [Info] Loading assets from: '..\assets\packed.pak'
-[20:45:58.545] [Info] Loading assets from: '..\mods\AICompanion'
-[20:45:58.549] [Info] Loading assets from: '..\assets\user'
-[20:45:59.548] [Info] Assets digest is a087b5e53295614c666c0d81bae48234753d2ffbddeb13f950a5e65d91e15970
-[20:45:59.548] [Info] Root: Loaded Assets in 3.19653 seconds
-[20:45:59.551] [Info] Application: Initializing SDL Video
-[20:45:59.561] [Info] Application: Initializing SDL Joystick
-[20:45:59.707] [Info] Application: Initializing SDL Sound
-[20:45:59.831] [Info] Initialized Steam platform services
-[20:45:59.833] [Error] Failed to instantiate discord core (err 26)
-[20:45:59.833] [Info] Was not able to authenticate with Discord and create all components, Discord services will be unavailable
-[20:45:59.835] [Info] Application: Creating SDL Window
-[20:46:00.304] [Info] Application: Enabling VSync with late swap tearing
-[20:46:00.399] [Info] Application: Opened default audio device with 44.1khz / 16 bit stereo audio, 2048 sample size buffer
-[20:46:00.473] [Info] OpenGL version: '4.6.0 NVIDIA 581.08' vendor: 'NVIDIA Corporation' renderer: 'NVIDIA GeForce GTX 750/PCIe/SSE2' shader: '4.60 NVIDIA'
-[20:46:00.482] [Info] Application: initialization...
-[20:46:00.484] [Info] Root: Loaded Configuration in 0.0017957 seconds
-[20:46:00.489] [Info] Application: renderer initialization...
-[20:46:00.494] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 128
-[20:46:00.494] [Info] Root: Loaded ImageMetadataDatabase in 2.2e-06 seconds
-[20:46:00.499] [Info] Application: main update loop...
-[20:46:00.535] [Info] Loading mods from user generated content with id '2821400577' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
-[20:46:00.539] [Info] Loading mods from user generated content with id '1378008143' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
-[20:46:00.539] [Info] Loading mods from user generated content with id '1211671617' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
-[20:46:00.539] [Info] Loading mods from user generated content with id '738608373' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
-[20:46:00.540] [Warn] User generated content with id '736593129' is not available
-[20:46:00.540] [Info] Loading mods from user generated content with id '902555153' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
-[20:46:00.540] [Info] Loading mods from user generated content with id '896717183' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
-[20:46:00.541] [Info] Loading mods from user generated content with id '729726478' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
-[20:46:00.541] [Info] Loading mods from user generated content with id '1479502162' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
-[20:46:00.541] [Info] Reloading to include all user generated content
-[20:46:00.541] [Info] Root: Reloading from disk
-[20:46:00.541] [Info] Root: Writing runtime configuration to '..\storage\starbound.config'
-[20:46:00.736] [Info] Root: Loaded Configuration in 0.0016737 seconds
-[20:46:00.736] [Info] Root: Scanning for asset sources in directory '..\assets\'
-[20:46:02.079] [Info] Root: Scanning for asset sources in directory '..\mods\'
-[20:46:02.082] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
-[20:46:02.082] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
-[20:46:02.083] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
-[20:46:02.094] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
-[20:46:02.095] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
-[20:46:02.096] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
-[20:46:02.753] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
-[20:46:02.767] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
-[20:46:02.769] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
-[20:46:02.960] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'Optimizebound (Performance Improvement)' at 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'RUS_Starbound_MrHimera' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
-[20:46:02.960] [Info] Root: Detected asset source named 'Legendary Manipulator' at 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'Decorative Vehicles' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'Initial D - Toyota AE86 - Jeep Replacement Mod' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'PerfectArmorNoEffect' at 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'Parallax Removal' at 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
-[20:46:02.960] [Info] Root: Detected asset source named 'Weapon Stats' at 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
-[20:46:02.960] [Info] Root: Detected unnamed asset source at '..\assets\user'
-[20:46:02.960] [Info] Loading assets from: '..\assets\packed.pak'
-[20:46:04.531] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
-[20:46:05.283] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
-[20:46:05.522] [Info] Loading assets from: '..\mods\AICompanion'
-[20:46:05.527] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
-[20:46:05.529] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
-[20:46:05.541] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
-[20:46:05.541] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
-[20:46:05.542] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
-[20:46:05.556] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
-[20:46:05.557] [Info] Loading assets from: '..\assets\user'
-[20:46:06.860] [Info] Assets digest is f46c955074e7fc136fc2de2743ce66cba61be63132fb58b0679013d8fa0f76b1
-[20:46:06.860] [Info] Root: Loaded Assets in 6.1232 seconds
-[20:46:06.879] [Info] Root: Loaded ImageMetadataDatabase in 2.8e-06 seconds
-[20:46:07.148] [Info] Root: Loaded NameGenerator in 0.285906 seconds
-[20:46:07.369] [Info] Root: Loaded PlantDatabase in 0.222096 seconds
-[20:46:07.635] [Info] Root: Loaded ProjectileDatabase in 0.265585 seconds
-[20:46:08.134] [Info] Root: Loaded MonsterDatabase in 0.497844 seconds
-[20:46:08.579] [Info] Root: Loaded NpcDatabase in 0.446301 seconds
-[20:46:08.585] [Info] Root: Loaded StagehandDatabase in 0.0051984 seconds
-[20:46:08.586] [Info] Root: Loaded ObjectDatabase in 1.72501 seconds
-[20:46:08.595] [Info] Root: Loaded VehicleDatabase in 0.009252 seconds
-[20:46:08.609] [Info] Root: Loaded PlayerFactory in 0.0224435 seconds
-[20:46:08.612] [Info] Root: Loaded VersioningDatabase in 0.0019389 seconds
-[20:46:08.612] [Info] Root: Loaded EntityFactory in 0.0174059 seconds
-[20:46:08.736] [Info] Root: Loaded ParticleDatabase in 0.124295 seconds
-[20:46:09.187] [Info] Root: Loaded MaterialDatabase in 0.574193 seconds
-[20:46:09.196] [Info] Root: Loaded TerrainDatabase in 0.0097025 seconds
-[20:46:09.266] [Info] Root: Loaded BiomeDatabase in 0.0698028 seconds
-[20:46:09.268] [Info] Root: Loaded LiquidsDatabase in 0.0019581 seconds
-[20:46:09.291] [Info] Root: Loaded StatusEffectDatabase in 0.0231749 seconds
-[20:46:09.753] [Info] Root: Loaded DamageDatabase in 0.46074 seconds
-[20:46:09.761] [Info] Root: Loaded EffectSourceDatabase in 0.0079421 seconds
-[20:46:09.766] [Info] Root: Loaded FunctionDatabase in 0.0055436 seconds
-[20:46:09.809] [Info] Root: Loaded TreasureDatabase in 0.0435746 seconds
-[20:46:10.206] [Info] Root: Loaded DungeonDefinitions in 0.396275 seconds
-[20:46:10.206] [Info] Root: Loaded TilesetDatabase in 0.0001295 seconds
-[20:46:10.210] [Info] Root: Loaded StatisticsDatabase in 0.0041205 seconds
-[20:46:10.210] [Info] Root: Loaded EmoteProcessor in 0.0001034 seconds
-[20:46:10.222] [Info] Root: Loaded SpeciesDatabase in 0.0105116 seconds
-[20:46:10.412] [Info] Root: Loaded QuestTemplateDatabase in 0.190152 seconds
-[20:46:10.416] [Info] Root: Loaded AiDatabase in 0.0037531 seconds
-[20:46:10.418] [Info] Root: Loaded TechDatabase in 0.0022794 seconds
-[20:46:10.445] [Info] Root: Loaded CodexDatabase in 0.0279822 seconds
-[20:46:10.952] [Info] Root: Loaded BehaviorDatabase in 0.506185 seconds
-[20:46:10.960] [Info] Root: Loaded DanceDatabase in 0.0069971 seconds
-[20:46:10.971] [Info] Root: Loaded SpawnTypeDatabase in 0.0115597 seconds
-[20:46:11.008] [Info] Root: Loaded RadioMessageDatabase in 0.0379014 seconds
-[20:46:14.614] [Info] Root: Loaded ItemDatabase in 6.00377 seconds
-[20:46:14.941] [Info] Root: Loaded CollectionDatabase in 3.93138 seconds
-[20:46:15.919] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[20:46:20.168] [Info] UniverseServer: Acquiring universe lock file
-[20:46:20.170] [Info] UniverseServer: Loading settings
-[20:46:20.174] [Info] UniverseServer: Starting UniverseServer with UUID: 768f083253fecd4495fb56cd4627a1b1
-[20:46:20.184] [Info] UniverseServer: Logged in player 'Кибара' locally
-[20:46:20.184] [Info] UniverseServer: Logged in account '<anonymous>' as player 'Кибара' from address local
-[20:46:20.272] [Info] UniverseServer: Loading system world (-512638853, -768985056, -85141995) from disk storage
-[20:46:20.274] [Info] UniverseClient: Joined server as client 1
-[20:46:20.306] [Info] UniverseServer: Reviving player at CelestialWorld:-512638853:-768985056:-85141995:10
-[20:46:20.308] [Info] UniverseServer: Client 'Кибара' <1> (local) connected
-[20:46:20.371] [Info] UniverseServer: Loading celestial world -512638853:-768985056:-85141995:10
-[20:46:20.418] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[20:46:20.420] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[20:46:20.426] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[20:46:20.426] [Info] Setting steam rich presence connection as steamid_76561198238444670
-[20:46:20.582] [Info] Protected dungeonIds for world set to (1, 65524)
-[20:46:20.789] [Info] UniverseServer: Warping player 1 to CelestialWorld:-512638853:-768985056:-85141995:10=2947.68.687
-[20:46:20.963] [Info] [AICompanion][Brain] READY | version=0.3.1 | npcId=154 | dominantTrait=cautious
-[20:46:20.963] [Info] [AICompanion] INVENTORY INITIALIZED | Slots: 5/20
-[20:46:20.963] [Info] [AICompanion] ===== PLAYER MEMORY LOADED =====
-[20:46:20.963] [Info] [AICompanion] FACTS LOADED | Player: Кибара | Name fact: Кибара
-[20:46:20.963] [Info] [AICompanion] Player: Кибара | Interactions: 2 | Memories: 4 | Aggression: 0 | Relationship: friendly
-[20:46:20.963] [Info] [AICompanion] Known players: 1
-[20:46:20.963] [Info] [AICompanion] ===============================
-[20:46:20.963] [Info] [AICompanion][Mining] MODULE INITIALIZED | explicit-target mode | v0.3.7
-[20:46:20.963] [Info] [AICompanion][WorldAPI] API INITIALIZED | version=1
-[20:46:20.963] [Info] [AICompanion] ITEM PICKUP / EQUIPMENT / LOOT SYSTEMS INSTALLED
-[20:46:20.964] [Info] [AICompanion][Actions] READY | connected=socialize,collect_item,explore,stay_near_player | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected
-[20:46:20.964] [Info] [AICompanion][Integration] UPDATE CHAIN INSTALLED | legacy+brain
-[20:46:20.964] [Info] [AICompanion] AI BRAIN INTEGRATED | v0.3.3
-[20:46:20.997] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:20.997] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:21.151] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
-[20:46:21.385] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: Ты надолго здесь?
-[20:46:21.414] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=36.20 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=1.32
-[20:46:21.414] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | socialize | speech_cooldown | retryIn=25.0
-[20:46:22.373] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=40.63 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=9.47
-[20:46:22.374] [Info] [AICompanion][Navigation] REQUEST | id=nav1 | intent=stay_near_player | target=2952.68,689.50
-[20:46:22.374] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav1
-[20:46:22.535] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav1 | target=2952.6750488281,689.5
-[20:46:23.342] [Info] [AICompanion][Navigation] RESULT | id=nav1 | status=completed | arrived
-[20:46:23.343] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=55
-[20:46:23.343] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:23.343] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.26
-[20:46:23.507] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:24.317] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=34.34 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=10.26
-[20:46:24.317] [Info] [AICompanion][Navigation] REQUEST | id=nav2 | intent=stay_near_player | target=2952.68,689.50
-[20:46:24.317] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav2
-[20:46:24.479] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav2 | target=2952.6750488281,689.5
-[20:46:25.296] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.26 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:25.455] [Info] [AICompanion][Navigation] RESULT | id=nav2 | status=completed | arrived
-[20:46:25.455] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=56
-[20:46:25.455] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:26.262] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=29.58 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=10.53
-[20:46:26.262] [Info] [AICompanion][Navigation] REQUEST | id=nav3 | intent=stay_near_player | target=2952.68,689.50
-[20:46:26.262] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav3
-[20:46:26.425] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav3 | target=2952.6750488281,689.5
-[20:46:26.426] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:26.426] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:27.562] [Info] [AICompanion][Navigation] RESULT | id=nav3 | status=completed | arrived
-[20:46:27.563] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=57
-[20:46:27.563] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:28.210] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=29.25 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=10.16
-[20:46:28.210] [Info] [AICompanion][Navigation] REQUEST | id=nav4 | intent=stay_near_player | target=2952.68,689.50
-[20:46:28.210] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav4
-[20:46:28.389] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav4 | target=2952.6750488281,689.5
-[20:46:29.343] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:29.829] [Info] [AICompanion][Navigation] RESULT | id=nav4 | status=completed | arrived
-[20:46:29.829] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=58
-[20:46:29.829] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:31.024] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.26 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:31.024] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=5.26 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[20:46:31.024] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.26
-[20:46:31.996] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=31.12 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=12.24
-[20:46:31.996] [Info] [AICompanion][Navigation] REQUEST | id=nav5 | intent=stay_near_player | target=2952.51,689.50
-[20:46:31.996] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav5
-[20:46:32.156] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav5 | target=2952.5124511719,689.5
-[20:46:33.126] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:33.126] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:33.772] [Info] [AICompanion][Navigation] RESULT | id=nav5 | status=completed | arrived
-[20:46:33.772] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=59
-[20:46:33.772] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:33.936] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.78
-[20:46:35.873] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=1.66 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:36.035] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:38.785] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=38.14 | reason=no_player_in_sight | relationship=friendly | playerVisible=false | distance=16.83
-[20:46:38.785] [Info] [AICompanion][Navigation] REQUEST | id=nav6 | intent=explore | target=2972.00,697.44
-[20:46:38.785] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav6
-[20:46:38.944] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav6 | target=2972.0,697.43798828125
-[20:46:38.945] [Info] [AICompanion][Navigation] RESULT | id=nav6 | status=failed | pathfinding_failed
-[20:46:38.945] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_failed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=60
-[20:46:38.945] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=false | pathfinding_failed
-[20:46:38.945] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:38.945] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:39.753] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=false | distance=16.83
-[20:46:40.722] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=14.47 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:40.723] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=14.47 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[20:46:41.693] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=31.03 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=12.14
-[20:46:41.693] [Info] [AICompanion][Navigation] REQUEST | id=nav7 | intent=stay_near_player | target=2955.90,696.51
-[20:46:41.693] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav7
-[20:46:41.854] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav7 | target=2955.9001464844,696.51251220703
-[20:46:41.854] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:43.148] [Info] [AICompanion][Navigation] RESULT | id=nav7 | status=completed | arrived
-[20:46:43.148] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=61
-[20:46:43.148] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:43.634] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=4.65
-[20:46:44.765] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:44.765] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:45.572] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.28 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:46.545] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=32.14 | reason=no_player_in_sight | relationship=friendly | playerVisible=false | distance=17.37
-[20:46:46.545] [Info] [AICompanion][Navigation] REQUEST | id=nav8 | intent=explore | target=2952.00,697.44
-[20:46:46.545] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav8
-[20:46:46.704] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav8 | target=2952.0,697.43792724609
-[20:46:46.705] [Info] [AICompanion][Navigation] RESULT | id=nav8 | status=failed | pathfinding_failed
-[20:46:46.705] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_failed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=62
-[20:46:46.705] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=false | pathfinding_failed
-[20:46:46.848] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2951,689 | layer=foreground
-[20:46:46.848] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2951,689 | npcId=154 | playerId=-65536 | distance=17.37
-[20:46:46.880] [Info] [AICompanion Bridge] ACTION REJECTED | mine_tile | error=unauthorized | actionId=nil
-[20:46:47.513] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=false | distance=17.37
-[20:46:47.676] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:48.483] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=35.17 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=9.18
-[20:46:48.483] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: Что нового?
-[20:46:48.483] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=63
-[20:46:48.483] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
-[20:46:48.483] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
-[20:46:49.453] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=6.71
-[20:46:50.423] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=6.71 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:50.423] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=6.71 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[20:46:50.512] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2961,695 | layer=foreground
-[20:46:50.513] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2961,695 | npcId=154 | playerId=-65536 | distance=6.71
-[20:46:50.529] [Info] [AICompanion Bridge] ACTION REJECTED | mine_tile | error=target_is_empty | actionId=a1
-[20:46:50.585] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:50.585] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:50.996] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2961,694 | layer=foreground
-[20:46:50.996] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2961,694 | npcId=154 | playerId=-65536 | distance=6.71
-[20:46:51.008] [Info] [AICompanion][Mining] TARGET SET | 2961,694 | foreground
-[20:46:51.012] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a2 | status=running
-[20:46:51.073] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2962.85,695.0
-[20:46:51.073] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2963.00,697.44 | target=2961.50,694.50 | distance=3.30 | limit=5.0
-[20:46:51.073] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.30
-[20:46:51.075] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2961,694 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:51.075] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:46:51.398] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2961,694 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:51.398] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:46:51.721] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2961,694 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:51.721] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:46:52.043] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x3
-[20:46:52.043] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:46:52.043] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=64
-[20:46:52.043] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:46:52.080] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a2 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:46:52.480] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2961,693 | layer=foreground
-[20:46:52.480] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2961,693 | npcId=154 | playerId=-65536 | distance=6.71
-[20:46:52.495] [Info] [AICompanion][Mining] TARGET SET | 2961,693 | foreground
-[20:46:52.512] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a3 | status=running
-[20:46:52.528] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2962.85,694.0
-[20:46:52.529] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2963.00,697.44 | target=2961.50,693.50 | distance=4.21 | limit=5.0
-[20:46:52.529] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=4.21
-[20:46:52.531] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2961,693 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:52.531] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:46:52.854] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2961,693 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:52.854] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:46:53.229] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a3 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:46:53.502] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:54.310] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=36.49 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=11.54
-[20:46:54.310] [Info] [AICompanion][Navigation] REQUEST | id=nav9 | intent=stay_near_player | target=2956.89,694.33
-[20:46:54.310] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav9
-[20:46:54.468] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav9 | target=2956.8874511719,694.32501220703
-[20:46:54.953] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x4
-[20:46:54.953] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:46:54.953] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=65
-[20:46:54.953] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:46:55.276] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=9.42 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:46:55.601] [Info] [AICompanion][Navigation] RESULT | id=nav9 | status=completed | arrived
-[20:46:55.601] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=66
-[20:46:55.601] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:46:55.945] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2954,692 | layer=foreground
-[20:46:55.945] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2954,692 | npcId=154 | playerId=-65536 | distance=9.30
-[20:46:55.955] [Info] [AICompanion][Mining] TARGET SET | 2954,692 | foreground
-[20:46:55.961] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a4 | status=running
-[20:46:56.086] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2955.85,693.0
-[20:46:56.087] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2959.00,695.50 | target=2954.50,692.50 | distance=5.41 | limit=5.0
-[20:46:56.247] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=33.15 | reason=no_player_in_sight | relationship=friendly | playerVisible=false | distance=9.84
-[20:46:56.248] [Info] [AICompanion][Navigation] REQUEST | id=nav10 | intent=explore | target=2951.73,695.50
-[20:46:56.248] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav10
-[20:46:56.408] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:46:56.408] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:46:56.410] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,692 | material=cobblestone | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:56.410] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=cobblestone | damage=1.5
-[20:46:56.734] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,692 | material=cobblestone | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:56.734] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=cobblestone | damage=1.5
-[20:46:56.893] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2956.00,695.44 | target=2954.50,692.50 | distance=3.30 | limit=5.0
-[20:46:56.893] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.30
-[20:46:57.057] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,692 | material=cobblestone | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:46:57.057] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=cobblestone | damage=1.5
-[20:46:57.702] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav10 | target=2951.7333984375,695.5
-[20:46:57.728] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a4 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:46:58.510] [Info] [AICompanion][Navigation] RESULT | id=nav10 | status=completed | arrived
-[20:46:58.510] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=67
-[20:46:58.511] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=true | arrived
-[20:46:58.627] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2947,695 | layer=foreground
-[20:46:58.627] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2947,695 | npcId=154 | playerId=-65536 | distance=4.40
-[20:46:58.638] [Info] [AICompanion][Mining] TARGET SET | 2947,695 | foreground
-[20:46:58.644] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a5 | status=running
-[20:46:58.671] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2948.85,696.0
-[20:46:58.671] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2952.00,692.50 | target=2947.50,695.50 | distance=5.41 | limit=5.0
-[20:46:58.671] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=5.4083271026611 | reachCheck=false
-[20:46:58.671] [Info] [AICompanion][Mining] PATH FAILED | attempt=1
-[20:46:59.158] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.52
-[20:46:59.319] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:00.127] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.57 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:00.128] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.57 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[20:47:01.293] [Info] [AICompanion Bridge] BUSY | action=a5 is still running; use shift+alt to cancel
-[20:47:01.419] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2953.30,692.68 | target=2947.50,695.50 | distance=6.44 | limit=5.0
-[20:47:01.580] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2946.15,696.0
-[20:47:01.581] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2953.30,692.68 | target=2947.50,695.50 | distance=6.44 | limit=5.0
-[20:47:01.581] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=6.444179058075 | reachCheck=false
-[20:47:01.581] [Info] [AICompanion][Mining] PATH FAILED | attempt=2
-[20:47:02.068] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=34.60 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=9.44
-[20:47:02.068] [Info] [AICompanion][Navigation] REQUEST | id=nav11 | intent=stay_near_player | target=2949.45,688.50
-[20:47:02.068] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav11
-[20:47:02.227] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:02.228] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:03.043] [Info] [AICompanion Bridge] BUSY | action=a5 is still running; use shift+alt to cancel
-[20:47:04.490] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2948.85,696.0
-[20:47:04.491] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2953.00,692.50 | target=2947.50,695.50 | distance=6.26 | limit=5.0
-[20:47:04.491] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=6.2649822235107 | reachCheck=false
-[20:47:04.491] [Info] [AICompanion][Mining] PATH FAILED | attempt=3
-[20:47:04.491] [Info] [AICompanion][Mining] TARGET CANCELLED | unreachable after 3 path attempts
-[20:47:04.491] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav11 | target=2949.4499511719,688.5
-[20:47:04.608] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a5 | status=failed | mined=false | targetCleared=false | felled=false | reason=pathfinding failed repeatedly | error=nil
-[20:47:04.976] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=2.14 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:04.977] [Info] [AICompanion][Navigation] CANCEL REQUESTED | id=nav11 | reason=higher_priority_goal
-[20:47:04.977] [Info] [AICompanion][Brain] GOAL_CANCEL | stay_near_player | ok=true | cancellation_requested
-[20:47:04.977] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=2.14
-[20:47:05.137] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:05.784] [Info] [AICompanion][Navigation] RESULT | id=nav11 | status=cancelled | cancelled:higher_priority_goal
-[20:47:06.242] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2951,689 | layer=foreground
-[20:47:06.242] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2951,689 | npcId=154 | playerId=-65536 | distance=1.08
-[20:47:06.250] [Info] [AICompanion][Mining] TARGET SET | 2951,689 | foreground
-[20:47:06.258] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a6 | status=running
-[20:47:06.269] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2950.15,690.0
-[20:47:06.271] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2951,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:06.271] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:06.594] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2951,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:06.594] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:06.753] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2950.00,690.44 | target=2951.50,689.50 | distance=1.77 | limit=5.0
-[20:47:06.753] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=1.77
-[20:47:06.976] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a6 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:07.276] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2953,689 | layer=foreground
-[20:47:07.276] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2953,689 | npcId=154 | playerId=-65536 | distance=2.28
-[20:47:07.288] [Info] [AICompanion][Mining] TARGET SET | 2953,689 | foreground
-[20:47:07.291] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a7 | status=running
-[20:47:07.400] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2952.15,690.0
-[20:47:07.403] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2953,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:07.403] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:07.727] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2953,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:07.727] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:07.887] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2952.00,692.44 | target=2953.50,689.50 | distance=3.30 | limit=5.0
-[20:47:07.887] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.30
-[20:47:07.887] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=50.42 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=8.16
-[20:47:07.887] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | item_outside_legacy_pickup_radius | retryIn=3.0
-[20:47:08.049] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:08.049] [Info] [AICompanion] PICKUP SCAN | drops=1
-[20:47:08.049] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x5
-[20:47:08.049] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:08.049] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=68
-[20:47:08.049] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:08.359] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a7 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:08.855] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=37.38 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=9.20
-[20:47:08.855] [Info] [AICompanion][Navigation] REQUEST | id=nav12 | intent=stay_near_player | target=2952.45,689.50
-[20:47:08.855] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav12
-[20:47:09.017] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav12 | target=2952.4499511719,689.5
-[20:47:09.158] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2951,689 | layer=foreground
-[20:47:09.158] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2951,689 | npcId=154 | playerId=-65536 | distance=11.56
-[20:47:09.174] [Info] [AICompanion Bridge] ACTION REJECTED | mine_tile | error=target_is_empty | actionId=a8
-[20:47:09.826] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.42 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:09.826] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=stay_near_player | reason=player_is_far_away | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.42 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=connected
-[20:47:10.473] [Info] [AICompanion][Navigation] RESULT | id=nav12 | status=completed | arrived
-[20:47:10.473] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=69
-[20:47:10.473] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:10.795] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=6.31
-[20:47:10.940] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2952,689 | layer=foreground
-[20:47:10.941] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2952,689 | npcId=154 | playerId=-65536 | distance=6.31
-[20:47:10.956] [Info] [AICompanion][Mining] TARGET SET | 2952,689 | foreground
-[20:47:10.958] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2953.85,690.0
-[20:47:10.959] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:10.960] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2952,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:10.960] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:10.973] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a9 | status=running
-[20:47:11.282] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2952,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:11.282] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:11.442] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x6
-[20:47:11.442] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:11.443] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=70
-[20:47:11.443] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:11.690] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a9 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:12.127] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2954,690 | layer=foreground
-[20:47:12.128] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2954,690 | npcId=154 | playerId=-65536 | distance=7.93
-[20:47:12.136] [Info] [AICompanion][Mining] TARGET SET | 2954,690 | foreground
-[20:47:12.156] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a10 | status=running
-[20:47:12.251] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,690 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:12.252] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:12.574] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2954.00,693.44 | target=2954.50,690.50 | distance=2.98 | limit=5.0
-[20:47:12.574] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=2.98
-[20:47:12.575] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,690 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:12.575] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:12.736] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=35.25 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=7.64
-[20:47:12.736] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: О, снова ты.
-[20:47:12.736] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=71
-[20:47:12.736] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
-[20:47:12.736] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
-[20:47:12.757] [Info] [AICompanion Bridge] BUSY | action=a10 is still running; use shift+alt to cancel
-[20:47:12.898] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,690 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:12.898] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:13.382] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x7
-[20:47:13.382] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:13.382] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=72
-[20:47:13.382] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:13.573] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a10 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:13.623] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2954,689 | layer=foreground
-[20:47:13.623] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2954,689 | npcId=154 | playerId=-65536 | distance=7.03
-[20:47:13.640] [Info] [AICompanion][Mining] TARGET SET | 2954,689 | foreground
-[20:47:13.656] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a11 | status=running
-[20:47:13.705] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2953.15,690.0
-[20:47:13.706] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:13.708] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:13.708] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=6.22
-[20:47:13.866] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:13.866] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:14.028] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2952.90,691.50 | target=2954.50,689.50 | distance=2.56 | limit=5.0
-[20:47:14.028] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=2.56
-[20:47:14.029] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:14.030] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:14.352] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x8
-[20:47:14.352] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:14.352] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=73
-[20:47:14.352] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:14.373] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a11 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:14.675] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.80 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:14.972] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2954,688 | layer=foreground
-[20:47:14.972] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2954,688 | npcId=154 | playerId=-65536 | distance=7.03
-[20:47:14.982] [Info] [AICompanion][Mining] TARGET SET | 2954,688 | foreground
-[20:47:14.989] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a12 | status=running
-[20:47:14.999] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2953.15,689.0
-[20:47:14.999] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2953.98,695.41 | target=2954.50,688.50 | distance=6.93 | limit=5.0
-[20:47:15.323] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,688 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:15.323] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:15.589] [Info] [AICompanion Bridge] BUSY | action=a12 is still running; use shift+alt to cancel
-[20:47:15.647] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,688 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:15.647] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:15.806] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x9
-[20:47:15.806] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:15.807] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=74
-[20:47:15.807] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:15.968] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2953.00,691.50 | target=2954.50,688.50 | distance=3.35 | limit=5.0
-[20:47:15.968] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.35
-[20:47:16.055] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a12 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:16.505] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2952,688 | layer=foreground
-[20:47:16.506] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2952,688 | npcId=154 | playerId=-65536 | distance=5.90
-[20:47:16.517] [Info] [AICompanion][Mining] TARGET SET | 2952,688 | foreground
-[20:47:16.522] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a13 | status=running
-[20:47:16.614] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2953.85,689.0
-[20:47:16.615] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2953.98,695.41 | target=2952.50,688.50 | distance=7.07 | limit=5.0
-[20:47:16.776] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:16.942] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2952,688 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:16.942] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:17.261] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2954.00,691.44 | target=2952.50,688.50 | distance=3.30 | limit=5.0
-[20:47:17.261] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.30
-[20:47:17.264] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2952,688 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:17.264] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:17.789] [Info] [AICompanion Bridge] BUSY | action=a13 is still running; use shift+alt to cancel
-[20:47:17.955] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a13 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:18.555] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=43.19 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=13.43
-[20:47:18.555] [Info] [AICompanion][Navigation] REQUEST | id=nav13 | intent=stay_near_player | target=2952.45,689.50
-[20:47:18.555] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav13
-[20:47:18.715] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav13 | target=2952.4499511719,689.5
-[20:47:19.524] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=10.52 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:19.525] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=stay_near_player | reason=player_is_far_away | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=10.52 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=connected
-[20:47:19.686] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:19.686] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:20.493] [Info] [AICompanion][Navigation] RESULT | id=nav13 | status=completed | arrived
-[20:47:20.493] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=75
-[20:47:20.493] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:20.493] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=4.95
-[20:47:20.954] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2953,688 | layer=foreground
-[20:47:20.954] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2953,688 | npcId=154 | playerId=-65536 | distance=5.90
-[20:47:20.962] [Info] [AICompanion][Mining] TARGET SET | 2953,688 | foreground
-[20:47:20.971] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a14 | status=running
-[20:47:20.979] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2952.15,689.0
-[20:47:20.981] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2953,688 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:20.981] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:21.306] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2953.00,691.44 | target=2953.50,688.50 | distance=2.98 | limit=5.0
-[20:47:21.306] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=2.98
-[20:47:21.308] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2953,688 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:21.308] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:21.469] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=50.44 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=5.67
-[20:47:21.469] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x10
-[20:47:21.469] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:21.469] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=76
-[20:47:21.469] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:21.469] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=77
-[20:47:21.469] [Info] [AICompanion][Brain] GOAL_RESULT | collect_item | success=true | item_collected
-[20:47:21.469] [Info] [AICompanion][Actions] COLLECT ITEM COMPLETE | item=dirtmaterial | amount=1
-[20:47:21.687] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a14 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:21.938] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2954,687 | layer=foreground
-[20:47:21.938] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2954,687 | npcId=154 | playerId=-65536 | distance=5.64
-[20:47:21.951] [Info] [AICompanion][Mining] TARGET SET | 2954,687 | foreground
-[20:47:21.952] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2953.15,688.0
-[20:47:21.952] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2953.00,690.50 | target=2954.50,687.50 | distance=3.35 | limit=5.0
-[20:47:21.952] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.35
-[20:47:21.955] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:21.955] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:21.971] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a15 | status=running
-[20:47:22.277] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:22.278] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:22.437] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.64
-[20:47:22.600] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:22.601] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:22.601] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:22.924] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2954,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:22.924] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:23.387] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a15 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:23.407] [Info] [AICompanion] ITEM ADDED | ironore x1
-[20:47:23.407] [Info] [AICompanion] PICKED UP | ironore x1
-[20:47:23.408] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x11
-[20:47:23.408] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:23.408] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=78
-[20:47:23.408] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:23.408] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=79
-[20:47:23.408] [Info] [AICompanion][Actions] ITEM ACQUIRED | ironore | amount=1
-[20:47:23.408] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=44.46 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=5.64
-[20:47:23.408] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | item_outside_legacy_pickup_radius | retryIn=3.0
-[20:47:24.020] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2955,687 | layer=foreground
-[20:47:24.020] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2955,687 | npcId=154 | playerId=-65536 | distance=10.43
-[20:47:24.037] [Info] [AICompanion][Mining] TARGET SET | 2955,687 | foreground
-[20:47:24.053] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a16 | status=running
-[20:47:24.053] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2954.15,688.0
-[20:47:24.054] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2955.06,698.36 | target=2955.50,687.50 | distance=10.87 | limit=5.0
-[20:47:24.376] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=13.61 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:24.378] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=43.35 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=13.61
-[20:47:24.378] [Info] [AICompanion][Navigation] REQUEST | id=nav14 | intent=stay_near_player | target=2952.45,689.50
-[20:47:24.378] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav14
-[20:47:25.508] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:25.832] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:25.995] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:25.996] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:26.316] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2954.00,690.44 | target=2955.50,687.50 | distance=3.30 | limit=5.0
-[20:47:26.316] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.30
-[20:47:26.318] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:26.318] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:26.641] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:26.641] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:26.965] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,687 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
-[20:47:26.965] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
-[20:47:27.286] [Info] [AICompanion] INVENTORY STACKED | ironore x2
-[20:47:27.286] [Info] [AICompanion] PICKED UP | ironore x1
-[20:47:27.286] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x12
-[20:47:27.286] [Info] [AICompanion] PICKED UP | dirtmaterial x1
-[20:47:27.288] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=80
-[20:47:27.288] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
-[20:47:27.288] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=81
-[20:47:27.288] [Info] [AICompanion][Actions] ITEM ACQUIRED | ironore | amount=1
-[20:47:27.288] [Info] [AICompanion][Navigation] CANCEL REQUESTED | id=nav14 | reason=higher_priority_goal
-[20:47:27.288] [Info] [AICompanion][Brain] GOAL_CANCEL | stay_near_player | ok=true | cancellation_requested
-[20:47:27.288] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=46.46 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=6.62
-[20:47:27.288] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | item_outside_legacy_pickup_radius | retryIn=3.0
-[20:47:27.569] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a16 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
-[20:47:27.610] [Info] [AICompanion][Navigation] RESULT | id=nav14 | status=cancelled | cancelled:higher_priority_goal
-[20:47:28.261] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.64
-[20:47:28.421] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:29.227] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=13.02 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:29.227] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=stay_near_player | reason=player_is_far_away | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=13.02 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=connected
-[20:47:29.227] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=45.81 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=13.02
-[20:47:29.227] [Info] [AICompanion][Navigation] REQUEST | id=nav15 | intent=stay_near_player | target=2952.45,689.50
-[20:47:29.227] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav15
-[20:47:29.387] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav15 | target=2952.4499511719,689.5
-[20:47:30.680] [Info] [AICompanion][Navigation] RESULT | id=nav15 | status=completed | arrived
-[20:47:30.681] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=82
-[20:47:30.681] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:31.166] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=39.00 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=12.12
-[20:47:31.166] [Info] [AICompanion][Navigation] REQUEST | id=nav16 | intent=stay_near_player | target=2948.04,688.49
-[20:47:31.166] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav16
-[20:47:31.327] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav16 | target=2948.0375976563,688.48748779297
-[20:47:31.327] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:31.651] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:33.750] [Info] [AICompanion][Navigation] RESULT | id=nav16 | status=completed | arrived
-[20:47:33.750] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=83
-[20:47:33.750] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:34.075] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=6.95 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:34.075] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=6.95
-[20:47:34.237] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:35.045] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=35.36 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=14.74
-[20:47:35.045] [Info] [AICompanion][Navigation] REQUEST | id=nav17 | intent=stay_near_player | target=2948.04,688.49
-[20:47:35.045] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav17
-[20:47:35.204] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav17 | target=2948.0375976563,688.48748779297
-[20:47:36.499] [Info] [AICompanion][Navigation] RESULT | id=nav17 | status=completed | arrived
-[20:47:36.499] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=84
-[20:47:36.499] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:36.984] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=34.91 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=8.12
-[20:47:36.984] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: Рад тебя видеть.
-[20:47:36.984] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=85
-[20:47:36.984] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
-[20:47:36.984] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
-[20:47:37.144] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:37.468] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:37.954] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=33.39 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=14.78
-[20:47:37.954] [Info] [AICompanion][Navigation] REQUEST | id=nav18 | intent=stay_near_player | target=2948.04,688.49
-[20:47:37.954] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav18
-[20:47:38.116] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav18 | target=2948.0375976563,688.48748779297
-[20:47:38.923] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.81 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:38.923] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=stay_near_player | reason=player_is_far_away | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.81 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=connected
-[20:47:39.569] [Info] [AICompanion][Navigation] RESULT | id=nav18 | status=completed | arrived
-[20:47:39.569] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=86
-[20:47:39.569] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:39.894] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=6.95
-[20:47:40.054] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:40.863] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=33.36 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=14.74
-[20:47:40.863] [Info] [AICompanion][Navigation] REQUEST | id=nav19 | intent=stay_near_player | target=2948.04,688.49
-[20:47:40.864] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav19
-[20:47:41.024] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav19 | target=2948.0375976563,688.48748779297
-[20:47:42.317] [Info] [AICompanion][Navigation] RESULT | id=nav19 | status=completed | arrived
-[20:47:42.317] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=87
-[20:47:42.317] [Info] [AICompanion][Brain] GOAL_RESULT | stay_near_player | success=true | arrived
-[20:47:42.802] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.12
-[20:47:42.965] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[20:47:43.287] [Info] [AICompanion] PICKUP SCAN | drops=0
-[20:47:43.773] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=14.78 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[20:47:43.773] [Info] [AICompanion][Brain] INTENT | npcId=154 | stay_near_player | score=33.39 | reason=player_is_far_away | relationship=friendly | playerVisible=true | distance=14.78
-[20:47:43.773] [Info] [AICompanion][Navigation] REQUEST | id=nav20 | intent=stay_near_player | target=2948.04,688.49
-[20:47:43.773] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=stay_near_player | request=nav20
-[20:47:43.932] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav20 | target=2948.0375976563,688.48748779297
-[20:47:45.484] [Info] UniverseClient: Client disconnecting...
-[20:47:45.536] [Info] Client received world stop packet, leaving: Removed
-[20:47:45.632] [Info] UniverseServer: Client 'Кибара' <1> (local) disconnected for reason: 
-[20:47:45.632] [Info] UniverseServer: Stopping idle world CelestialWorld:-512638853:-768985056:-85141995:10
-[20:47:46.060] [Info] UniverseServer: Stopping UniverseServer
-[20:47:46.141] [Info] Clearing steam rich presence connection
-[20:47:49.209] [Info] Application: quit requested
-[20:47:49.209] [Info] Application: quitting...
-[20:47:49.210] [Info] Application: shutdown...
-[20:47:49.383] [Info] Root: Shutting down Root
-[20:47:49.769] [Info] Application: Destroying SDL Window
-[20:47:49.827] [Info] Application: stopped gracefully
+[21:06:36.844] [Info] Root: Preparing Root...
+[21:06:36.847] [Info] Root: Done preparing Root.
+[21:06:36.847] [Info] Client Version 1.4.4 (windows x86_64) Source ID: 8cbe6faf22282659828a194e06a08999f213769e Protocol: 747
+[21:06:36.847] [Info] Root: Scanning for asset sources in directory '..\assets\'
+[21:06:37.849] [Info] Root: Scanning for asset sources in directory '..\mods\'
+[21:06:37.851] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
+[21:06:37.851] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
+[21:06:37.851] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
+[21:06:37.851] [Info] Root: Detected unnamed asset source at '..\assets\user'
+[21:06:37.851] [Info] Loading assets from: '..\assets\packed.pak'
+[21:06:39.014] [Info] Loading assets from: '..\mods\AICompanion'
+[21:06:39.018] [Info] Loading assets from: '..\assets\user'
+[21:06:40.010] [Info] Assets digest is 31a680d837e1cc0c352dacacb6e2e54aef3a25739b213b75854f22f122b17ad5
+[21:06:40.010] [Info] Root: Loaded Assets in 3.16276 seconds
+[21:06:40.012] [Info] Application: Initializing SDL Video
+[21:06:40.020] [Info] Application: Initializing SDL Joystick
+[21:06:40.163] [Info] Application: Initializing SDL Sound
+[21:06:40.345] [Info] Initialized Steam platform services
+[21:06:40.347] [Error] Failed to instantiate discord core (err 26)
+[21:06:40.347] [Info] Was not able to authenticate with Discord and create all components, Discord services will be unavailable
+[21:06:40.349] [Info] Application: Creating SDL Window
+[21:06:40.806] [Info] Application: Enabling VSync with late swap tearing
+[21:06:40.949] [Info] Application: Opened default audio device with 44.1khz / 16 bit stereo audio, 2048 sample size buffer
+[21:06:40.966] [Info] OpenGL version: '4.6.0 NVIDIA 581.08' vendor: 'NVIDIA Corporation' renderer: 'NVIDIA GeForce GTX 750/PCIe/SSE2' shader: '4.60 NVIDIA'
+[21:06:40.973] [Info] Application: initialization...
+[21:06:40.975] [Info] Root: Loaded Configuration in 0.0019149 seconds
+[21:06:40.980] [Info] Application: renderer initialization...
+[21:06:40.983] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 128
+[21:06:40.984] [Info] Root: Loaded ImageMetadataDatabase in 3.3e-06 seconds
+[21:06:40.991] [Info] Application: main update loop...
+[21:06:41.020] [Info] Loading mods from user generated content with id '2821400577' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
+[21:06:41.020] [Info] Loading mods from user generated content with id '1378008143' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
+[21:06:41.020] [Info] Loading mods from user generated content with id '1211671617' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
+[21:06:41.020] [Info] Loading mods from user generated content with id '738608373' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
+[21:06:41.020] [Warn] User generated content with id '736593129' is not available
+[21:06:41.021] [Info] Loading mods from user generated content with id '902555153' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
+[21:06:41.021] [Info] Loading mods from user generated content with id '896717183' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
+[21:06:41.021] [Info] Loading mods from user generated content with id '729726478' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
+[21:06:41.021] [Info] Loading mods from user generated content with id '1479502162' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
+[21:06:41.021] [Info] Reloading to include all user generated content
+[21:06:41.021] [Info] Root: Reloading from disk
+[21:06:41.021] [Info] Root: Writing runtime configuration to '..\storage\starbound.config'
+[21:06:41.157] [Info] Root: Loaded Configuration in 0.001921 seconds
+[21:06:41.157] [Info] Root: Scanning for asset sources in directory '..\assets\'
+[21:06:42.581] [Info] Root: Scanning for asset sources in directory '..\mods\'
+[21:06:42.583] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
+[21:06:42.583] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
+[21:06:42.584] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
+[21:06:42.596] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
+[21:06:42.596] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
+[21:06:42.597] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
+[21:06:43.243] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
+[21:06:43.257] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
+[21:06:43.257] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
+[21:06:43.463] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'Optimizebound (Performance Improvement)' at 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'RUS_Starbound_MrHimera' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
+[21:06:43.463] [Info] Root: Detected asset source named 'Legendary Manipulator' at 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'Decorative Vehicles' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'Initial D - Toyota AE86 - Jeep Replacement Mod' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'PerfectArmorNoEffect' at 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'Parallax Removal' at 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
+[21:06:43.463] [Info] Root: Detected asset source named 'Weapon Stats' at 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
+[21:06:43.463] [Info] Root: Detected unnamed asset source at '..\assets\user'
+[21:06:43.463] [Info] Loading assets from: '..\assets\packed.pak'
+[21:06:45.047] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
+[21:06:45.823] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
+[21:06:46.062] [Info] Loading assets from: '..\mods\AICompanion'
+[21:06:46.068] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
+[21:06:46.069] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
+[21:06:46.082] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
+[21:06:46.083] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
+[21:06:46.083] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
+[21:06:46.100] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
+[21:06:46.100] [Info] Loading assets from: '..\assets\user'
+[21:06:47.410] [Info] Assets digest is 38a3d9a4bf52e821568d0bb6aa92feee9eac69f018f2016d5e1b6955a11a9463
+[21:06:47.410] [Info] Root: Loaded Assets in 6.25351 seconds
+[21:06:47.437] [Info] Root: Loaded ImageMetadataDatabase in 2.9e-06 seconds
+[21:06:47.682] [Info] Root: Loaded NameGenerator in 0.270212 seconds
+[21:06:47.900] [Info] Root: Loaded PlantDatabase in 0.217763 seconds
+[21:06:48.163] [Info] Root: Loaded ProjectileDatabase in 0.263201 seconds
+[21:06:48.659] [Info] Root: Loaded MonsterDatabase in 0.495327 seconds
+[21:06:49.105] [Info] Root: Loaded NpcDatabase in 0.446964 seconds
+[21:06:49.111] [Info] Root: Loaded StagehandDatabase in 0.0056307 seconds
+[21:06:49.119] [Info] Root: Loaded ObjectDatabase in 1.70753 seconds
+[21:06:49.121] [Info] Root: Loaded VehicleDatabase in 0.0095793 seconds
+[21:06:49.141] [Info] Root: Loaded PlayerFactory in 0.0212481 seconds
+[21:06:49.143] [Info] Root: Loaded VersioningDatabase in 0.0017998 seconds
+[21:06:49.143] [Info] Root: Loaded EntityFactory in 0.0219993 seconds
+[21:06:49.262] [Info] Root: Loaded ParticleDatabase in 0.118702 seconds
+[21:06:49.705] [Info] Root: Loaded MaterialDatabase in 0.561884 seconds
+[21:06:49.714] [Info] Root: Loaded TerrainDatabase in 0.0084412 seconds
+[21:06:49.782] [Info] Root: Loaded BiomeDatabase in 0.0681047 seconds
+[21:06:49.785] [Info] Root: Loaded LiquidsDatabase in 0.0028878 seconds
+[21:06:49.810] [Info] Root: Loaded StatusEffectDatabase in 0.0249915 seconds
+[21:06:50.301] [Info] Root: Loaded DamageDatabase in 0.491044 seconds
+[21:06:50.311] [Info] Root: Loaded EffectSourceDatabase in 0.0093887 seconds
+[21:06:50.318] [Info] Root: Loaded FunctionDatabase in 0.0073889 seconds
+[21:06:50.365] [Info] Root: Loaded TreasureDatabase in 0.0462853 seconds
+[21:06:50.754] [Info] Root: Loaded DungeonDefinitions in 0.389349 seconds
+[21:06:50.754] [Info] Root: Loaded TilesetDatabase in 8.09e-05 seconds
+[21:06:50.759] [Info] Root: Loaded StatisticsDatabase in 0.004137 seconds
+[21:06:50.759] [Info] Root: Loaded EmoteProcessor in 0.0001444 seconds
+[21:06:50.771] [Info] Root: Loaded SpeciesDatabase in 0.0121723 seconds
+[21:06:50.961] [Info] Root: Loaded QuestTemplateDatabase in 0.189686 seconds
+[21:06:50.964] [Info] Root: Loaded AiDatabase in 0.0027344 seconds
+[21:06:50.966] [Info] Root: Loaded TechDatabase in 0.0018241 seconds
+[21:06:50.995] [Info] Root: Loaded CodexDatabase in 0.0291558 seconds
+[21:06:51.442] [Info] Root: Loaded BehaviorDatabase in 0.446776 seconds
+[21:06:51.446] [Info] Root: Loaded DanceDatabase in 0.0041033 seconds
+[21:06:51.455] [Info] Root: Loaded SpawnTypeDatabase in 0.0099357 seconds
+[21:06:51.485] [Info] Root: Loaded RadioMessageDatabase in 0.0291888 seconds
+[21:06:54.770] [Info] Root: Loaded ItemDatabase in 5.62859 seconds
+[21:06:55.079] [Info] Root: Loaded CollectionDatabase in 3.59399 seconds
+[21:06:56.040] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[21:07:00.239] [Info] UniverseServer: Acquiring universe lock file
+[21:07:00.256] [Info] UniverseServer: Loading settings
+[21:07:00.259] [Info] UniverseServer: Starting UniverseServer with UUID: 768f083253fecd4495fb56cd4627a1b1
+[21:07:00.268] [Info] UniverseServer: Logged in player 'Кибара' locally
+[21:07:00.268] [Info] UniverseServer: Logged in account '<anonymous>' as player 'Кибара' from address local
+[21:07:00.342] [Info] UniverseServer: Loading system world (-512638853, -768985056, -85141995) from disk storage
+[21:07:00.345] [Info] UniverseClient: Joined server as client 1
+[21:07:00.383] [Info] UniverseServer: Reviving player at CelestialWorld:-512638853:-768985056:-85141995:10
+[21:07:00.383] [Info] UniverseServer: Client 'Кибара' <1> (local) connected
+[21:07:00.443] [Info] UniverseServer: Loading celestial world -512638853:-768985056:-85141995:10
+[21:07:00.494] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[21:07:00.494] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[21:07:00.500] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[21:07:00.501] [Info] Setting steam rich presence connection as steamid_76561198238444670
+[21:07:00.655] [Info] Protected dungeonIds for world set to (1, 65524)
+[21:07:00.848] [Info] UniverseServer: Warping player 1 to CelestialWorld:-512638853:-768985056:-85141995:10=2943.04.685.987
+[21:07:00.992] [Info] [AICompanion][Brain] READY | version=0.3.1 | npcId=154 | dominantTrait=cautious
+[21:07:00.993] [Info] [AICompanion] INVENTORY INITIALIZED | Slots: 6/20
+[21:07:00.993] [Info] [AICompanion] ===== PLAYER MEMORY LOADED =====
+[21:07:00.993] [Info] [AICompanion] FACTS LOADED | Player: Кибара | Name fact: Кибара
+[21:07:00.993] [Info] [AICompanion] Player: Кибара | Interactions: 2 | Memories: 4 | Aggression: 0 | Relationship: friendly
+[21:07:00.993] [Info] [AICompanion] Known players: 1
+[21:07:00.993] [Info] [AICompanion] ===============================
+[21:07:00.993] [Info] [AICompanion][Mining] MODULE INITIALIZED | explicit-target mode | v0.3.7
+[21:07:00.993] [Info] [AICompanion][WorldAPI] API INITIALIZED | version=1
+[21:07:00.993] [Info] [AICompanion] ITEM PICKUP / EQUIPMENT / LOOT SYSTEMS INSTALLED
+[21:07:00.993] [Info] [AICompanion][Actions] READY | connected=socialize,collect_item,explore | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected
+[21:07:00.993] [Info] [AICompanion][Integration] UPDATE CHAIN INSTALLED | legacy+brain
+[21:07:00.993] [Info] [AICompanion] AI BRAIN INTEGRATED | v0.3.3
+[21:07:01.024] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:01.024] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:01.187] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[21:07:01.369] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: Ты надолго здесь?
+[21:07:01.684] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=30.98 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=9.46
+[21:07:01.684] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | socialize | speech_cooldown | retryIn=25.0
+[21:07:02.655] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=17.43
+[21:07:03.791] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:05.562] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.88 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:06.695] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:06.695] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:09.605] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:10.414] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=7.70 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:10.416] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=7.70 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:07:11.730] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[21:07:12.516] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:12.516] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:15.263] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:15.424] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:18.333] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:18.333] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:20.111] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:20.111] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=5.40 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:07:21.243] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:24.152] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:24.152] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:24.960] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:25.929] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=33.82 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=5.40
+[21:07:25.929] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: Что нового?
+[21:07:25.929] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=88
+[21:07:25.929] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[21:07:25.929] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[21:07:26.899] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.40
+[21:07:27.061] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:29.809] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:29.809] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=5.40 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:07:29.971] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:29.972] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:32.884] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:34.660] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:35.791] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:35.791] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:38.698] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:39.508] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:39.508] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=5.40 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:07:41.608] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:41.608] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:44.356] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:44.517] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:47.427] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:47.427] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:49.206] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:49.206] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=5.40 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:07:50.175] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=26.82 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=5.40
+[21:07:50.177] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 2 | Recent events: 4 | Last event: none | Dialogue: Как прошла твоя дорога?
+[21:07:50.177] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=89
+[21:07:50.177] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[21:07:50.177] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[21:07:50.336] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:51.144] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.40
+[21:07:53.245] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:53.245] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:54.053] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.40 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:56.258] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:56.851] [Info] [AICompanion] ===== KNOWN PLAYER =====
+[21:07:56.851] [Info] [AICompanion] Welcome back, Кибара
+[21:07:56.851] [Info] [AICompanion] Previous interactions: 2
+[21:07:56.851] [Info] [AICompanion] Previous memories: 4
+[21:07:56.851] [Info] [AICompanion] ==========================
+[21:07:56.851] [Info] [AICompanion] PREFERENCES READY | Player: Кибара | Activities: 0 | Items: 0 | Dislikes: 0
+[21:07:56.851] [Info] [AICompanion] LONG-TERM FACT SAVED | Player name: Кибара
+[21:07:56.851] [Info] [AICompanion] ===== RELATIONSHIP REACTION =====
+[21:07:56.851] [Info] [AICompanion] Player: Кибара
+[21:07:56.851] [Info] [AICompanion] Aggression: 0
+[21:07:56.851] [Info] [AICompanion] Relationship: friendly
+[21:07:56.851] [Info] [AICompanion] Reaction: Опять ты. Уже начинаю привыкать.
+[21:07:56.851] [Info] [AICompanion] ===================================
+[21:07:56.851] [Info] [AICompanion] ===== PLAYER MEMORY =====
+[21:07:56.851] [Info] [AICompanion] Name: Кибара
+[21:07:56.851] [Info] [AICompanion] Player ID: 8a2d62f4f667c11e74cd95dc402b51fe
+[21:07:56.851] [Info] [AICompanion] Interactions: 3
+[21:07:56.851] [Info] [AICompanion] Memories: 5
+[21:07:56.851] [Info] [AICompanion] Meeting number: 3
+[21:07:56.852] [Info] [AICompanion] Last memory: Кибара пришёл ко мне. Во время встречи №3 я сказал: Опять ты. Уже начинаю привыкать.
+[21:07:56.852] [Info] [AICompanion] ===========================
+[21:07:56.852] [Info] [AICompanion][Personality] EXPERIENCE | event=player_interaction | dominantTrait=caution | mood=happy | strength=0.48 | duration=12.0 | learned=90
+[21:07:58.904] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=2.57 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=2.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:07:58.904] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=2.57 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:07:59.066] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:07:59.067] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:07:59.227] [Info] [AICompanion] ===== KNOWN PLAYER =====
+[21:07:59.227] [Info] [AICompanion] Welcome back, Кибара
+[21:07:59.227] [Info] [AICompanion] Previous interactions: 3
+[21:07:59.227] [Info] [AICompanion] Previous memories: 6
+[21:07:59.227] [Info] [AICompanion] ==========================
+[21:07:59.227] [Info] [AICompanion] PREFERENCES READY | Player: Кибара | Activities: 0 | Items: 0 | Dislikes: 0
+[21:07:59.227] [Info] [AICompanion] LONG-TERM FACT SAVED | Player name: Кибара
+[21:07:59.227] [Info] [AICompanion] ===== RELATIONSHIP REACTION =====
+[21:07:59.227] [Info] [AICompanion] Player: Кибара
+[21:07:59.227] [Info] [AICompanion] Aggression: 0
+[21:07:59.227] [Info] [AICompanion] Relationship: friendly
+[21:07:59.227] [Info] [AICompanion] Reaction: Хорошо, что ты заглянул.
+[21:07:59.227] [Info] [AICompanion] ===================================
+[21:07:59.227] [Info] [AICompanion] ===== PLAYER MEMORY =====
+[21:07:59.227] [Info] [AICompanion] Name: Кибара
+[21:07:59.227] [Info] [AICompanion] Player ID: 8a2d62f4f667c11e74cd95dc402b51fe
+[21:07:59.227] [Info] [AICompanion] Interactions: 4
+[21:07:59.227] [Info] [AICompanion] Memories: 7
+[21:07:59.228] [Info] [AICompanion] Meeting number: 4
+[21:07:59.228] [Info] [AICompanion] Last memory: Кибара пришёл ко мне. Во время встречи №4 я сказал: Хорошо, что ты заглянул.
+[21:07:59.228] [Info] [AICompanion] ===========================
+[21:07:59.228] [Info] [AICompanion][Personality] EXPERIENCE | event=player_interaction | dominantTrait=caution | mood=happy | strength=0.48 | duration=12.0 | learned=91
+[21:08:01.417] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[21:08:01.916] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[21:08:01.986] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:03.765] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=17.28 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=4.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:04.898] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:04.898] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:08:06.609] [Info] [AICompanion] ===== KNOWN PLAYER =====
+[21:08:06.609] [Info] [AICompanion] Welcome back, Кибара
+[21:08:06.609] [Info] [AICompanion] Previous interactions: 4
+[21:08:06.609] [Info] [AICompanion] Previous memories: 8
+[21:08:06.609] [Info] [AICompanion] ==========================
+[21:08:06.609] [Info] [AICompanion] PREFERENCES READY | Player: Кибара | Activities: 0 | Items: 0 | Dislikes: 0
+[21:08:06.609] [Info] [AICompanion] LONG-TERM FACT SAVED | Player name: Кибара
+[21:08:06.609] [Info] [AICompanion] ===== RELATIONSHIP REACTION =====
+[21:08:06.609] [Info] [AICompanion] Player: Кибара
+[21:08:06.609] [Info] [AICompanion] Aggression: 0
+[21:08:06.610] [Info] [AICompanion] Relationship: friendly
+[21:08:06.610] [Info] [AICompanion] Reaction: Давно мы не разговаривали.
+[21:08:06.610] [Info] [AICompanion] ===================================
+[21:08:06.610] [Info] [AICompanion] ===== PLAYER MEMORY =====
+[21:08:06.610] [Info] [AICompanion] Name: Кибара
+[21:08:06.610] [Info] [AICompanion] Player ID: 8a2d62f4f667c11e74cd95dc402b51fe
+[21:08:06.610] [Info] [AICompanion] Interactions: 5
+[21:08:06.610] [Info] [AICompanion] Memories: 9
+[21:08:06.610] [Info] [AICompanion] Meeting number: 5
+[21:08:06.610] [Info] [AICompanion] Last memory: Кибара пришёл ко мне. Во время встречи №5 я сказал: Давно мы не разговаривали.
+[21:08:06.610] [Info] [AICompanion] ===========================
+[21:08:06.610] [Info] [AICompanion][Personality] EXPERIENCE | event=player_interaction | dominantTrait=caution | mood=happy | strength=0.48 | duration=12.0 | learned=92
+[21:08:07.814] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:08.616] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=23.35 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=6.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:08.616] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=23.35 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:08:10.717] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:10.719] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:08:11.526] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=50.46 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=8.97
+[21:08:11.527] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | legacy_pickup_did_not_confirm_item | retryIn=3.0
+[21:08:12.011] [Info] [AICompanion] INVENTORY STACKED | cobblestonematerial x777
+[21:08:12.011] [Info] [AICompanion] PICKED UP | cobblestonematerial x775
+[21:08:12.011] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=happy | strength=0.48 | duration=6.5 | learned=93
+[21:08:12.011] [Info] [AICompanion][Actions] ITEM ACQUIRED | cobblestonematerial | amount=775
+[21:08:12.497] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.97
+[21:08:13.466] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.97 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=6.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:13.513] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[21:08:13.628] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:14.437] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=29.35 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=8.97
+[21:08:14.437] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 5 | Recent events: 10 | Last event: none | Dialogue: Давно тебя не видел.
+[21:08:14.437] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=happy | strength=0.48 | duration=3.8 | learned=94
+[21:08:14.437] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[21:08:14.437] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[21:08:15.407] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.09
+[21:08:15.663] [Info] [AICompanion] ===== KNOWN PLAYER =====
+[21:08:15.663] [Info] [AICompanion] Welcome back, Кибара
+[21:08:15.663] [Info] [AICompanion] Previous interactions: 5
+[21:08:15.663] [Info] [AICompanion] Previous memories: 10
+[21:08:15.663] [Info] [AICompanion] ==========================
+[21:08:15.663] [Info] [AICompanion] PREFERENCES READY | Player: Кибара | Activities: 0 | Items: 0 | Dislikes: 0
+[21:08:15.663] [Info] [AICompanion] LONG-TERM FACT SAVED | Player name: Кибара
+[21:08:15.663] [Info] [AICompanion] ===== RELATIONSHIP REACTION =====
+[21:08:15.663] [Info] [AICompanion] Player: Кибара
+[21:08:15.663] [Info] [AICompanion] Aggression: 0
+[21:08:15.663] [Info] [AICompanion] Relationship: friendly
+[21:08:15.663] [Info] [AICompanion] Reaction: Рад тебя видеть.
+[21:08:15.664] [Info] [AICompanion] ===================================
+[21:08:15.664] [Info] [AICompanion] ===== PLAYER MEMORY =====
+[21:08:15.664] [Info] [AICompanion] Name: Кибара
+[21:08:15.664] [Info] [AICompanion] Player ID: 8a2d62f4f667c11e74cd95dc402b51fe
+[21:08:15.664] [Info] [AICompanion] Interactions: 6
+[21:08:15.664] [Info] [AICompanion] Memories: 11
+[21:08:15.664] [Info] [AICompanion] Meeting number: 6
+[21:08:15.664] [Info] [AICompanion] Last memory: Кибара пришёл ко мне. Во время встречи №6 я сказал: Рад тебя видеть.
+[21:08:15.664] [Info] [AICompanion] ===========================
+[21:08:15.664] [Info] [AICompanion][Personality] EXPERIENCE | event=player_interaction | dominantTrait=caution | mood=happy | strength=0.48 | duration=12.0 | learned=95
+[21:08:16.538] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:16.868] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:08:18.144] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2955,692 | layer=foreground
+[21:08:18.144] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2955,692 | npcId=154 | playerId=-65536 | distance=6.07
+[21:08:18.154] [Info] [AICompanion][Mining] TARGET SET | 2955,692 | foreground
+[21:08:18.155] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2956.85,693.0
+[21:08:18.156] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2963.00,697.44 | target=2955.50,692.50 | distance=8.98 | limit=5.0
+[21:08:18.160] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a1 | status=running
+[21:08:18.318] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=4.97 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=8.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:18.318] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=4.97 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:08:19.127] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,692 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:19.127] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:19.286] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2957.00,695.44 | target=2955.50,692.50 | distance=3.30 | limit=5.0
+[21:08:19.286] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=3.30
+[21:08:19.448] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:19.449] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,692 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:19.449] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:19.772] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,692 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:19.772] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:20.257] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x13
+[21:08:20.257] [Info] [AICompanion] PICKED UP | dirtmaterial x1
+[21:08:20.257] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=happy | strength=0.48 | duration=7.3 | learned=96
+[21:08:20.257] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
+[21:08:20.257] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=50.47 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=8.17
+[21:08:20.257] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | item_outside_legacy_pickup_radius | retryIn=3.0
+[21:08:20.277] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a1 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
+[21:08:21.178] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2947,693 | layer=foreground
+[21:08:21.178] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2947,693 | npcId=154 | playerId=-65536 | distance=5.52
+[21:08:21.194] [Info] [AICompanion][Mining] TARGET SET | 2947,693 | foreground
+[21:08:21.210] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a2 | status=running
+[21:08:21.227] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2948.85,694.0
+[21:08:21.227] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2954.51,694.33 | target=2947.50,693.50 | distance=7.06 | limit=5.0
+[21:08:21.228] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=5.53
+[21:08:21.874] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2947,693 | material=cobblestone | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:21.875] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=cobblestone | damage=1.5
+[21:08:22.199] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2947,693 | material=cobblestone | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:22.199] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=cobblestone | damage=1.5
+[21:08:22.358] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:22.520] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2949.00,689.50 | target=2947.50,693.50 | distance=4.27 | limit=5.0
+[21:08:22.520] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=4.27
+[21:08:22.522] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2947,693 | material=cobblestone | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:22.522] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=cobblestone | damage=1.5
+[21:08:22.683] [Info] [AICompanion] PICKUP SCAN | drops=1
+[21:08:22.683] [Info] [AICompanion] INVENTORY STACKED | cobblestonematerial x778
+[21:08:22.683] [Info] [AICompanion] PICKED UP | cobblestonematerial x1
+[21:08:22.683] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=happy | strength=0.48 | duration=4.8 | learned=97
+[21:08:22.683] [Info] [AICompanion][Actions] ITEM ACQUIRED | cobblestonematerial | amount=1
+[21:08:22.976] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a2 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
+[21:08:23.172] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=5.28 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=8.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:24.310] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2955,689 | layer=foreground
+[21:08:24.310] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2955,689 | npcId=154 | playerId=-65536 | distance=5.35
+[21:08:24.314] [Info] [AICompanion][Mining] TARGET SET | 2955,689 | foreground
+[21:08:24.325] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a3 | status=running
+[21:08:24.460] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2956.85,690.0
+[21:08:24.460] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2956.00,694.50 | target=2955.50,689.50 | distance=5.02 | limit=5.0
+[21:08:24.460] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=5.0249376296997 | reachCheck=false
+[21:08:24.460] [Info] [AICompanion][Mining] PATH FAILED | attempt=1
+[21:08:25.259] [Info] [AICompanion Bridge] BUSY | action=a3 is still running; use shift+alt to cancel
+[21:08:25.269] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:26.142] [Info] [AICompanion Bridge] BUSY | action=a3 is still running; use shift+alt to cancel
+[21:08:27.210] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2957.07,695.50 | target=2955.50,689.50 | distance=6.20 | limit=5.0
+[21:08:27.241] [Info] [AICompanion Bridge] BUSY | action=a3 is still running; use shift+alt to cancel
+[21:08:27.371] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2954.15,690.0
+[21:08:27.856] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:27.856] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:28.017] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=0.14 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=8.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:28.018] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=0.14 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:08:28.180] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:28.182] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2955,689 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:28.182] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:28.502] [Info] [AICompanion] PICKUP SCAN | drops=1
+[21:08:28.502] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x14
+[21:08:28.502] [Info] [AICompanion] PICKED UP | dirtmaterial x1
+[21:08:28.502] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=98
+[21:08:28.502] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
+[21:08:28.541] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a3 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
+[21:08:28.664] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=true | targetDistance=nil | reachCheck=false
+[21:08:29.792] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2956,688 | layer=foreground
+[21:08:29.792] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2956,688 | npcId=154 | playerId=-65536 | distance=8.18
+[21:08:29.796] [Info] [AICompanion][Mining] TARGET SET | 2956,688 | foreground
+[21:08:29.797] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2957.85,689.0
+[21:08:29.797] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2959.00,695.50 | target=2956.50,688.50 | distance=7.43 | limit=5.0
+[21:08:29.797] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=7.4330344200134 | reachCheck=false
+[21:08:29.797] [Info] [AICompanion][Mining] PATH FAILED | attempt=1
+[21:08:29.807] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a4 | status=running
+[21:08:30.674] [Info] [AICompanion Bridge] BUSY | action=a4 is still running; use shift+alt to cancel
+[21:08:31.088] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:32.547] [Info] [AICompanion][Mining] TARGET OUT OF REACH | npc=2959.00,695.50 | target=2956.50,688.50 | distance=7.43 | limit=5.0
+[21:08:32.709] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2955.15,689.0
+[21:08:32.709] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2959.00,695.50 | target=2956.50,688.50 | distance=7.43 | limit=5.0
+[21:08:32.709] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=7.4330344200134 | reachCheck=false
+[21:08:32.709] [Info] [AICompanion][Mining] PATH FAILED | attempt=2
+[21:08:32.871] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=12.42 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=8.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:33.456] [Info] [AICompanion Bridge] BUSY | action=a4 is still running; use shift+alt to cancel
+[21:08:34.003] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:34.325] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:08:35.619] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2957.85,689.0
+[21:08:35.619] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2959.00,695.50 | target=2956.50,688.50 | distance=7.43 | limit=5.0
+[21:08:35.619] [Info] [AICompanion][MiningNavigation] PATH FAILED | moveResult=false | targetDistance=7.4330344200134 | reachCheck=false
+[21:08:35.619] [Info] [AICompanion][Mining] PATH FAILED | attempt=3
+[21:08:35.619] [Info] [AICompanion][Mining] TARGET CANCELLED | unreachable after 3 path attempts
+[21:08:35.789] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a4 | status=failed | mined=false | targetCleared=false | felled=false | reason=pathfinding failed repeatedly | error=nil
+[21:08:36.273] [Info] [AICompanion Bridge] AIM TARGET | kind=tile | tile=2962,694 | layer=foreground
+[21:08:36.273] [Info] [AICompanion Bridge] SENT | command=mine_tile | tile=2962,694 | npcId=154 | playerId=-65536 | distance=5.40
+[21:08:36.281] [Info] [AICompanion][Mining] TARGET SET | 2962,694 | foreground
+[21:08:36.289] [Info] [AICompanion Bridge] ACTION ACCEPTED | mine_tile | actionId=a5 | status=running
+[21:08:36.427] [Info] [AICompanion][MiningNavigation] PATH START | target approach=2963.85,695.0
+[21:08:36.429] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2962,694 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:36.429] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:36.752] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2962,694 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:36.753] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:36.912] [Info] [AICompanion][Mining] REACH CHECK | kind=tile | npc=2963.00,697.44 | target=2962.50,694.50 | distance=2.98 | limit=5.0
+[21:08:36.912] [Info] [AICompanion][MiningNavigation] PATH ARRIVED | targetDistance=2.98
+[21:08:36.912] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:37.077] [Info] [AICompanion][Mining] TILE DAMAGE REQUEST | tile=2962,694 | material=dirt | tool=copperpickaxe | damage=1.5 | harvestLevel=99
+[21:08:37.077] [Info] [AICompanion][Mining] TILE HIT | tool=copperpickaxe | material=dirt | damage=1.5
+[21:08:37.236] [Info] [AICompanion] INVENTORY STACKED | dirtmaterial x15
+[21:08:37.236] [Info] [AICompanion] PICKED UP | dirtmaterial x1
+[21:08:37.236] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=99
+[21:08:37.236] [Info] [AICompanion][Actions] ITEM ACQUIRED | dirtmaterial | amount=1
+[21:08:37.722] [Info] [AICompanion Bridge] ACTION FINISHED | name=mine_tile | actionId=a5 | status=completed | mined=false | targetCleared=true | felled=false | reason=tile already empty | error=nil
+[21:08:37.726] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.36 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=8.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[21:08:37.726] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.36 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
+[21:08:38.692] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=25.40 | reason=player_is_nearby | relationship=friendly | playerVisible=true | distance=13.49
+[21:08:38.692] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | socialize | player_outside_dialogue_range | retryIn=3.0
+[21:08:40.311] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.60 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=13.49
+[21:08:40.470] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[21:08:40.792] [Info] [AICompanion] PICKUP SCAN | drops=0
+[21:08:42.039] [Info] UniverseClient: Client disconnecting...
+[21:08:42.084] [Info] Client received world stop packet, leaving: Removed
+[21:08:42.274] [Info] UniverseServer: Client 'Кибара' <1> (local) disconnected for reason: 
+[21:08:42.274] [Info] UniverseServer: Stopping idle world CelestialWorld:-512638853:-768985056:-85141995:10
+[21:08:42.719] [Info] UniverseServer: Stopping UniverseServer
+[21:08:42.814] [Info] Clearing steam rich presence connection
+[21:08:44.344] [Info] Application: quit requested
+[21:08:44.344] [Info] Application: quitting...
+[21:08:44.344] [Info] Application: shutdown...
+[21:08:44.505] [Info] Root: Shutting down Root
+[21:08:44.957] [Info] Application: Destroying SDL Window
+[21:08:45.047] [Info] Application: stopped gracefully
