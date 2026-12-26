@@ -40,6 +40,18 @@ local inRange = evaluate(8)
 assert(inRange.intent == "socialize",
   "socialize should remain available when the player is visible and in range")
 
+local resourceGoal = Goals.evaluate({
+  resourceNearby = true,
+  nearbyResource = { material = "copperore", position = { 5, 0 } },
+  healthRatio = 1,
+  threatLevel = 0,
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 1,
+  playerVisible = false
+}, personality, nil)
+assert(resourceGoal.intent == "gather_resource",
+  "a safe discovered ore target should create an autonomous gathering goal")
+
 local manualTask = evaluate(5, { manualActionActive = true })
 assert(manualTask.intent ~= "socialize",
   "manual player-directed actions must suppress autonomous social goals")
