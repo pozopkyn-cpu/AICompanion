@@ -34,4 +34,44 @@ local savedDiscovery = Personality.getNeeds().discovery
 local Reloaded = dofile("npc/scripts/companion_personality.lua")
 assert(Reloaded.getNeeds().discovery == savedDiscovery, "needs should persist in storage")
 
-print("PASS: personality motivational needs")
+-- Verify that accumulated drives actually influence the scorer.
+local Goals = dofile("npc/scripts/companion_goals.lua")
+local mockPersonality = {
+  getTrait = function() return 50 end,
+  getMood = function() return "neutral", 0 end,
+  getNeeds = function() return { discovery = 0, social = 0, autonomy = 0 } end
+}
+local emptyMemory = nil
+local aloneContext = {
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 0,
+  explorationAllowed = true,
+  playerVisible = false
+}
+local lowExplore = Goals.evaluate(aloneContext, mockPersonality, emptyMemory)
+mockPersonality.getNeeds = function()
+  return { discovery = 100, social = 0, autonomy = 100 }
+end
+local highExplore = Goals.evaluate(aloneContext, mockPersonality, emptyMemory)
+assert(highExplore.intent == "explore", "exploration drive should select explore when no players are nearby")
+assert(highExplore.score > lowExplore.score, "discovery/autonomy drives should raise exploration priority")
+
+local nearPlayerContext = {
+  playerVisible = true,
+  playerDistance = 3,
+  playerIdentity = nil,
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 1
+}
+mockPersonality.getNeeds = function()
+  return { discovery = 0, social = 0, autonomy = 0 }
+end
+local lowSocial = Goals.evaluate(nearPlayerContext, mockPersonality, emptyMemory)
+mockPersonality.getNeeds = function()
+  return { discovery = 0, social = 100, autonomy = 0 }
+end
+local highSocial = Goals.evaluate(nearPlayerContext, mockPersonality, emptyMemory)
+assert(highSocial.intent == "socialize", "social drive should support socializing when a player is visible")
+assert(highSocial.score > lowSocial.score, "social drive should raise social goal priority")
+
+print("PASS: personality motivational needs and goal scoring")
