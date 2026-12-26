@@ -16,5 +16,14 @@
     "category": "AICompanion Mining",
     "script": "/npc/scripts/companion_mining_actions.lua",
     "output": {}
+  },
+  "companionNavigationMoveToTarget": {
+    "type": "action",
+    "name": "companionNavigationMoveToTarget",
+    "title": "Move to AI navigation target",
+    "properties": {},
+    "category": "AICompanion Navigation",
+    "script": "/npc/scripts/companion_navigation_actions.lua",
+    "output": {}
   }
 }
