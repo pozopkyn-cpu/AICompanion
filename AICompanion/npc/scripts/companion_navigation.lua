@@ -4,6 +4,7 @@
 -- claim that a cancellation flag can interrupt an in-flight engine call.
 
 local Navigation = {}
+local taskRuntime = CompanionTaskRuntime
 local nextId = 0
 local activeRequest = nil
 local lastResult = nil
@@ -41,6 +42,10 @@ function Navigation.begin(intent, position, metadata)
     startedAt = elapsed,
     lastWarningAt = 0
   }
+  if type(taskRuntime) == "table" and type(taskRuntime.begin) == "function" then
+    local taskOk, taskId = taskRuntime.begin(intent, position, metadata)
+    if taskOk then activeRequest.taskId = taskId end
+  end
   lastResult = nil
 
   if type(sb) == "table" and type(sb.logInfo) == "function" then
@@ -103,6 +108,16 @@ function Navigation.finish(id, success, outcome)
   }
   activeRequest = nil
 
+  if type(taskRuntime) == "table" and request.taskId then
+    if cancelled and type(taskRuntime.pause) == "function" then
+      taskRuntime.pause(request.taskId, request.cancelReason or "navigation_cancelled")
+    elseif confirmedSuccess and type(taskRuntime.complete) == "function" then
+      taskRuntime.complete({ navigationId = request.id, target = lastResult.position })
+    elseif type(taskRuntime.fail) == "function" then
+      taskRuntime.fail(finalOutcome, { navigationId = request.id, target = lastResult.position })
+    end
+  end
+
   if type(sb) == "table" and type(sb.logInfo) == "function" then
     sb.logInfo("[AICompanion][Navigation] RESULT | id=" .. request.id ..
       " | status=" .. lastResult.status .. " | " .. finalOutcome)
@@ -142,7 +157,11 @@ function Navigation.getLastResult()
 end
 
 function Navigation.update(dt)
-  elapsed = elapsed + math.max(0, tonumber(dt) or 0)
+  local step = math.max(0, tonumber(dt) or 0)
+  elapsed = elapsed + step
+  if type(taskRuntime) == "table" and type(taskRuntime.update) == "function" then
+    taskRuntime.update(step)
+  end
   if not activeRequest then return end
   local age = math.max(0, elapsed - (tonumber(activeRequest.startedAt) or elapsed))
   local lastWarning = tonumber(activeRequest.lastWarningAt) or 0
@@ -157,6 +176,6 @@ function Navigation.update(dt)
   end
 end
 
-Navigation.version = "0.4.0"
+Navigation.version = "0.4.1"
 CompanionNavigation = Navigation
 return Navigation
