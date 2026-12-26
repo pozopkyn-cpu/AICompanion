@@ -291,6 +291,7 @@ function Brain.completeGoal(success, outcome, details)
       explore = { discovery = 32, autonomy = 12 },
       investigate = { discovery = 24 },
       collect_item = { autonomy = 10 },
+      gather_resource = { autonomy = 18, discovery = 6 },
       continue_task = { autonomy = 12 }
     }
     local reward = rewards[intent]
