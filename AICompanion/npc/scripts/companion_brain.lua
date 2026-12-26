@@ -420,7 +420,8 @@ function Brain.update(dt, context, actions)
       distance and string.format("%.2f", distance) or "none",
       tostring(context.playerIdentity or context.sensorNearestPlayerIdentity or "none"),
       tostring(context.playerRelationship or "unknown"),
-      type(registeredActions[decision.intent]) == "function" and "connected" or "missing"
+      decision.intent == "idle" and "not_required"
+        or (type(registeredActions[decision.intent]) == "function" and "connected" or "missing")
     ))
   end
 
