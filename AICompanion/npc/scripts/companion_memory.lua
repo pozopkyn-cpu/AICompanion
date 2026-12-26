@@ -1,5 +1,5 @@
 -- AICompanion: autobiographical memory integrated with legacy playersMemory
--- Version: 0.2.1
+-- Version: 0.3.0
 -- IMPORTANT: player profiles remain in storage.playersMemory, the table already
 -- used by the active companion.lua. This module must never fork that data.
 
@@ -165,6 +165,10 @@ function Memory.observePlayer(identity, displayName, entityId, stableIdentity)
   if type(person.dislikes) ~= "table" then person.dislikes = {} end
   person.interactions = tonumber(person.interactions) or 0
   person.aggression = math.max(0, tonumber(person.aggression) or 0)
+  -- Bond is separate from aggression: a player can be familiar and trusted
+  -- without changing the legacy combat/hostility thresholds.
+  person.bond = clamp(person.bond or 0, -100, 100)
+  person.bondEvents = math.max(0, tonumber(person.bondEvents) or 0)
   person.relationship = relationshipForAggression(person.aggression)
   return person
 end
@@ -186,15 +190,37 @@ function Memory.recordPlayerInteraction(identity, interaction, details, aggressi
   person.aggression = math.max(0, (tonumber(person.aggression) or 0) + delta)
   person.relationship = relationshipForAggression(person.aggression)
 
+  -- Build a player-specific relationship from confirmed events. This is
+  -- intentionally independent of aggression so legacy hostility remains intact.
+  local bondChanges = {
+    interacted = 2,
+    gave_gift = 8,
+    helped_player = 10,
+    protected_player = 10,
+    attacked_companion = -25,
+    abandoned_companion = -8
+  }
+  local bondChange = bondChanges[kind] or 0
+  person.bond = clamp((tonumber(person.bond) or 0) + bondChange, -100, 100)
+  if bondChange ~= 0 then
+    person.bondEvents = (tonumber(person.bondEvents) or 0) + 1
+    person.lastBondEvent = kind
+    person.lastBondChange = bondChange
+  end
+
   local payload = {
     kind = kind,
     details = cleanValue(details or {}, 0) or {},
-    aggressionDelta = delta
+    aggressionDelta = delta,
+    bondChange = bondChange,
+    bond = person.bond
   }
   local eventId = Memory.recordEvent("player_interaction", {
     playerIdentity = key,
     interaction = kind,
     aggressionDelta = delta,
+    bondChange = bondChange,
+    bond = person.bond,
     details = payload.details
   }, delta > 0 and 3 or 1)
   payload.eventId = eventId
@@ -218,6 +244,22 @@ function Memory.getPlayerRelationship(identity)
   local person = Memory.getPlayer(identity)
   if not person then return "unknown" end
   return relationshipForAggression(person.aggression)
+end
+
+function Memory.getPlayerBond(identity)
+  local person = Memory.getPlayer(identity)
+  if not person then return 0 end
+  return clamp(person.bond or 0, -100, 100)
+end
+
+function Memory.getPlayerDisposition(identity)
+  local bond = Memory.getPlayerBond(identity)
+  if bond >= 65 then return "close_friend" end
+  if bond >= 30 then return "trusted" end
+  if bond >= 10 then return "acquaintance" end
+  if bond <= -50 then return "deeply_distrusted" end
+  if bond <= -20 then return "distrusted" end
+  return "stranger"
 end
 
 function Memory.getRecentEvents(limit, kind)
