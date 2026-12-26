@@ -1,251 +1,496 @@
-[22:48:27.810] [Info] Root: Preparing Root...
-[22:48:27.812] [Info] Root: Done preparing Root.
-[22:48:27.812] [Info] Client Version 1.4.4 (windows x86_64) Source ID: 8cbe6faf22282659828a194e06a08999f213769e Protocol: 747
-[22:48:27.812] [Info] Root: Scanning for asset sources in directory '..\assets\'
-[22:48:28.848] [Info] Root: Scanning for asset sources in directory '..\mods\'
-[22:48:28.851] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
-[22:48:28.852] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
-[22:48:28.852] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
-[22:48:28.852] [Info] Root: Detected unnamed asset source at '..\assets\user'
-[22:48:28.852] [Info] Loading assets from: '..\assets\packed.pak'
-[22:48:30.127] [Info] Loading assets from: '..\mods\AICompanion'
-[22:48:30.132] [Info] Loading assets from: '..\assets\user'
-[22:48:31.124] [Info] Assets digest is baeafa7de17144c8c4b58fb2812a6e98530bda9f54f1dd163c2c01afd7be63b5
-[22:48:31.126] [Info] Root: Loaded Assets in 3.31328 seconds
-[22:48:31.127] [Info] Application: Initializing SDL Video
-[22:48:31.137] [Info] Application: Initializing SDL Joystick
-[22:48:31.287] [Info] Application: Initializing SDL Sound
-[22:48:31.437] [Info] Initialized Steam platform services
-[22:48:31.440] [Error] Failed to instantiate discord core (err 26)
-[22:48:31.440] [Info] Was not able to authenticate with Discord and create all components, Discord services will be unavailable
-[22:48:31.441] [Info] Application: Creating SDL Window
-[22:48:31.917] [Info] Application: Enabling VSync with late swap tearing
-[22:48:32.016] [Info] Application: Opened default audio device with 44.1khz / 16 bit stereo audio, 2048 sample size buffer
-[22:48:32.080] [Info] OpenGL version: '4.6.0 NVIDIA 581.08' vendor: 'NVIDIA Corporation' renderer: 'NVIDIA GeForce GTX 750/PCIe/SSE2' shader: '4.60 NVIDIA'
-[22:48:32.089] [Info] Application: initialization...
-[22:48:32.090] [Info] Root: Loaded Configuration in 0.0015898 seconds
-[22:48:32.096] [Info] Application: renderer initialization...
-[22:48:32.099] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 128
-[22:48:32.100] [Info] Root: Loaded ImageMetadataDatabase in 3.4e-06 seconds
-[22:48:32.107] [Info] Application: main update loop...
-[22:48:32.138] [Info] Loading mods from user generated content with id '2821400577' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
-[22:48:32.138] [Info] Loading mods from user generated content with id '1378008143' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
-[22:48:32.138] [Info] Loading mods from user generated content with id '1211671617' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
-[22:48:32.138] [Info] Loading mods from user generated content with id '738608373' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
-[22:48:32.138] [Warn] User generated content with id '736593129' is not available
-[22:48:32.140] [Info] Loading mods from user generated content with id '902555153' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
-[22:48:32.140] [Info] Loading mods from user generated content with id '896717183' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
-[22:48:32.140] [Info] Loading mods from user generated content with id '729726478' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
-[22:48:32.142] [Info] Loading mods from user generated content with id '1479502162' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
-[22:48:32.142] [Info] Reloading to include all user generated content
-[22:48:32.142] [Info] Root: Reloading from disk
-[22:48:32.142] [Info] Root: Writing runtime configuration to '..\storage\starbound.config'
-[22:48:32.356] [Info] Root: Loaded Configuration in 0.0027588 seconds
-[22:48:32.356] [Info] Root: Scanning for asset sources in directory '..\assets\'
-[22:48:33.705] [Info] Root: Scanning for asset sources in directory '..\mods\'
-[22:48:33.708] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
-[22:48:33.708] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
-[22:48:33.709] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
-[22:48:33.720] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
-[22:48:33.720] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
-[22:48:33.720] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
-[22:48:34.412] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
-[22:48:34.427] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
-[22:48:34.428] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
-[22:48:34.639] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'Optimizebound (Performance Improvement)' at 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'RUS_Starbound_MrHimera' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
-[22:48:34.639] [Info] Root: Detected asset source named 'Legendary Manipulator' at 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'Decorative Vehicles' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'Initial D - Toyota AE86 - Jeep Replacement Mod' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'PerfectArmorNoEffect' at 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'Parallax Removal' at 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
-[22:48:34.639] [Info] Root: Detected asset source named 'Weapon Stats' at 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
-[22:48:34.639] [Info] Root: Detected unnamed asset source at '..\assets\user'
-[22:48:34.641] [Info] Loading assets from: '..\assets\packed.pak'
-[22:48:36.280] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
-[22:48:37.060] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
-[22:48:37.285] [Info] Loading assets from: '..\mods\AICompanion'
-[22:48:37.292] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
-[22:48:37.292] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
-[22:48:37.304] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
-[22:48:37.305] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
-[22:48:37.305] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
-[22:48:37.320] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
-[22:48:37.320] [Info] Loading assets from: '..\assets\user'
-[22:48:38.765] [Info] Assets digest is b90caef0eb2ffe8d421aee1ce4a7429d755149c8df11e63545bcbbe9776f3e39
-[22:48:38.765] [Info] Root: Loaded Assets in 6.40931 seconds
-[22:48:38.801] [Info] Root: Loaded ImageMetadataDatabase in 3e-06 seconds
-[22:48:39.066] [Info] Root: Loaded NameGenerator in 0.29901 seconds
-[22:48:39.279] [Info] Root: Loaded PlantDatabase in 0.212612 seconds
-[22:48:39.544] [Info] Root: Loaded ProjectileDatabase in 0.264609 seconds
-[22:48:40.057] [Info] Root: Loaded MonsterDatabase in 0.513244 seconds
-[22:48:40.430] [Info] Root: Loaded ObjectDatabase in 1.66251 seconds
-[22:48:40.437] [Info] Root: Loaded StagehandDatabase in 0.0072066 seconds
-[22:48:40.451] [Info] Root: Loaded VehicleDatabase in 0.0132869 seconds
-[22:48:40.473] [Info] Root: Loaded PlayerFactory in 0.0221794 seconds
-[22:48:40.486] [Info] Root: Loaded NpcDatabase in 0.430443 seconds
-[22:48:40.488] [Info] Root: Loaded VersioningDatabase in 0.0015996 seconds
-[22:48:40.488] [Info] Root: Loaded EntityFactory in 0.0163404 seconds
-[22:48:40.624] [Info] Root: Loaded ParticleDatabase in 0.134713 seconds
-[22:48:41.422] [Info] Root: Loaded MaterialDatabase in 0.932786 seconds
-[22:48:41.682] [Info] Root: Loaded TerrainDatabase in 0.259732 seconds
-[22:48:42.211] [Info] Root: Loaded BiomeDatabase in 0.529426 seconds
-[22:48:42.240] [Info] Root: Loaded LiquidsDatabase in 0.027784 seconds
-[22:48:42.443] [Info] Root: Loaded StatusEffectDatabase in 0.2031 seconds
-[22:48:43.336] [Info] Root: Loaded DamageDatabase in 0.892922 seconds
-[22:48:43.380] [Info] Root: Loaded EffectSourceDatabase in 0.0440856 seconds
-[22:48:43.420] [Info] Root: Loaded FunctionDatabase in 0.0399217 seconds
-[22:48:43.584] [Info] Root: Loaded TreasureDatabase in 0.164399 seconds
-[22:48:46.069] [Info] Root: Loaded DungeonDefinitions in 2.48553 seconds
-[22:48:46.104] [Info] Root: Loaded TilesetDatabase in 0.0345862 seconds
-[22:48:46.149] [Info] Root: Loaded StatisticsDatabase in 0.0441198 seconds
-[22:48:46.154] [Info] Root: Loaded EmoteProcessor in 0.0049091 seconds
-[22:48:46.264] [Info] Root: Loaded SpeciesDatabase in 0.110558 seconds
-[22:48:46.698] [Info] Root: Loaded QuestTemplateDatabase in 0.43337 seconds
-[22:48:46.784] [Info] Root: Loaded AiDatabase in 0.0859347 seconds
-[22:48:46.798] [Info] Root: Loaded TechDatabase in 0.0131953 seconds
-[22:48:46.876] [Info] Root: Loaded CodexDatabase in 0.078715 seconds
-[22:48:47.609] [Info] Root: Loaded BehaviorDatabase in 0.733513 seconds
-[22:48:47.634] [Info] Root: Loaded DanceDatabase in 0.0243621 seconds
-[22:48:47.656] [Info] Root: Loaded SpawnTypeDatabase in 0.022465 seconds
-[22:48:47.800] [Info] Root: Loaded RadioMessageDatabase in 0.143613 seconds
-[22:48:53.063] [Info] Root: Loaded ItemDatabase in 12.5759 seconds
-[22:48:53.403] [Info] Root: Loaded CollectionDatabase in 5.60302 seconds
-[22:48:55.003] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[22:49:07.520] [Info] UniverseServer: Acquiring universe lock file
-[22:49:07.536] [Info] UniverseServer: Loading settings
-[22:49:07.540] [Info] UniverseServer: Starting UniverseServer with UUID: 768f083253fecd4495fb56cd4627a1b1
-[22:49:07.718] [Info] UniverseServer: Logged in player 'Кибара' locally
-[22:49:07.718] [Info] UniverseServer: Logged in account '<anonymous>' as player 'Кибара' from address local
-[22:49:07.729] [Info] UniverseServer: Loading system world (-512638853, -768985056, -85141995) from disk storage
-[22:49:07.816] [Info] UniverseClient: Joined server as client 1
-[22:49:07.881] [Info] UniverseServer: Reviving player at CelestialWorld:-512638853:-768985056:-85141995:10
-[22:49:07.882] [Info] UniverseServer: Client 'Кибара' <1> (local) connected
-[22:49:07.887] [Info] UniverseServer: Loading celestial world -512638853:-768985056:-85141995:10
-[22:49:08.630] [Info] Protected dungeonIds for world set to (1, 65524)
-[22:49:08.789] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[22:49:08.803] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[22:49:08.816] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
-[22:49:08.817] [Info] Setting steam rich presence connection as steamid_76561198238444670
-[22:49:09.221] [Info] UniverseServer: Warping player 1 to CelestialWorld:-512638853:-768985056:-85141995:10=2938.53.685
-[22:49:10.073] [Info] [AICompanion][Brain] READY | version=0.4.0 | npcId=154 | dominantTrait=cautious
-[22:49:10.073] [Info] [AICompanion] INVENTORY INITIALIZED | Slots: 6/20
-[22:49:10.073] [Info] [AICompanion] ===== PLAYER MEMORY LOADED =====
-[22:49:10.073] [Info] [AICompanion] FACTS LOADED | Player: Кибара | Name fact: Кибара
-[22:49:10.073] [Info] [AICompanion] Player: Кибара | Interactions: 11 | Memories: 22 | Aggression: 0 | Relationship: friendly
-[22:49:10.074] [Info] [AICompanion] Known players: 1
-[22:49:10.074] [Info] [AICompanion] ===============================
-[22:49:10.074] [Info] [AICompanion][Mining] MODULE INITIALIZED | explicit-target mode | v0.3.7
-[22:49:10.074] [Info] [AICompanion][WorldAPI] API INITIALIZED | version=1
-[22:49:10.074] [Info] [AICompanion] ITEM PICKUP / EQUIPMENT / LOOT SYSTEMS INSTALLED
-[22:49:10.076] [Info] [AICompanion][Actions] READY | connected=socialize,collect_item,explore,investigate | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected
-[22:49:10.076] [Info] [AICompanion][Integration] UPDATE CHAIN INSTALLED | legacy+brain
-[22:49:10.076] [Info] [AICompanion] AI BRAIN INTEGRATED | v0.4.0
-[22:49:10.177] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:10.177] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:10.394] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
-[22:49:10.604] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=31.84 | reason=no_player_detected | relationship=unknown | playerVisible=false | distance=none | needs=discovery:6.8,social:0.5,autonomy:16.1
-[22:49:10.604] [Info] [AICompanion][Navigation] REQUEST | id=nav1 | intent=explore | target=2959.25,696.50
-[22:49:10.604] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav1
-[22:49:10.755] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav1 | target=2959.25,696.5
-[22:49:12.049] [Info] [AICompanion][Navigation] RESULT | id=nav1 | status=completed | arrived
-[22:49:12.049] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=114
-[22:49:12.049] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=true | arrived
-[22:49:12.535] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=20.53 | needs=discovery:0.0,social:0.6,autonomy:4.2
-[22:49:12.696] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:14.503] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=11.21 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=18.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:14.503] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=27.65 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=11.21 | needs=discovery:0.1,social:0.7,autonomy:4.3
-[22:49:14.503] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 11 | Recent events: 10 | Last event: none | Dialogue: Давно тебя не видел. Как поживаешь?
-[22:49:14.503] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=115
-[22:49:14.503] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
-[22:49:14.503] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
-[22:49:15.477] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=7.58 | needs=discovery:0.2,social:0.0,autonomy:4.3
-[22:49:15.634] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:15.634] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:18.548] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:19.336] [Info] [AICompanion] ===== KNOWN PLAYER =====
-[22:49:19.336] [Info] [AICompanion] Welcome back, Кибара
-[22:49:19.336] [Info] [AICompanion] Previous interactions: 11
-[22:49:19.336] [Info] [AICompanion] Previous memories: 22
-[22:49:19.336] [Info] [AICompanion] ==========================
-[22:49:19.336] [Info] [AICompanion] PREFERENCES READY | Player: Кибара | Activities: 0 | Items: 0 | Dislikes: 0
-[22:49:19.336] [Info] [AICompanion] LONG-TERM FACT SAVED | Player name: Кибара
-[22:49:19.336] [Info] [AICompanion] ===== RELATIONSHIP REACTION =====
-[22:49:19.336] [Info] [AICompanion] Player: Кибара
-[22:49:19.337] [Info] [AICompanion] Aggression: 0
-[22:49:19.337] [Info] [AICompanion] Relationship: friendly
-[22:49:19.337] [Info] [AICompanion] Reaction: Рад тебя видеть.
-[22:49:19.337] [Info] [AICompanion] ===================================
-[22:49:19.337] [Info] [AICompanion] ===== PLAYER MEMORY =====
-[22:49:19.337] [Info] [AICompanion] Name: Кибара
-[22:49:19.337] [Info] [AICompanion] Player ID: 8a2d62f4f667c11e74cd95dc402b51fe
-[22:49:19.337] [Info] [AICompanion] Interactions: 12
-[22:49:19.337] [Info] [AICompanion] Memories: 23
-[22:49:19.337] [Info] [AICompanion] Meeting number: 12
-[22:49:19.337] [Info] [AICompanion] Last memory: Кибара пришёл ко мне. Во время встречи №12 я сказал: Рад тебя видеть.
-[22:49:19.337] [Info] [AICompanion] ===========================
-[22:49:19.337] [Info] [AICompanion][Personality] EXPERIENCE | event=player_interaction | dominantTrait=caution | mood=happy | strength=0.48 | duration=12.0 | learned=116
-[22:49:19.354] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=4.14 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:19.354] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=4.14 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[22:49:21.457] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:21.457] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:24.203] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:24.365] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:27.275] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:27.275] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:29.053] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=23.09 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:29.053] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=23.09 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[22:49:30.184] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:33.093] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:33.093] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:33.900] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:36.001] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:38.748] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:38.749] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=missing
-[22:49:38.909] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:38.909] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:41.820] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:43.597] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:44.729] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:44.729] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:47.638] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:48.445] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.90 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:48.445] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=21.90 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=missing
-[22:49:50.549] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:50.549] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:53.295] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:53.456] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:56.203] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=27.81 | reason=no_player_detected | relationship=unknown | playerVisible=false | distance=none | needs=discovery:2.5,social:1.9,autonomy:6.3
-[22:49:56.203] [Info] [AICompanion][Navigation] REQUEST | id=nav2 | intent=explore | target=2979.25,696.50
-[22:49:56.203] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav2
-[22:49:56.364] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav2 | target=2979.25,696.5
-[22:49:56.365] [Info] [AICompanion][Navigation] RESULT | id=nav2 | status=failed | pathfinding_failed
-[22:49:56.365] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_failed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=117
-[22:49:56.365] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=false | pathfinding_failed
-[22:49:56.365] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:49:56.365] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:49:57.173] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=unknown | playerVisible=false | distance=none | needs=discovery:2.5,social:2.0,autonomy:6.3
-[22:49:58.141] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:49:58.141] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=missing
-[22:49:59.273] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:50:02.186] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:50:02.186] [Info] [AICompanion] PICKUP SCAN | drops=0
-[22:50:02.992] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:50:05.091] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
-[22:50:08.339] [Info] UniverseClient: Client disconnecting...
-[22:50:08.390] [Info] Client received world stop packet, leaving: Removed
-[22:50:08.501] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
-[22:50:08.501] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=missing
-[22:50:08.509] [Info] UniverseServer: Client 'Кибара' <1> (local) disconnected for reason: 
-[22:50:08.509] [Info] UniverseServer: Reaped 1 dead connections
-[22:50:08.509] [Info] UniverseServer: Stopping idle world CelestialWorld:-512638853:-768985056:-85141995:10
-[22:50:08.909] [Info] UniverseServer: Stopping UniverseServer
-[22:50:08.993] [Info] Clearing steam rich presence connection
-[22:50:10.208] [Info] Application: quit requested
-[22:50:10.208] [Info] Application: quitting...
-[22:50:10.208] [Info] Application: shutdown...
-[22:50:10.372] [Info] Root: Shutting down Root
-[22:50:10.816] [Info] Application: Destroying SDL Window
-[22:50:10.918] [Info] Application: stopped gracefully
+[23:01:28.079] [Info] Root: Preparing Root...
+[23:01:28.081] [Info] Root: Done preparing Root.
+[23:01:28.081] [Info] Client Version 1.4.4 (windows x86_64) Source ID: 8cbe6faf22282659828a194e06a08999f213769e Protocol: 747
+[23:01:28.082] [Info] Root: Scanning for asset sources in directory '..\assets\'
+[23:01:29.432] [Info] Root: Scanning for asset sources in directory '..\mods\'
+[23:01:29.435] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
+[23:01:29.435] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
+[23:01:29.435] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
+[23:01:29.435] [Info] Root: Detected unnamed asset source at '..\assets\user'
+[23:01:29.435] [Info] Loading assets from: '..\assets\packed.pak'
+[23:01:30.836] [Info] Loading assets from: '..\mods\AICompanion'
+[23:01:30.841] [Info] Loading assets from: '..\assets\user'
+[23:01:31.834] [Info] Assets digest is 4d3fdd65f2e07945e6486ca1ddef9702061656a4d4a7ceb1b176a2b3b5edecbd
+[23:01:31.834] [Info] Root: Loaded Assets in 3.7528 seconds
+[23:01:31.837] [Info] Application: Initializing SDL Video
+[23:01:31.847] [Info] Application: Initializing SDL Joystick
+[23:01:31.987] [Info] Application: Initializing SDL Sound
+[23:01:32.183] [Info] Initialized Steam platform services
+[23:01:32.185] [Error] Failed to instantiate discord core (err 26)
+[23:01:32.185] [Info] Was not able to authenticate with Discord and create all components, Discord services will be unavailable
+[23:01:32.188] [Info] Application: Creating SDL Window
+[23:01:32.666] [Info] Application: Enabling VSync with late swap tearing
+[23:01:32.914] [Info] Application: Opened default audio device with 44.1khz / 16 bit stereo audio, 2048 sample size buffer
+[23:01:32.939] [Info] OpenGL version: '4.6.0 NVIDIA 581.08' vendor: 'NVIDIA Corporation' renderer: 'NVIDIA GeForce GTX 750/PCIe/SSE2' shader: '4.60 NVIDIA'
+[23:01:32.945] [Info] Application: initialization...
+[23:01:32.947] [Info] Root: Loaded Configuration in 0.0014525 seconds
+[23:01:32.951] [Info] Application: renderer initialization...
+[23:01:32.955] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 128
+[23:01:32.955] [Info] Root: Loaded ImageMetadataDatabase in 1.9e-06 seconds
+[23:01:32.962] [Info] Application: main update loop...
+[23:01:32.993] [Info] Loading mods from user generated content with id '2821400577' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
+[23:01:32.997] [Info] Loading mods from user generated content with id '1378008143' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
+[23:01:32.997] [Info] Loading mods from user generated content with id '1211671617' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
+[23:01:32.997] [Info] Loading mods from user generated content with id '738608373' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
+[23:01:32.997] [Warn] User generated content with id '736593129' is not available
+[23:01:32.998] [Info] Loading mods from user generated content with id '902555153' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
+[23:01:32.998] [Info] Loading mods from user generated content with id '896717183' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
+[23:01:32.998] [Info] Loading mods from user generated content with id '729726478' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
+[23:01:32.999] [Info] Loading mods from user generated content with id '1479502162' from directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
+[23:01:32.999] [Info] Reloading to include all user generated content
+[23:01:32.999] [Info] Root: Reloading from disk
+[23:01:32.999] [Info] Root: Writing runtime configuration to '..\storage\starbound.config'
+[23:01:33.207] [Info] Root: Loaded Configuration in 0.0018628 seconds
+[23:01:33.207] [Info] Root: Scanning for asset sources in directory '..\assets\'
+[23:01:34.676] [Info] Root: Scanning for asset sources in directory '..\mods\'
+[23:01:34.679] [Warn] Root: Unrecognized file in asset directory 'mods_go_here', skipping
+[23:01:34.679] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577'
+[23:01:34.680] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143'
+[23:01:34.692] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617'
+[23:01:34.694] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373'
+[23:01:34.695] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153'
+[23:01:35.413] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183'
+[23:01:35.429] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478'
+[23:01:35.430] [Info] Root: Scanning for asset sources in directory 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162'
+[23:01:35.625] [Info] Root: Detected asset source named 'base' at '..\assets\packed.pak'
+[23:01:35.625] [Info] Root: Detected asset source named 'Optimizebound (Performance Improvement)' at 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
+[23:01:35.625] [Info] Root: Detected asset source named 'RUS_Starbound_MrHimera' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
+[23:01:35.625] [Info] Root: Detected asset source named 'AICompanion' at '..\mods\AICompanion'
+[23:01:35.626] [Info] Root: Detected asset source named 'Legendary Manipulator' at 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
+[23:01:35.626] [Info] Root: Detected asset source named 'Decorative Vehicles' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
+[23:01:35.626] [Info] Root: Detected asset source named 'Initial D - Toyota AE86 - Jeep Replacement Mod' at 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
+[23:01:35.626] [Info] Root: Detected asset source named 'PerfectArmorNoEffect' at 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
+[23:01:35.626] [Info] Root: Detected asset source named 'Parallax Removal' at 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
+[23:01:35.626] [Info] Root: Detected asset source named 'Weapon Stats' at 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
+[23:01:35.626] [Info] Root: Detected unnamed asset source at '..\assets\user'
+[23:01:35.626] [Info] Loading assets from: '..\assets\packed.pak'
+[23:01:37.242] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\902555153\contents.pak'
+[23:01:38.071] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1479502162\contents.pak'
+[23:01:38.311] [Info] Loading assets from: '..\mods\AICompanion'
+[23:01:38.316] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\2821400577\contents.pak'
+[23:01:38.317] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1378008143\contents.pak'
+[23:01:38.330] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\1211671617\contents.pak'
+[23:01:38.330] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\738608373\contents.pak'
+[23:01:38.332] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\896717183\contents.pak'
+[23:01:38.351] [Info] Loading assets from: 'D:\SteamLibrary\steamapps\workshop\content\211820\729726478\contents.pak'
+[23:01:38.351] [Info] Loading assets from: '..\assets\user'
+[23:01:39.690] [Info] Assets digest is e3dec41787e6ac680e240c2c2852dc019aac33e321ffaeec03a8de8269cabbe7
+[23:01:39.690] [Info] Root: Loaded Assets in 6.48256 seconds
+[23:01:39.725] [Info] Root: Loaded ImageMetadataDatabase in 2.9e-06 seconds
+[23:01:39.962] [Info] Root: Loaded NameGenerator in 0.269699 seconds
+[23:01:40.167] [Info] Root: Loaded PlantDatabase in 0.205751 seconds
+[23:01:40.426] [Info] Root: Loaded ProjectileDatabase in 0.258105 seconds
+[23:01:40.922] [Info] Root: Loaded MonsterDatabase in 0.496251 seconds
+[23:01:41.385] [Info] Root: Loaded NpcDatabase in 0.462654 seconds
+[23:01:41.390] [Info] Root: Loaded StagehandDatabase in 0.0056724 seconds
+[23:01:41.401] [Info] Root: Loaded VehicleDatabase in 0.0105963 seconds
+[23:01:41.411] [Info] Root: Loaded ObjectDatabase in 1.70361 seconds
+[23:01:41.422] [Info] Root: Loaded PlayerFactory in 0.0220598 seconds
+[23:01:41.425] [Info] Root: Loaded VersioningDatabase in 0.0015814 seconds
+[23:01:41.425] [Info] Root: Loaded EntityFactory in 0.0141604 seconds
+[23:01:41.554] [Info] Root: Loaded ParticleDatabase in 0.128276 seconds
+[23:01:42.008] [Info] Root: Loaded MaterialDatabase in 0.582525 seconds
+[23:01:42.016] [Info] Root: Loaded TerrainDatabase in 0.0087656 seconds
+[23:01:42.081] [Info] Root: Loaded BiomeDatabase in 0.0643929 seconds
+[23:01:42.083] [Info] Root: Loaded LiquidsDatabase in 0.0016333 seconds
+[23:01:42.103] [Info] Root: Loaded StatusEffectDatabase in 0.0201053 seconds
+[23:01:42.546] [Info] Root: Loaded DamageDatabase in 0.442503 seconds
+[23:01:42.555] [Info] Root: Loaded EffectSourceDatabase in 0.0092668 seconds
+[23:01:42.560] [Info] Root: Loaded FunctionDatabase in 0.0061506 seconds
+[23:01:42.606] [Info] Root: Loaded TreasureDatabase in 0.0446045 seconds
+[23:01:42.999] [Info] Root: Loaded DungeonDefinitions in 0.392225 seconds
+[23:01:42.999] [Info] Root: Loaded TilesetDatabase in 9.35e-05 seconds
+[23:01:43.003] [Info] Root: Loaded StatisticsDatabase in 0.0046847 seconds
+[23:01:43.003] [Info] Root: Loaded EmoteProcessor in 0.000107 seconds
+[23:01:43.015] [Info] Root: Loaded SpeciesDatabase in 0.0112371 seconds
+[23:01:43.200] [Info] Root: Loaded QuestTemplateDatabase in 0.184653 seconds
+[23:01:43.203] [Info] Root: Loaded AiDatabase in 0.0042416 seconds
+[23:01:43.207] [Info] Root: Loaded TechDatabase in 0.0027474 seconds
+[23:01:43.238] [Info] Root: Loaded CodexDatabase in 0.0319965 seconds
+[23:01:43.718] [Info] Root: Loaded BehaviorDatabase in 0.479168 seconds
+[23:01:43.723] [Info] Root: Loaded DanceDatabase in 0.0050395 seconds
+[23:01:43.732] [Info] Root: Loaded SpawnTypeDatabase in 0.0100764 seconds
+[23:01:43.761] [Info] Root: Loaded RadioMessageDatabase in 0.0274666 seconds
+[23:01:47.161] [Info] Root: Loaded ItemDatabase in 5.73812 seconds
+[23:01:47.498] [Info] Root: Loaded CollectionDatabase in 3.73805 seconds
+[23:01:48.456] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[23:01:50.666] [Info] UniverseServer: Acquiring universe lock file
+[23:01:50.668] [Info] UniverseServer: Loading settings
+[23:01:50.670] [Info] UniverseServer: Starting UniverseServer with UUID: 768f083253fecd4495fb56cd4627a1b1
+[23:01:50.681] [Info] UniverseServer: Logged in player 'Кибара' locally
+[23:01:50.681] [Info] UniverseServer: Logged in account '<anonymous>' as player 'Кибара' from address local
+[23:01:50.762] [Info] UniverseServer: Loading system world (-512638853, -768985056, -85141995) from disk storage
+[23:01:50.763] [Info] UniverseClient: Joined server as client 1
+[23:01:50.802] [Info] UniverseServer: Reviving player at CelestialWorld:-512638853:-768985056:-85141995:10
+[23:01:50.804] [Info] UniverseServer: Client 'Кибара' <1> (local) connected
+[23:01:50.861] [Info] UniverseServer: Loading celestial world -512638853:-768985056:-85141995:10
+[23:01:50.915] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[23:01:50.915] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[23:01:50.920] [Info] detected supported OpenGL texture size 16384, using atlasNumCells 256
+[23:01:50.922] [Info] Setting steam rich presence connection as steamid_76561198238444670
+[23:01:51.076] [Info] Protected dungeonIds for world set to (1, 65524)
+[23:01:51.266] [Info] UniverseServer: Warping player 1 to CelestialWorld:-512638853:-768985056:-85141995:10=2934.64.684
+[23:01:51.422] [Info] [AICompanion][Brain] READY | version=0.4.1 | npcId=154 | dominantTrait=cautious
+[23:01:51.422] [Info] [AICompanion] INVENTORY INITIALIZED | Slots: 6/20
+[23:01:51.422] [Info] [AICompanion] ===== PLAYER MEMORY LOADED =====
+[23:01:51.422] [Info] [AICompanion] FACTS LOADED | Player: Кибара | Name fact: Кибара
+[23:01:51.422] [Info] [AICompanion] Player: Кибара | Interactions: 12 | Memories: 24 | Aggression: 0 | Relationship: friendly
+[23:01:51.422] [Info] [AICompanion] Known players: 1
+[23:01:51.422] [Info] [AICompanion] ===============================
+[23:01:51.422] [Info] [AICompanion][Mining] MODULE INITIALIZED | explicit-target mode | v0.3.7
+[23:01:51.422] [Info] [AICompanion][WorldAPI] API INITIALIZED | version=1
+[23:01:51.422] [Info] [AICompanion] ITEM PICKUP / EQUIPMENT / LOOT SYSTEMS INSTALLED
+[23:01:51.423] [Info] [AICompanion][Actions] READY | connected=socialize,collect_item,explore,investigate | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected
+[23:01:51.423] [Info] [AICompanion][Integration] UPDATE CHAIN INSTALLED | legacy+brain
+[23:01:51.423] [Info] [AICompanion] AI BRAIN INTEGRATED | v0.4.1 | taskRuntime=true
+[23:01:51.447] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:01:51.447] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:01:51.655] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[23:01:51.947] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=21.90 | needs=discovery:3.2,social:2.5,autonomy:6.9
+[23:01:54.049] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:01:55.826] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.90 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:01:56.959] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:01:56.959] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:01:59.869] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:00.678] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:00.679] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=not_required
+[23:02:02.617] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=25.01 | reason=no_player_detected | relationship=unknown | playerVisible=false | distance=none | needs=discovery:3.8,social:3.0,autonomy:7.4
+[23:02:02.617] [Info] [AICompanion][Tasks] START | id=task-154-1 | kind=explore
+[23:02:02.617] [Info] [AICompanion][Navigation] REQUEST | id=nav1 | intent=explore | task=task-154-1 | target=2958.25,696.50
+[23:02:02.617] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav1
+[23:02:02.778] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav1 | target=2958.25,696.5
+[23:02:02.778] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:02.779] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:04.232] [Info] [AICompanion][Tasks] COMPLETED | id=task-154-1
+[23:02:04.232] [Info] [AICompanion][Navigation] RESULT | id=nav1 | status=completed | arrived
+[23:02:04.232] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=118
+[23:02:04.234] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=true | arrived
+[23:02:04.557] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=unknown | playerVisible=false | distance=none | needs=discovery:0.0,social:3.1,autonomy:0.0
+[23:02:05.526] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=true | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:05.689] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:08.596] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:08.596] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:10.373] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=true | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:10.375] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=not_required
+[23:02:11.506] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:14.415] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:14.415] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:15.223] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.88 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:17.323] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:20.070] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:20.072] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=not_required
+[23:02:20.232] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:20.232] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:23.144] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:24.922] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=true | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:26.053] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:26.053] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:28.960] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:29.769] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.88 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:29.769] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=21.88 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:02:31.869] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:31.869] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:34.617] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=19.72 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:34.781] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:38.560] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:38.560] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:40.338] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=8.12 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=20.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:40.339] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=8.12 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:02:40.983] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 12 | Recent events: 10 | Last event: none | Dialogue: Есть какие-нибудь новости?
+[23:02:41.306] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=31.89 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=4.39 | needs=discovery:2.0,social:4.8,autonomy:1.7
+[23:02:41.306] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | socialize | speech_cooldown | retryIn=25.0
+[23:02:41.468] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:42.114] [Info] [AICompanion] ===== KNOWN PLAYER =====
+[23:02:42.114] [Info] [AICompanion] Welcome back, Кибара
+[23:02:42.114] [Info] [AICompanion] Previous interactions: 12
+[23:02:42.114] [Info] [AICompanion] Previous memories: 24
+[23:02:42.114] [Info] [AICompanion] ==========================
+[23:02:42.114] [Info] [AICompanion] PREFERENCES READY | Player: Кибара | Activities: 0 | Items: 0 | Dislikes: 0
+[23:02:42.114] [Info] [AICompanion] LONG-TERM FACT SAVED | Player name: Кибара
+[23:02:42.114] [Info] [AICompanion] ===== RELATIONSHIP REACTION =====
+[23:02:42.114] [Info] [AICompanion] Player: Кибара
+[23:02:42.114] [Info] [AICompanion] Aggression: 0
+[23:02:42.114] [Info] [AICompanion] Relationship: friendly
+[23:02:42.114] [Info] [AICompanion] Reaction: Как твои дела?
+[23:02:42.114] [Info] [AICompanion] ===================================
+[23:02:42.114] [Info] [AICompanion] ===== PLAYER MEMORY =====
+[23:02:42.114] [Info] [AICompanion] Name: Кибара
+[23:02:42.114] [Info] [AICompanion] Player ID: 8a2d62f4f667c11e74cd95dc402b51fe
+[23:02:42.114] [Info] [AICompanion] Interactions: 13
+[23:02:42.114] [Info] [AICompanion] Memories: 25
+[23:02:42.114] [Info] [AICompanion] Meeting number: 13
+[23:02:42.114] [Info] [AICompanion] Last memory: Кибара пришёл ко мне. Во время встречи №13 я сказал: Как твои дела?
+[23:02:42.114] [Info] [AICompanion] ===========================
+[23:02:42.114] [Info] [AICompanion][Personality] EXPERIENCE | event=player_interaction | dominantTrait=caution | mood=happy | strength=0.48 | duration=12.0 | learned=119
+[23:02:42.276] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=4.39 | needs=discovery:2.1,social:4.8,autonomy:1.8
+[23:02:44.380] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:44.380] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:45.188] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=2.31 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:47.142] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=50.48 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=4.57 | needs=discovery:2.4,social:5.1,autonomy:2.0
+[23:02:47.144] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | item_outside_legacy_pickup_radius | retryIn=3.0
+[23:02:47.293] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:48.097] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=10.81 | needs=discovery:2.4,social:5.1,autonomy:2.0
+[23:02:50.037] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=17.77 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:50.038] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=17.77 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:02:50.199] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:50.199] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:53.113] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:54.889] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=17.77 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:56.021] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:56.021] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:02:58.938] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=nil
+[23:02:59.741] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=11.53 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:02:59.741] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=11.53 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:02:59.902] [Info] [AICompanion] ITEM ADDED | apextier3pants x1
+[23:02:59.905] [Info] [AICompanion] ARMOR EVALUATION | apextier3pants | slot=legs | candidateScore=76.00 | currentScore=0.00
+[23:02:59.905] [Info] [AICompanion] ITEM ADDED | conceptlegs x1
+[23:02:59.905] [Info] [AICompanion] EQUIPMENT SLOT UPDATED | legs <- apextier3pants | replaced=conceptlegs
+[23:02:59.905] [Info] [AICompanion] ITEM EQUIPPED | apextier3pants -> legs
+[23:02:59.905] [Info] [AICompanion] PICKED UP | apextier3pants x1
+[23:02:59.906] [Info] [AICompanion] ITEM ADDED | apextier3chest x1
+[23:02:59.907] [Info] [AICompanion] ARMOR EVALUATION | apextier3chest | slot=chest | candidateScore=145.00 | currentScore=0.00
+[23:02:59.908] [Info] [AICompanion] ITEM ADDED | tshirtchest x1
+[23:02:59.909] [Info] [AICompanion] EQUIPMENT SLOT UPDATED | chest <- apextier3chest | replaced=tshirtchest
+[23:02:59.909] [Info] [AICompanion] ITEM EQUIPPED | apextier3chest -> chest
+[23:02:59.909] [Info] [AICompanion] PICKED UP | apextier3chest x1
+[23:02:59.909] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=120
+[23:02:59.909] [Info] [AICompanion][Actions] ITEM ACQUIRED | conceptlegs | amount=1
+[23:02:59.909] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=121
+[23:02:59.909] [Info] [AICompanion][Actions] ITEM ACQUIRED | tshirtchest | amount=1
+[23:03:00.391] [Info] [AICompanion] ITEM ADDED | titaniumsniperrifle x1
+[23:03:00.398] [Info] [AICompanion] EQUIPMENT SLOT UPDATED | primary <- titaniumsniperrifle
+[23:03:00.398] [Info] [AICompanion] ITEM EQUIPPED | titaniumsniperrifle -> primary
+[23:03:00.398] [Info] [AICompanion] PICKED UP | titaniumsniperrifle x1
+[23:03:00.398] [Info] [AICompanion] ITEM ADDED | apextier3head x1
+[23:03:00.399] [Info] [AICompanion] ARMOR EVALUATION | apextier3head | slot=head | candidateScore=99.00 | currentScore=0.00
+[23:03:00.400] [Info] [AICompanion] EQUIPMENT SLOT UPDATED | head <- apextier3head
+[23:03:00.400] [Info] [AICompanion] ITEM EQUIPPED | apextier3head -> head
+[23:03:00.400] [Info] [AICompanion] PICKED UP | apextier3head x1
+[23:03:00.400] [Info] [AICompanion][Personality] EXPERIENCE | event=item_picked_up | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=122
+[23:03:00.400] [Info] [AICompanion][Actions] ITEM ACQUIRED | titaniumsniperrifle | amount=1
+[23:03:01.847] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:01.847] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:03.621] [Info] [AICompanion][Brain] INTENT | npcId=154 | collect_item | score=50.49 | reason=useful_item_detected | relationship=friendly | playerVisible=true | distance=4.86 | needs=discovery:3.3,social:5.8,autonomy:2.8
+[23:03:03.621] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | collect_item | legacy_pickup_did_not_confirm_item | retryIn=3.0
+[23:03:04.106] [Info] [AICompanion] ITEM ADDED | titaniumspear x1
+[23:03:04.109] [Info] [AICompanion] EQUIPMENT SLOT UPDATED | sheathedprimary <- titaniumspear
+[23:03:04.109] [Info] [AICompanion] ITEM EQUIPPED | titaniumspear -> sheathedprimary
+[23:03:04.109] [Info] [AICompanion] PICKED UP | titaniumspear x1
+[23:03:04.591] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=4.86 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:04.591] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=4.86 | needs=discovery:3.4,social:5.9,autonomy:2.8
+[23:03:04.756] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:05.561] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=34.74 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=4.86 | needs=discovery:3.4,social:5.9,autonomy:2.9
+[23:03:05.561] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Опять ты. Уже начинаю привыкать.
+[23:03:05.561] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=123
+[23:03:05.561] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[23:03:05.561] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[23:03:06.530] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=13.03 | needs=discovery:3.5,social:0.0,autonomy:2.9
+[23:03:07.666] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:07.985] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:09.440] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.92 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:09.440] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=21.92 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:03:10.577] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:13.487] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:13.806] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:14.289] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=21.92 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:16.398] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:19.140] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:19.141] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=not_required
+[23:03:19.306] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:19.626] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:21.081] [Info] [AICompanion][Brain] INTENT | npcId=154 | explore | score=30.84 | reason=no_player_detected | relationship=unknown | playerVisible=false | distance=none | needs=discovery:4.3,social:0.7,autonomy:3.6
+[23:03:21.081] [Info] [AICompanion][Tasks] START | id=task-154-2 | kind=explore
+[23:03:21.081] [Info] [AICompanion][Navigation] REQUEST | id=nav2 | intent=explore | task=task-154-2 | target=2979.25,696.50
+[23:03:21.081] [Info] [AICompanion][Actions] NAVIGATION DISPATCHED | intent=explore | request=nav2
+[23:03:21.242] [Info] [AICompanion][NavigationBehavior] PATH START | id=nav2 | target=2979.25,696.5
+[23:03:21.243] [Info] [AICompanion][Tasks] FAILED | id=task-154-2 | pathfinding_failed
+[23:03:21.243] [Info] [AICompanion][Navigation] RESULT | id=nav2 | status=failed | pathfinding_failed
+[23:03:21.243] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_failed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=124
+[23:03:21.243] [Info] [AICompanion][Brain] GOAL_RESULT | explore | success=false | pathfinding_failed
+[23:03:22.054] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=unknown | playerVisible=false | distance=none | needs=discovery:4.3,social:0.8,autonomy:3.6
+[23:03:22.219] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:23.995] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=true | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:25.127] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:25.448] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:28.036] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:28.843] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=true | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:28.843] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=0 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=none | identity=none | relationship=unknown | adapter=not_required
+[23:03:30.947] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:31.266] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:33.695] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=true | players=0 | visiblePlayers=0 | nearestId=none | distance=none | nearestVisible=false | playerVisible=false | identity=none | relationship=unknown | bond=0.0 | disposition=stranger | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:33.855] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:36.773] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:37.085] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:38.540] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=22.68 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:38.542] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=22.68 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:03:39.677] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:40.059] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[23:03:40.524] [Info] [AICompanion Bridge] READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action
+[23:03:42.587] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:42.907] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:43.391] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:44.844] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Давно тебя не видел. Как поживаешь?
+[23:03:45.496] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:48.244] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:48.245] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=21.18 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:03:48.410] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:48.726] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:51.317] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:53.090] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:54.229] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:54.547] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:03:56.004] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=26.89 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:6.2,social:2.4,autonomy:5.2
+[23:03:56.004] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | socialize | speech_cooldown | retryIn=25.0
+[23:03:56.974] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:6.3,social:2.4,autonomy:5.3
+[23:03:57.140] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:03:57.942] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:03:57.943] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.41 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:00.046] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:00.366] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:02.791] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:02.956] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:05.867] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:06.186] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:07.640] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:07.642] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.41 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:08.777] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:11.684] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:12.005] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:12.490] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:14.600] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:15.239] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Опять ты. Уже начинаю привыкать.
+[23:04:17.340] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:17.342] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.41 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:17.505] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:17.826] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:20.250] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=27.01 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:7.6,social:3.5,autonomy:6.4
+[23:04:20.250] [Info] [AICompanion][Brain] ACTION_ADAPTER_REJECTED | npcId=154 | socialize | speech_cooldown | retryIn=25.0
+[23:04:20.415] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:21.220] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:7.7,social:3.5,autonomy:6.4
+[23:04:22.343] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=13.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:23.328] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:23.646] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:26.236] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:27.042] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:27.042] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=21.18 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:29.146] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:29.467] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:31.892] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=16.33 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:32.057] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:34.966] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:35.286] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:36.740] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:36.742] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.41 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:37.879] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:40.787] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:41.107] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:41.592] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:43.697] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:46.440] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:46.442] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=21.18 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:46.606] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:46.927] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:49.516] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:51.293] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:52.567] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:52.753] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:04:53.236] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=27.16 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:9.5,social:5.0,autonomy:7.9
+[23:04:53.237] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Есть какие-нибудь новости?
+[23:04:53.237] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=125
+[23:04:53.237] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[23:04:53.237] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[23:04:54.206] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:9.5,social:0.0,autonomy:8.0
+[23:04:55.340] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:56.145] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:04:56.145] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.41 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:04:58.251] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:04:58.571] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:00.995] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=18.68 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:01.160] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:04.069] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:04.387] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:05.844] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:05.845] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=21.18 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:05:06.979] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:09.889] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:10.207] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:10.693] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:12.797] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:15.544] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=9.67 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:15.545] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=9.67 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:05:15.707] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:16.028] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:17.485] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=18.77 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:10.8,social:1.1,autonomy:9.1
+[23:05:17.485] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Опять ты. Уже начинаю привыкать.
+[23:05:17.485] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=126
+[23:05:17.485] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[23:05:17.485] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[23:05:18.454] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:10.9,social:0.0,autonomy:9.1
+[23:05:18.618] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:20.393] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:21.527] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:21.846] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:24.439] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:25.245] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=15.39 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:25.245] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=15.39 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:05:27.350] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:27.670] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:30.093] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:30.260] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:33.170] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:33.489] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:34.943] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:34.943] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=21.18 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:05:36.080] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:38.989] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:39.308] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:39.797] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:41.733] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=16.77 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:12.2,social:1.1,autonomy:10.2
+[23:05:41.733] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Есть какие-нибудь новости?
+[23:05:41.733] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=127
+[23:05:41.733] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[23:05:41.733] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[23:05:41.898] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:42.707] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:12.2,social:0.0,autonomy:10.3
+[23:05:44.644] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:44.644] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=8.41 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:05:44.808] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:45.128] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:47.719] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:49.493] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=8.41 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:50.629] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:50.950] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:53.543] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:54.347] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=9.49 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:54.347] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=1 | nearestVisible=true | playerVisible=true | distance=9.49 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:05:56.452] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:05:56.772] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:05:59.200] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:05:59.363] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:06:02.270] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:06:02.590] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:06:04.045] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=0 | nearestId=-65536 | distance=21.18 | nearestVisible=false | playerVisible=false | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:06:04.046] [Info] [AICompanion][Brain] STATE | npcId=154 | intent=idle | reason=no_higher_priority_goal | selfAvailable=true | queryOk=true | players=1 | visiblePlayers=0 | nearestVisible=false | playerVisible=false | distance=21.18 | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | adapter=not_required
+[23:06:05.182] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:06:08.091] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:06:08.411] [Info] [AICompanion] PICKUP SCAN | drops=0
+[23:06:08.897] [Info] [AICompanion][Sense] npcId=154 | selfAvailable=true | playerQuery=ok | emptyConfirmed=false | players=1 | visiblePlayers=1 | nearestId=-65536 | distance=18.77 | nearestVisible=true | playerVisible=true | identity=8a2d62f4f667c11e74cd95dc402b51fe | relationship=friendly | bond=22.0 | disposition=acquaintance | threat=0.00 | hostileCount=0 | playerNeedsHelp=false
+[23:06:09.866] [Info] [AICompanion][Brain] INTENT | npcId=154 | socialize | score=14.85 | reason=player_in_dialogue_range | relationship=friendly | playerVisible=true | distance=11.17 | needs=discovery:13.8,social:1.3,autonomy:11.6
+[23:06:09.867] [Info] [AICompanion] Autonomous speech | Player: Кибара | Relationship: friendly | Interactions: 13 | Recent events: 10 | Last event: none | Dialogue: Давно тебя не видел. Как поживаешь?
+[23:06:09.867] [Info] [AICompanion][Personality] EXPERIENCE | event=goal_completed | dominantTrait=caution | mood=neutral | strength=0.00 | duration=0.0 | learned=128
+[23:06:09.867] [Info] [AICompanion][Brain] GOAL_RESULT | socialize | success=true | legacy_dialogue_routine_invoked
+[23:06:09.867] [Info] [AICompanion][Actions] SOCIALIZE DISPATCHED | player=Кибара
+[23:06:10.835] [Info] [AICompanion][Brain] INTENT | npcId=154 | idle | score=13.61 | reason=no_higher_priority_goal | relationship=friendly | playerVisible=true | distance=8.41 | needs=discovery:13.8,social:0.0,autonomy:11.6
+[23:06:10.999] [Info] [AICompanion] TACTICAL IDLE | target=none | keeping=titaniumsniperrifle
+[23:06:13.064] [Info] UniverseClient: Client disconnecting...
+[23:06:13.110] [Info] Client received world stop packet, leaving: Removed
+[23:06:13.213] [Info] UniverseServer: Client 'Кибара' <1> (local) disconnected for reason: 
+[23:06:13.213] [Info] UniverseServer: Stopping idle world CelestialWorld:-512638853:-768985056:-85141995:10
+[23:06:13.618] [Info] UniverseServer: Stopping UniverseServer
+[23:06:13.702] [Info] Clearing steam rich presence connection
+[23:06:15.399] [Info] Application: quit requested
+[23:06:15.399] [Info] Application: quitting...
+[23:06:15.399] [Info] Application: shutdown...
+[23:06:15.526] [Info] Root: Shutting down Root
+[23:06:15.971] [Info] Application: Destroying SDL Window
+[23:06:16.132] [Info] Application: stopped gracefully
