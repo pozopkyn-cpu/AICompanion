@@ -1,6 +1,6 @@
 -- AICompanion integration hook for AI Brain v0.3.3
 -- Load this file at the VERY END of companion.lua, after existing callbacks are defined.
--- AI Brain integration version 0.4.1.
+-- AI Brain integration version 0.4.3.
 --
 -- companion.lua installs its legacy update wrapper inside extraInit().
 -- Install the AI wrapper only AFTER that function has completed, otherwise the
@@ -41,7 +41,7 @@ local function installAIUpdate()
   update = function(dt)
     previousUpdate(dt)
 
-    local context = aicContext.update(dt, { itemRadius = 3.0, dialogueRange = 12.0 }, aicMemory)
+    local context = aicContext.update(dt, { itemRadius = 8.0, dialogueRange = 12.0 }, aicMemory)
     -- Diagnostic Bridge mining is a player-directed task with its own
     -- navigation loop. Do not let autonomous follow/explore issue a second
     -- movement request while that explicit task is active.
