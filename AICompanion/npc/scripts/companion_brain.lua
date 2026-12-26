@@ -69,6 +69,13 @@ local function cancelActiveGoal(reason, context)
     intent = intent,
     reason = tostring(reason or "goal_changed")
   }, 1)
+  -- Do not immediately reselect an excursion that was interrupted by a
+  -- higher-priority goal; let the new situation settle first.
+  if intent == "explore" then
+    state.intentCooldowns[intent] = state.elapsed + 20.0
+  elseif intent == "investigate" then
+    state.intentCooldowns[intent] = state.elapsed + 10.0
+  end
   state.currentGoalStarted = false
   state.activeIntent = nil
   return true
