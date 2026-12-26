@@ -1,5 +1,5 @@
 -- AICompanion: safe snapshot of nearby players and hostile creatures
--- Version: 0.3.0
+-- Version: 0.3.3
 -- Uses documented Starbound world/entity queries. No movement or combat actions here.
 
 local Context = {}
@@ -136,7 +136,9 @@ local function build(options, memory)
       sensorNearestPlayerId = nil,
       sensorNearestPlayerDistance = nil,
       sensorNearestPlayerVisible = false,
-      sensorNearestPlayerIdentity = nil
+      sensorNearestPlayerIdentity = nil,
+      sensorSelfPosition = nil,
+      playerPosition = nil
     }
   end
 
@@ -216,6 +218,8 @@ local function build(options, memory)
     playerIdentity = nearest and nearest.identity or nil,
     playerName = nearest and nearest.name or nil,
     playerDistance = nearest and nearest.distance or nil,
+    playerPosition = nearest and { nearest.position[1], nearest.position[2] } or nil,
+    sensorSelfPosition = { selfPosition[1], selfPosition[2] },
     playerHealthRatio = nearest and nearest.healthRatio or nil,
     playerNeedsHelp = playerNeedsHelp,
     playerThreatCount = playerThreatCount,
@@ -291,6 +295,6 @@ function Context.buildNow(options, memory)
   return cachedContext
 end
 
-Context.version = "0.3.0"
+Context.version = "0.3.3"
 CompanionAIContext = Context
 return Context
