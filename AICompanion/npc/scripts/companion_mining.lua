@@ -387,6 +387,34 @@ function Mining.canMine()
   return chooseTool() ~= nil
 end
 
+-- Read-only diagnostic used by the autonomous planner. It exposes neither
+-- inventory mutation nor item parameters to external callers.
+function Mining.getToolStatus()
+  local inventory = getInventory()
+  if not inventory then
+    return { available = false, reason = "inventory_unavailable", toolCount = 0 }
+  end
+  local toolCount = 0
+  for _, descriptor in ipairs(inventory.slots) do
+    if isMiningTool(descriptor) then toolCount = toolCount + 1 end
+  end
+  local selected = chooseTool()
+  if not selected then
+    return {
+      available = false,
+      reason = toolCount > 0 and "no_usable_mining_tool" or "no_mining_tool_in_inventory",
+      toolCount = toolCount
+    }
+  end
+  return {
+    available = true,
+    reason = "ready",
+    toolCount = toolCount,
+    selectedTool = selected.descriptor.name,
+    durability = selected.remainingDurability
+  }
+end
+
 function Mining.isInReach()
   local state = self.companionMining
   if type(state) ~= "table" or not state.enabled or not state.target then
