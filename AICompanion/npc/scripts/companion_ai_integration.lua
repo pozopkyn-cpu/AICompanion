@@ -40,6 +40,12 @@ local function installAIUpdate()
     previousUpdate(dt)
 
     local context = aicContext.update(dt, { itemRadius = 3.0 }, aicMemory)
+    -- Diagnostic Bridge mining is a player-directed task with its own
+    -- navigation loop. Do not let autonomous follow/explore issue a second
+    -- movement request while that explicit task is active.
+    context.manualActionActive = type(CompanionMining) == "table"
+      and type(CompanionMining.isActive) == "function"
+      and CompanionMining.isActive() == true
     aicBrain.update(dt, context)
     aicActions.update(dt, context)
   end
