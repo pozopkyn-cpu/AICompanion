@@ -1,5 +1,5 @@
 -- AICompanion: autonomous desire and goal selection
--- Version: 0.3.3
+-- Version: 0.3.4
 -- This module selects intentions only. It never directly moves, attacks or mines.
 
 local Goals = {}
@@ -43,6 +43,11 @@ local function relationshipModifier(memory, identity)
   elseif relationship == "cautious" then modifier = 1
   elseif relationship == "angry" then modifier = -5
   elseif relationship == "hostile" then modifier = -10 end
+
+  -- Player-specific bond subtly changes social/cooperative motivation while
+  -- the legacy aggression tier remains authoritative for hostility.
+  local bond = clamp(profile.bond or 0, -100, 100)
+  modifier = modifier + clamp(bond * 0.10, -10, 10)
   return modifier, relationship
 end
 
