@@ -1,4 +1,4 @@
--- AICompanion build planner v0.5.0
+-- AICompanion build planner v0.5.1
 -- This module creates and tracks bounded blueprints. It does NOT place tiles.
 -- Placement remains disabled until a separately tested, inventory-aware adapter exists.
 
@@ -149,6 +149,6 @@ function Planner.getHistory()
   return data and copy(data.history) or {}
 end
 
-Planner.version = "0.5.0"
+Planner.version = "0.5.1"
 CompanionBuildPlanner = Planner
 return Planner
