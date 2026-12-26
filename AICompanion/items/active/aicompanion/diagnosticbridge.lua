@@ -128,7 +128,7 @@ function init()
   self.actionElapsed = 0
   self.cooldown = 0
   self.pollTimer = 0
-  log("READY | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action")
+  log("READY | v0.3.7 | primary=observe | alt=mine_tile_or_plant | shift+alt=stop_action")
 end
 
 function activate(fireMode, shiftHeld)
