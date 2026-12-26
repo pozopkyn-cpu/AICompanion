@@ -1,5 +1,5 @@
 -- AICompanion: autonomous desire and goal selection
--- Version: 0.3.4
+-- Version: 0.4.0
 -- This module selects intentions only. It never directly moves, attacks or mines.
 
 local Goals = {}
@@ -149,16 +149,20 @@ function Goals.evaluate(context, personality, memory)
       "point_of_interest_detected", 0.2)
   end
 
+  -- The legacy dialogue routine has a hard 12-tile range. Do not select
+  -- socialize without a valid measured distance inside that range.
+  local dialogueRange = math.max(1, tonumber(context.dialogueRange) or 12)
+  local dialogueReachable = playerDistance ~= nil and playerDistance <= dialogueRange
   if context.manualActionActive ~= true and context.playerVisible == true then
-    local distanceBonus = playerDistance and clamp((12 - playerDistance) * 0.7, -5, 7) or 0
     if relationship == "hostile" or relationship == "angry" then
       addCandidate(candidates, "keep_distance",
         26 + math.abs(math.min(relationshipScore, 0)) * 3 + caution * 0.15,
         "negative_player_relationship", 0.25)
-    else
+    elseif dialogueReachable and context.speechReady ~= false then
+      local distanceBonus = clamp((dialogueRange - playerDistance) * 0.7, -5, 7)
       addCandidate(candidates, "socialize",
         18 + desires.companionship * 0.30 + distanceBonus + needs.social * 0.10 - independence * 0.035,
-        "player_is_nearby", 0.15)
+        "player_in_dialogue_range", 0.15)
     end
   end
 
@@ -238,6 +242,6 @@ function Goals.evaluate(context, personality, memory)
   }
 end
 
-Goals.version = "0.3.4"
+Goals.version = "0.4.0"
 CompanionGoals = Goals
 return Goals
