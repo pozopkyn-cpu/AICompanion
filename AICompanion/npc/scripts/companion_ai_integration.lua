@@ -83,7 +83,7 @@ function extraInit()
   installAIUpdate()
 
   if type(sb) == "table" and type(sb.logInfo) == "function" then
-    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.5.0 | taskRuntime=" .. tostring(type(CompanionTaskRuntime) == "table"))
+    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.5.1 | taskRuntime=" .. tostring(type(CompanionTaskRuntime) == "table"))
   end
 end
 
