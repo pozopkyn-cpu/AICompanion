@@ -27,3 +27,5 @@ jobs:
           lua5.4 tests/task_runtime_mock.lua
           lua5.4 tests/sensor_hysteresis_mock.lua
           lua5.4 tests/collect_item_approach_mock.lua
+          lua5.4 tests/resource_planner_mock.lua
+          lua5.4 tests/build_plan_mock.lua
