@@ -25,7 +25,7 @@ The handlers currently authorize a nearby player sender only (player entity with
 7. Persist important discoveries and progress through the `memory_*` actions.
 8. Request a fresh observation after any meaningful world mutation.
 
-Most world-interface actions complete synchronously. `mine_tile` is asynchronous and uses the existing mining behavior/pathfinding integration. The in-game Brain also has bounded `explore` and `stay_near_player` intents, dispatched through a separate navigation behavior module and Starbound's native `moveToPosition` action. These Brain intents are not external World API action names.
+Most world-interface actions complete synchronously. `mine_tile` is asynchronous and uses the existing mining behavior/pathfinding integration. The in-game Brain currently has a bounded `explore` intent, dispatched through a separate navigation behavior module and Starbound's native `moveToPosition` action. Automatic player-following is intentionally disabled; it may return later only as an explicit player-commanded group/exploration mode. These Brain intents are not external World API action names.
 
 ## Action schemas
 
@@ -63,7 +63,7 @@ Most world-interface actions complete synchronously. `mine_tile` is asynchronous
 ## Current gaps before a complete autonomous AI
 
 1. In-game validation of the current interaction and inventory-transfer adapters.
-2. Runtime validation and stronger cancellation for general navigation. The current `explore` and `stay_near_player` adapters submit one bounded destination to the native behavior-tree pathfinder; cancellation is requested immediately but may wait for the current `moveToPosition` pass to return.
+2. Runtime validation and stronger cancellation for general navigation. The current `explore` adapter submits one bounded destination to the native behavior-tree pathfinder; cancellation is requested immediately but may wait for the current `moveToPosition` pass to return. Player-following is deliberately out of the autonomous idle loop.
 3. Safe tile placement/building and construction-station workflows.
 4. Item-use adapters (food, healing, tools, consumables) with effect/result reporting.
 5. Native NPC-toy/play and lounge/rest task execution, not only read-only availability inspection.
