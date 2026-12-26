@@ -1,0 +1,26 @@
+name: Lua regression tests
+
+on:
+  push:
+    branches:
+      - feature/v0.4.1-task-runtime
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  lua-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Lua 5.4
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.4
+      - name: Run AICompanion regression mocks
+        working-directory: AICompanion
+        run: |
+          lua5.4 tests/autonomy_stability_mock.lua
+          lua5.4 tests/task_runtime_mock.lua
+          lua5.4 tests/sensor_hysteresis_mock.lua
