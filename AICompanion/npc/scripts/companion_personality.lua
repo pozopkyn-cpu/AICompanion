@@ -63,22 +63,29 @@ local function getProfile()
       traits[name], baseTraits[name] = value, value
     end
     storage[STORAGE_KEY] = {
-      version = 2,
+      version = 3,
       traits = traits,
       baseTraits = baseTraits,
       experience = {},
       mood = "neutral",
       moodStrength = 0,
       moodTime = 0,
-      eventsLearned = 0
+      eventsLearned = 0,
+      needs = { discovery = 20, social = 18, autonomy = 22 }
     }
   end
 
   local profile = storage[STORAGE_KEY]
-  profile.version = 2
+  profile.version = 3
   if type(profile.traits) ~= "table" then profile.traits = {} end
   if type(profile.baseTraits) ~= "table" then profile.baseTraits = {} end
   if type(profile.experience) ~= "table" then profile.experience = {} end
+  if type(profile.needs) ~= "table" then
+    profile.needs = { discovery = 20, social = 18, autonomy = 22 }
+  end
+  profile.needs.discovery = clamp(profile.needs.discovery or 20, 0, 100)
+  profile.needs.social = clamp(profile.needs.social or 18, 0, 100)
+  profile.needs.autonomy = clamp(profile.needs.autonomy or 22, 0, 100)
   for _, name in ipairs(TRAITS) do
     if type(profile.traits[name]) ~= "number" then profile.traits[name] = 50 end
     if type(profile.baseTraits[name]) ~= "number" then profile.baseTraits[name] = profile.traits[name] end
@@ -106,6 +113,26 @@ function Personality.getTraits()
   if not profile then return result end
   for _, name in ipairs(TRAITS) do result[name] = profile.traits[name] end
   return result
+end
+
+-- Persistent motivational drives. They rise slowly with time and are reduced
+-- only after the corresponding activity is actually confirmed as completed.
+function Personality.getNeeds()
+  local profile = getProfile()
+  if not profile then return { discovery = 0, social = 0, autonomy = 0 } end
+  return {
+    discovery = profile.needs.discovery,
+    social = profile.needs.social,
+    autonomy = profile.needs.autonomy
+  }
+end
+
+function Personality.satisfyNeed(name, amount)
+  local profile = getProfile()
+  if not profile or profile.needs[name] == nil then return false end
+  amount = clamp(amount or 0, 0, 100)
+  profile.needs[name] = clamp(profile.needs[name] - amount, 0, 100)
+  return true
 end
 
 function Personality.applyExperience(eventName, intensity)
@@ -165,7 +192,22 @@ end
 function Personality.update(dt)
   local profile = getProfile()
   if not profile then return end
-  profile.moodTime = math.max(0, profile.moodTime - math.max(0, tonumber(dt) or 0))
+  -- Clamp a single update step so a lag spike cannot fill every drive at once.
+  dt = clamp(dt or 0, 0, 10)
+  local curiosity = profile.traits.curiosity or 50
+  local sociability = profile.traits.sociability or 50
+  local loyalty = profile.traits.loyalty or 50
+  local independence = profile.traits.independence or 50
+  local discipline = profile.traits.discipline or 50
+
+  profile.needs.discovery = clamp(profile.needs.discovery
+    + (0.025 + curiosity * 0.00045 + independence * 0.00012) * dt, 0, 100)
+  profile.needs.social = clamp(profile.needs.social
+    + (0.020 + sociability * 0.00040 + loyalty * 0.00015) * dt, 0, 100)
+  profile.needs.autonomy = clamp(profile.needs.autonomy
+    + (0.018 + independence * 0.00042 + discipline * 0.00012) * dt, 0, 100)
+
+  profile.moodTime = math.max(0, profile.moodTime - dt)
   if profile.moodTime <= 0 then
     profile.mood = "neutral"
     profile.moodStrength = 0
@@ -196,10 +238,11 @@ function Personality.getProfileSummary()
     dominantTrait = dominant,
     mood = profile.mood,
     moodStrength = profile.moodStrength,
-    eventsLearned = profile.eventsLearned
+    eventsLearned = profile.eventsLearned,
+    needs = Personality.getNeeds()
   }
 end
 
-Personality.version = "0.3.2"
+Personality.version = "0.3.3"
 CompanionPersonality = Personality
 return Personality
