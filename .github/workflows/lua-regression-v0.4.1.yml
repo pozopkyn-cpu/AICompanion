@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/v0.4.1-task-runtime
+      - feature/v0.4.2-item-collection
   pull_request:
     branches:
       - main
