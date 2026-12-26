@@ -137,13 +137,13 @@ function Goals.evaluate(context, personality, memory)
       "active_task_in_progress", 0.55)
   end
 
-  if context.usefulItemNearby == true then
+  if context.manualActionActive ~= true and context.usefulItemNearby == true then
     addCandidate(candidates, "collect_item",
       34 + curiosity * 0.22 + independence * 0.10 - caution * threat * 0.12,
       "useful_item_detected", 0.25)
   end
 
-  if context.pointOfInterest == true then
+  if context.manualActionActive ~= true and context.pointOfInterest == true then
     addCandidate(candidates, "investigate",
       30 + desires.discovery * 0.34 + needs.discovery * 0.08 - caution * threat * 0.18,
       "point_of_interest_detected", 0.2)
