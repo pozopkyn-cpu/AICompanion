@@ -1,5 +1,5 @@
 -- AICompanion: safe snapshot of nearby players and hostile creatures
--- Version: 0.4.3
+-- Version: 0.5.0
 -- Uses documented Starbound world/entity queries. No movement or combat actions here.
 
 local Context = {}
