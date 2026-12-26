@@ -1,5 +1,5 @@
 -- AICompanion: autonomous desire and goal selection
--- Version: 0.3.1
+-- Version: 0.3.3
 -- This module selects intentions only. It never directly moves, attacks or mines.
 
 local Goals = {}
@@ -152,10 +152,13 @@ function Goals.evaluate(context, personality, memory)
       addCandidate(candidates, "socialize",
         18 + desires.companionship * 0.30 + distanceBonus,
         "player_is_nearby", 0.15)
-      if context.playerNeedsCompany == true then
+      if context.playerNeedsCompany == true or (playerDistance and playerDistance > 9) then
+        local followDistanceBonus = playerDistance and clamp((playerDistance - 8) * 0.9, 0, 12) or 0
         addCandidate(candidates, "stay_near_player",
-          27 + loyalty * 0.24 - independence * 0.10 + math.max(0, relationshipScore) * 0.8,
-          "player_may_need_company", 0.2)
+          31 + loyalty * 0.24 - independence * 0.10
+            + math.max(0, relationshipScore) * 0.8 + followDistanceBonus,
+          context.playerNeedsCompany and "player_may_need_company" or "player_is_far_away",
+          0.25)
       end
     end
   end
@@ -229,6 +232,6 @@ function Goals.evaluate(context, personality, memory)
   }
 end
 
-Goals.version = "0.3.1"
+Goals.version = "0.3.3"
 CompanionGoals = Goals
 return Goals
