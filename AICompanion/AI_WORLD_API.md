@@ -211,3 +211,40 @@ New actions should follow the same lifecycle and must not be implemented as one-
 - `use_item`: validate item and target, execute through the correct item adapter, report effect/result.
 
 Every mutating action must have an ID, explicit lifecycle state, cancellation path, validation, and structured failure reason. Actions should be idempotent where practical, bounded in time/range, and interruptible by danger, player commands, or higher-priority needs. The AI decides *what/why*; the adapter decides *how safely* the game action is executed.
+
+## v0.5.0 — autonomous resources and construction blueprints
+
+### Autonomous ore gathering
+
+The local Brain can select the internal intent gather_resource. The resource planner scans foreground ore tiles within 6 tiles and accepts only this exact vanilla-material whitelist:
+
+copperore, silverore, goldore, platinumore, diamondore, uraniumore, titaniumore, durasteelore, aegisaltore, feroziumore, violiumore, solariumore, rubiumore.
+
+A usable mining tool is required. The existing mining behavior tree executes the target and the Task Runtime records the target/result. Ordinary terrain, background materials, plants, objects, and unlisted modded materials are never selected. Manual mining remains the default owner and takes precedence over autonomous gathering.
+
+### Construction blueprint actions
+
+Blueprints are plans only; they do not place blocks.
+
+#### build_plan_create
+
+Arguments: name (optional string), steps (1–128 entries). Each step contains integer position [x, y], material (string), and optional layer (foreground/background).
+
+Creates a persistent blueprint, rejects duplicate tile coordinates, validates that steps are within the current command range, and skips protected positions when the runtime exposes the protection API. The result contains the ordered steps and required material counts.
+
+#### build_plan_status
+
+Returns the active blueprint and its step progress. If no plan exists, plan is null.
+
+#### build_plan_confirm_step
+
+Argument: stepIndex (optional; defaults to the next step). The planner reads world.material itself and advances only when the actual tile material matches the planned material. A caller cannot claim success by supplying a material string.
+
+#### build_plan_cancel
+
+Argument: reason (optional string). Cancels and archives the active blueprint.
+
+### Explicitly unavailable capabilities
+
+place_tile, use_item, and craft remain false. The build planner does not mutate the world. Tile placement requires a later adapter that maps inventory item descriptors to material names, consumes items transactionally, validates collisions/protection/liquids, and confirms the resulting tile.
+
