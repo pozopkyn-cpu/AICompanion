@@ -92,4 +92,31 @@ local result = Navigation.getLastResult()
 assert(result.status == "cancelled",
   "late path success must not turn a cancelled request into success")
 
+local rememberedFacts, learnedEvents = {}, {}
+CompanionBrain = {
+  rememberFact = function(key, value, confidence, source)
+    rememberedFacts[key] = { value = value, confidence = confidence, source = source }
+    return true
+  end,
+  reportEvent = function(kind, details)
+    learnedEvents[#learnedEvents + 1] = { kind = kind, details = details }
+    return true
+  end,
+  completeGoal = function(success, outcome, details)
+    return success == true
+  end
+}
+local investigateAccepted, investigateId = Navigation.begin("investigate", { 30, 40 }, {
+  pointOfInterestKey = "poi:ancientconsole:30:40",
+  pointOfInterestName = "ancientconsole"
+})
+assert(investigateAccepted, "investigation navigation should start")
+Navigation.update(2)
+assert(Navigation.finish(investigateId, true, "arrived"),
+  "investigation should finish after arrival")
+assert(rememberedFacts["poi:ancientconsole:30:40"] ~= nil,
+  "successfully investigated object should be remembered")
+assert(#learnedEvents == 1 and learnedEvents[1].kind == "unfamiliar_object_seen",
+  "successful investigation should feed personality learning")
+
 print("PASS: autonomy stability regression tests")
