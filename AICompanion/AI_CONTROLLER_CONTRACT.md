@@ -116,3 +116,6 @@ The resource planner uses a bounded direct scan of foreground tile materials aro
 Mining.getToolStatus is a read-only capability probe. When no usable mining tool is available, the context sensor prioritizes actual nearby miningtool/beamminingtool item drops over ordinary loot. The normal collect_item adapter approaches and confirms the acquired item; it does not take items from the player's inventory.
 
 New interaction memories no longer encode an artificial meeting number. They retain the player's identity, dialogue text, and relationship as an event record.
+
+The World API `observe` snapshot includes `resourceReadiness.scan` and `resourceReadiness.miningTool`, plus a bounded `nearbyTiles` array. This gives a future language model enough information to distinguish an empty ore scan from a missing tool or unavailable tile API before it asks the action adapter to do work.
+
