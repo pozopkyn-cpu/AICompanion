@@ -198,12 +198,18 @@ local function build(options, memory)
   end
 
   local playerTrust = 0
+  local playerBond = 0
+  local playerDisposition = "stranger"
   local playerRelationship = "unknown"
   if nearest and memory and type(memory.getPlayer) == "function" then
     local profile = memory.getPlayer(nearest.identity)
     if type(profile) == "table" then
       playerTrust = -(tonumber(profile.aggression) or 0)
+      playerBond = tonumber(profile.bond) or 0
       playerRelationship = profile.relationship or "friendly"
+      if type(memory.getPlayerDisposition) == "function" then
+        playerDisposition = memory.getPlayerDisposition(nearest.identity)
+      end
     end
   end
 
@@ -224,6 +230,8 @@ local function build(options, memory)
     playerNeedsHelp = playerNeedsHelp,
     playerThreatCount = playerThreatCount,
     playerTrust = playerTrust,
+    playerBond = playerBond,
+    playerDisposition = playerDisposition,
     playerRelationship = playerRelationship,
     playerNeedsCompany = options.playerNeedsCompany == true,
     activeTask = options.activeTask == true,
