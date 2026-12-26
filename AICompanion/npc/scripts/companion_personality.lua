@@ -1,5 +1,5 @@
 -- AICompanion: persistent traits, mood and gradual character development
--- Version: 0.3.1
+-- Version: 0.3.2
 
 local Personality = {}
 local STORAGE_KEY = "aicPersonalityV1"
@@ -134,8 +134,13 @@ function Personality.applyExperience(eventName, intensity)
 
   local dominant = "balanced"
   local highest = 55
-  for name, value in pairs(profile.traits) do
-    if value > highest then highest, dominant = name, name end
+  -- Only inspect the canonical trait names. Older or externally extended
+  -- profiles may contain metadata keys with string values.
+  for _, name in ipairs(TRAITS) do
+    local value = profile.traits[name]
+    if type(value) == "number" and value > highest then
+      highest, dominant = value, name
+    end
   end
   if type(sb) == "table" and type(sb.logInfo) == "function" then
     sb.logInfo(string.format(
@@ -195,6 +200,6 @@ function Personality.getProfileSummary()
   }
 end
 
-Personality.version = "0.3.1"
+Personality.version = "0.3.2"
 CompanionPersonality = Personality
 return Personality
