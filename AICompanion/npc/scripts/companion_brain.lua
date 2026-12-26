@@ -281,6 +281,10 @@ function Brain.completeGoal(success, outcome, details)
     -- Match the dialogue adapter's cooldown: do not immediately choose
     -- the same social goal again while speech is intentionally suppressed.
     state.intentCooldowns[intent] = state.elapsed + 25.0
+  elseif success == true and intent == "explore" then
+    -- Exploration is a deliberate short excursion, not a permanent patrol
+    -- loop. Pause before selecting another random destination.
+    state.intentCooldowns[intent] = state.elapsed + 10.0
   elseif success ~= true then
     state.intentCooldowns[intent] = state.elapsed + state.dispatchRetryDelay
   end
