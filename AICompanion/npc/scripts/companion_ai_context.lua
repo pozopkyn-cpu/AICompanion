@@ -119,10 +119,7 @@ local function findPointOfInterest(center, radius, memory)
   if not ok or type(objectIds) ~= "table" then return nil end
 
   local best = nil
-  local checked = 0
   for _, objectId in ipairs(objectIds) do
-    checked = checked + 1
-    if checked > 32 then break end
     local position = safeCall(world, "entityPosition", objectId)
     local name = safeCall(world, "entityName", objectId)
     if type(position) == "table" and type(name) == "string" and name ~= "" then
