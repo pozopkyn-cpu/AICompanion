@@ -192,20 +192,65 @@ local function getPlantSpaces(plantId)
   return spaces
 end
 
+local function plantOrigin(plantId)
+  if type(world) == "table" and type(world.entityPosition) == "function" then
+    local ok, position = pcall(world.entityPosition, plantId)
+    if ok and validPosition(position) then return position end
+  end
+  return nil
+end
+
+local function plantContainsTile(plantId, requestedTile)
+  if not validPosition(requestedTile) then return false end
+  local spaces = getPlantSpaces(plantId)
+  if not spaces then return false end
+  local origin = plantOrigin(plantId)
+  local wanted = tilePosition(requestedTile)
+
+  for _, space in ipairs(spaces) do
+    if validPosition(space) then
+      local absolute = tilePosition(space)
+      if absolute[1] == wanted[1] and absolute[2] == wanted[2] then
+        return true
+      end
+      if origin then
+        local localTile = {
+          math.floor(origin[1] + space[1]),
+          math.floor(origin[2] + space[2])
+        }
+        if localTile[1] == wanted[1] and localTile[2] == wanted[2] then
+          return true
+        end
+      end
+    end
+  end
+  return false
+end
+
 local function nearestPlantTile(plantId, fromPosition)
   local spaces = getPlantSpaces(plantId)
   if not spaces then return nil end
-
+  local origin = plantOrigin(plantId)
   local bestTile, bestDistance
+
+  local function consider(tile)
+    local center = tileCenter(tile)
+    local dx = center[1] - fromPosition[1]
+    local dy = center[2] - fromPosition[2]
+    local currentDistance = math.sqrt(dx * dx + dy * dy)
+    if not bestDistance or currentDistance < bestDistance then
+      bestTile, bestDistance = tile, currentDistance
+    end
+  end
+
   for _, space in ipairs(spaces) do
     if validPosition(space) then
-      local tile = tilePosition(space)
-      local center = tileCenter(tile)
-      local dx = center[1] - fromPosition[1]
-      local dy = center[2] - fromPosition[2]
-      local currentDistance = math.sqrt(dx * dx + dy * dy)
-      if not bestDistance or currentDistance < bestDistance then
-        bestTile, bestDistance = tile, currentDistance
+      consider(tilePosition(space))
+      if origin then
+        consider({
+          math.floor(origin[1] + space[1]),
+          math.floor(origin[2] + space[2])
+        })
       end
     end
   end
@@ -214,11 +259,8 @@ end
 
 local function targetCenter(target)
   if type(target) ~= "table" then return nil end
-  if target.kind == "plant" then
-    local currentPosition = mcontroller.position()
-    local tile = nearestPlantTile(target.entityId, currentPosition)
-    if tile then target.position = tile end
-  end
+  -- The selected plant cell must remain fixed while the NPC follows its path.
+  -- It is advanced only after the current occupied cell is actually removed.
   if validPosition(target.position) then
     return tileCenter(target.position)
   end
@@ -232,7 +274,8 @@ function Mining.init()
     enabled = true,
     lastStatus = nil,
     pathFailures = 0,
-    pathRetryTimer = 0
+    pathRetryTimer = 0,
+    outOfReachElapsed = 0
   }
   log("MODULE INITIALIZED | explicit-target mode")
 end
@@ -256,13 +299,14 @@ function Mining.setTarget(position, layer)
   self.companionMining.lastStatus = nil
   self.companionMining.pathFailures = 0
   self.companionMining.pathRetryTimer = 0
+  self.companionMining.outOfReachElapsed = 0
   self.companionMining.approachSide = nil
   log("TARGET SET | " .. self.companionMining.target.position[1] .. "," ..
     self.companionMining.target.position[2] .. " | " .. layer)
   return true
 end
 
-function Mining.setPlantTarget(plantId)
+function Mining.setPlantTarget(plantId, requestedTile)
   if type(plantId) ~= "number" then
     return false, "invalid_plant_id"
   end
@@ -277,7 +321,16 @@ function Mining.setPlantTarget(plantId)
   if not typeOk or entityKind ~= "plant" then return false, "target_is_not_plant" end
 
   local position = mcontroller.position()
-  local targetTile = nearestPlantTile(plantId, position)
+  local targetTile
+  if validPosition(requestedTile) then
+    requestedTile = tilePosition(requestedTile)
+    if not plantContainsTile(plantId, requestedTile) then
+      return false, "tile_not_occupied_by_plant"
+    end
+    targetTile = requestedTile
+  else
+    targetTile = nearestPlantTile(plantId, position)
+  end
   if not targetTile then return false, "plant_spaces_unavailable" end
 
   self.companionMining = self.companionMining or {}
@@ -290,6 +343,7 @@ function Mining.setPlantTarget(plantId)
   self.companionMining.lastStatus = nil
   self.companionMining.pathFailures = 0
   self.companionMining.pathRetryTimer = 0
+  self.companionMining.outOfReachElapsed = 0
   self.companionMining.approachSide = nil
   log("PLANT TARGET SET | id=" .. tostring(plantId) .. " | tile=" ..
     targetTile[1] .. "," .. targetTile[2])
@@ -329,6 +383,26 @@ end
 
 function Mining.canMine()
   return chooseTool() ~= nil
+end
+
+function Mining.isInReach()
+  local state = self.companionMining
+  if type(state) ~= "table" or not state.enabled or not state.target then
+    return false, nil
+  end
+  local position = mcontroller.position()
+  local center = targetCenter(state.target)
+  if not center then return false, nil end
+  local distance
+  if type(world) == "table" and type(world.magnitude) == "function" then
+    local ok, value = pcall(world.magnitude, position, center)
+    if ok and type(value) == "number" then distance = value end
+  end
+  if not distance then
+    local dx, dy = center[1] - position[1], center[2] - position[2]
+    distance = math.sqrt(dx * dx + dy * dy)
+  end
+  return distance <= DEFAULT_REACH, distance
 end
 
 function Mining.getStatus()
@@ -379,6 +453,18 @@ function Mining.update(dt)
     return
   end
 
+  if state.lastStatus == "out of reach" then
+    state.outOfReachElapsed = (state.outOfReachElapsed or 0) + dt
+    if state.outOfReachElapsed >= 12.0 then
+      local targetKind = state.target.kind or "tile"
+      Mining.clearTarget("target unreachable")
+      log("TARGET CANCELLED | kind=" .. tostring(targetKind) .. " | reason=out_of_reach_timeout")
+      return
+    end
+  else
+    state.outOfReachElapsed = 0
+  end
+
   state.timer = math.max(0, (state.timer or 0) - dt)
   state.pathRetryTimer = math.max(0, (state.pathRetryTimer or 0) - dt)
   if state.timer > 0 or state.pathRetryTimer > 0 then return end
@@ -400,12 +486,17 @@ function Mining.update(dt)
     end
 
     local position = mcontroller.position()
-    local plantTile = nearestPlantTile(target.entityId, position)
-    if not plantTile then
-      state.timer = 0.5
-      return
+    local plantTile = target.position
+    if not plantContainsTile(target.entityId, plantTile) then
+      local nextTile = nearestPlantTile(target.entityId, position)
+      if not nextTile then
+        state.timer = 0.5
+        return
+      end
+      target.position = nextTile
+      plantTile = nextTile
+      log("PLANT TARGET CELL ADVANCED | tile=" .. plantTile[1] .. "," .. plantTile[2])
     end
-    target.position = plantTile
 
     local center = tileCenter(plantTile)
     local dx, dy = center[1] - position[1], center[2] - position[2]
@@ -440,6 +531,11 @@ function Mining.update(dt)
     -- Try foreground first, then background; only one successful hit is applied.
     local damaged, damagedLayer = false, nil
     local appliedDamage = tool.stats.damage
+    log("PLANT DAMAGE REQUEST | id=" .. tostring(target.entityId) ..
+      " | tile=" .. plantTile[1] .. "," .. plantTile[2] ..
+      " | tool=" .. tostring(tool.descriptor.name) ..
+      " | damage=" .. tostring(tool.stats.damage) ..
+      " | harvestLevel=" .. tostring(tool.stats.harvestLevel))
     for _, layer in ipairs({ "foreground", "background" }) do
       appliedDamage = tool.stats.damage
       if layer == "background" and tool.stats.damageBlunted then
