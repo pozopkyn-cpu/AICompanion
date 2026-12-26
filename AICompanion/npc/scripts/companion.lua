@@ -2228,6 +2228,14 @@ function companionMiningPathRetryRemaining()
   return companionMining.pathRetryRemaining()
 end
 
+function companionMiningIsInReach()
+  return companionMining.isInReach()
+end
+
+function companionGetMiningStatus()
+  return companionMining.getStatus()
+end
+
 -- Stable AI-facing world API. These functions use structured observations,
 -- named actions and pollable results instead of direct game-specific calls.
 function companionWorldObserve(options)
