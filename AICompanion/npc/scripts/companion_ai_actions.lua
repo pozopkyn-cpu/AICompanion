@@ -224,7 +224,7 @@ local function startNavigation(decision, context)
     end
     local distance = tonumber(context.playerDistance)
     if not distance then return false, "player_distance_unavailable" end
-    if distance <= 7 then
+    if distance <= 8.5 then
       if brain and type(brain.completeGoal) == "function" then
         brain.completeGoal(true, "already_within_follow_distance", {
           playerIdentity = context.playerIdentity,
@@ -235,11 +235,19 @@ local function startNavigation(decision, context)
     end
     if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
 
-    local side = selfPosition[1] <= context.playerPosition[1] and -1 or 1
+    local identity = tostring(context.playerIdentity or context.playerId or "nearest")
+    local side = followSideByIdentity[identity]
+    if side ~= -1 and side ~= 1 then
+      side = selfPosition[1] <= context.playerPosition[1] and -1 or 1
+      followSideByIdentity[identity] = side
+    end
     target = {
       context.playerPosition[1] + side * 5.0,
       context.playerPosition[2]
     }
+    logInfo("FOLLOW TARGET | player=" .. identity ..
+      " | side=" .. tostring(side) ..
+      " | distance=" .. string.format("%.2f", distance))
   elseif intent == "explore" then
     if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
     local direction = math.random(0, 1) == 0 and -1 or 1
