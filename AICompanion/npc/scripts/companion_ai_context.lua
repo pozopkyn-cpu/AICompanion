@@ -3,6 +3,9 @@
 -- Uses documented Starbound world/entity queries. No movement or combat actions here.
 
 local Context = {}
+
+require "/npc/scripts/companion_resource_planner.lua"
+local resourcePlanner = CompanionResourcePlanner
 local UPDATE_INTERVAL = 1.0
 local elapsed = 0
 local cachedContext = nil
@@ -159,6 +162,8 @@ local function build(options, memory)
       activeTask = options.activeTask == true,
       taskBlocked = options.taskBlocked == true,
       usefulItemNearby = options.usefulItemNearby == true,
+      resourceNearby = false,
+      nearbyResource = nil,
       pointOfInterest = options.pointOfInterest == true,
       sensorSelfAvailable = false,
       sensorSelfId = selfId,
@@ -179,6 +184,11 @@ local function build(options, memory)
   local selfHealth = healthRatio(selfId)
   local ownThreats = findNearbyHostiles(selfPosition, tonumber(options.threatRadius) or 14, selfId)
   local nearbyItem = findUsefulItem(selfPosition, tonumber(options.itemRadius) or 8)
+  local nearbyResource = nil
+  if options.resourceGatheringEnabled ~= false and type(resourcePlanner) == "table"
+    and type(resourcePlanner.findNearest) == "function" then
+    nearbyResource = resourcePlanner.findNearest(selfPosition, tonumber(options.resourceRadius) or 6)
+  end
   local pointOfInterest = findPointOfInterest(selfPosition, tonumber(options.poiRadius) or 14, memory)
   local threatLevel = math.min(1, ownThreats.count * 0.28)
   if ownThreats.nearestDistance and ownThreats.nearestDistance < 5 then
@@ -293,6 +303,8 @@ local function build(options, memory)
       and nearbyItem.distance <= (tonumber(options.itemRadius) or 8.0))
       or options.usefulItemNearby == true,
     nearbyItem = nearbyItem,
+    resourceNearby = nearbyResource ~= nil,
+    nearbyResource = nearbyResource,
     pointOfInterest = pointOfInterest ~= nil or options.pointOfInterest == true,
     pointOfInterestData = pointOfInterest,
     explorationAllowed = options.explorationAllowed ~= false,
@@ -363,6 +375,6 @@ function Context.buildNow(options, memory)
   return cachedContext
 end
 
-Context.version = "0.4.3"
+Context.version = "0.5.0"
 CompanionAIContext = Context
 return Context
