@@ -114,9 +114,19 @@ function Navigation.finish(id, success, outcome)
   }
   activeRequest = nil
 
+  local deferCompletion = type(request.metadata) == "table"
+    and request.metadata.deferCompletion == true
+
   if type(taskRuntime) == "table" and request.taskId then
     if cancelled and type(taskRuntime.pause) == "function" then
       taskRuntime.pause(request.taskId, request.cancelReason or "navigation_cancelled")
+    elseif confirmedSuccess and deferCompletion and type(taskRuntime.progress) == "function" then
+      -- Collection is not complete merely because the companion reached the drop.
+      -- Keep the task open until inventory growth confirms the pickup.
+      taskRuntime.progress(request.taskId, "awaiting_pickup_confirmation", 0.9, {
+        navigationId = request.id,
+        target = lastResult.position
+      })
     elseif confirmedSuccess and type(taskRuntime.complete) == "function" then
       taskRuntime.complete({ navigationId = request.id, target = lastResult.position })
     elseif type(taskRuntime.fail) == "function" then
@@ -147,7 +157,8 @@ function Navigation.finish(id, success, outcome)
     end
   end
 
-  if not cancelled and type(CompanionBrain) == "table"
+  if not cancelled and not (confirmedSuccess and deferCompletion)
+    and type(CompanionBrain) == "table"
     and type(CompanionBrain.completeGoal) == "function" then
     CompanionBrain.completeGoal(confirmedSuccess, finalOutcome, {
       target = lastResult.position,
@@ -182,6 +193,6 @@ function Navigation.update(dt)
   end
 end
 
-Navigation.version = "0.4.1"
+Navigation.version = "0.4.3"
 CompanionNavigation = Navigation
 return Navigation
