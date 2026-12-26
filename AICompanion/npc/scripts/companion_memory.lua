@@ -62,7 +62,7 @@ local function getStore()
     }
   end
   local data = storage[STORAGE_KEY]
-  data.version = 2
+  data.version = 3
   data.sequence = tonumber(data.sequence) or 0
   data.sessionNumber = tonumber(data.sessionNumber) or 0
   if type(data.events) ~= "table" then data.events = {} end
