@@ -113,12 +113,16 @@ local function installSpeechCooldown()
       return false, "speech_cooldown"
     end
     speechCooldown = SPEECH_COOLDOWN
-    local ok, result = pcall(originalSpeech, ...)
+    local ok, accepted, detail = pcall(originalSpeech, ...)
     if not ok then
       speechCooldown = 0
-      error(result)
+      error(accepted)
     end
-    return true, result
+    if accepted == false then
+      speechCooldown = 0
+      return false, detail or "speech_not_dispatched"
+    end
+    return true, detail or accepted
   end
   companionAutonomousSpeech = speechWrapper
   return true
