@@ -11,6 +11,7 @@ require "/npc/scripts/companion_personality.lua"
 require "/npc/scripts/companion_goals.lua"
 require "/npc/scripts/companion_brain.lua"
 require "/npc/scripts/companion_ai_context.lua"
+require "/npc/scripts/companion_task_runtime.lua"
 require "/npc/scripts/companion_navigation.lua"
 require "/npc/scripts/companion_ai_actions.lua"
 
@@ -70,7 +71,7 @@ function extraInit()
   installAIUpdate()
 
   if type(sb) == "table" and type(sb.logInfo) == "function" then
-    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.4.0")
+    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.4.1 | taskRuntime=" .. tostring(type(CompanionTaskRuntime) == "table"))
   end
 end
 
