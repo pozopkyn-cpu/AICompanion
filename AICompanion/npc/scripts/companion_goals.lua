@@ -107,6 +107,10 @@ function Goals.evaluate(context, personality, memory)
   local playerDistance = tonumber(context.playerDistance)
   local relationshipScore, relationship = relationshipModifier(memory, context.playerIdentity)
   local desires = Goals.getDesires(context, personality, memory)
+  local needs = personality and type(personality.getNeeds) == "function"
+    and personality.getNeeds() or { discovery = 0, social = 0, autonomy = 0 }
+  local needs = personality and type(personality.getNeeds) == "function"
+    and personality.getNeeds() or { discovery = 0, social = 0, autonomy = 0 }
 
   -- Immediate survival must dominate social and exploration desires.
   if context.underAttack == true or (threat >= 0.65 and health <= 0.35) then
@@ -143,7 +147,7 @@ function Goals.evaluate(context, personality, memory)
 
   if context.pointOfInterest == true then
     addCandidate(candidates, "investigate",
-      30 + desires.discovery * 0.34 - caution * threat * 0.18,
+      30 + desires.discovery * 0.34 + needs.discovery * 0.08 - caution * threat * 0.18,
       "point_of_interest_detected", 0.2)
   end
 
@@ -155,7 +159,7 @@ function Goals.evaluate(context, personality, memory)
         "negative_player_relationship", 0.25)
     else
       addCandidate(candidates, "socialize",
-        18 + desires.companionship * 0.30 + distanceBonus,
+        18 + desires.companionship * 0.30 + distanceBonus + needs.social * 0.10 - independence * 0.035,
         "player_is_nearby", 0.15)
     end
   end
@@ -167,7 +171,8 @@ function Goals.evaluate(context, personality, memory)
     and (tonumber(context.sensorPlayerCount) or 0) == 0
   if context.manualActionActive ~= true and context.explorationAllowed ~= false and noNearbyPlayers then
     addCandidate(candidates, "explore",
-      18 + desires.discovery * 0.25 + desires.autonomy * 0.24 - caution * threat * 0.15,
+      18 + desires.discovery * 0.25 + desires.autonomy * 0.24
+        + needs.discovery * 0.10 + needs.autonomy * 0.06 - caution * threat * 0.15,
       "no_player_detected", 0.1)
   end
 
@@ -224,6 +229,7 @@ function Goals.evaluate(context, personality, memory)
 
   return {
     intent = selected.intent,
+    needs = needs,
     goal = selected.goal,
     score = selected.score,
     reason = selected.reason,
@@ -234,6 +240,6 @@ function Goals.evaluate(context, personality, memory)
   }
 end
 
-Goals.version = "0.3.3"
+Goals.version = "0.3.4"
 CompanionGoals = Goals
 return Goals
