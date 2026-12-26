@@ -1,4 +1,4 @@
--- AICompanion v0.4.2 sensor and pickup-range regression test
+-- AICompanion v0.4.3 sensor and item-approach regression test
 -- Run from the AICompanion mod root:
 --   lua tests/sensor_hysteresis_mock.lua
 
@@ -65,12 +65,17 @@ itemAvailable = true
 itemDistance = 4.5
 local distantDrop = Context.buildNow({}, nil)
 assert(distantDrop.nearbyItem ~= nil, "sensor should still retain a nearby drop observation")
-assert(distantDrop.usefulItemNearby == false,
-  "drop beyond legacy pickup radius must not dispatch an impossible collect action")
+assert(distantDrop.usefulItemNearby == true,
+  "drop inside the approach radius should be eligible for navigation-based collection")
+
+itemDistance = 8.5
+local outOfRangeDrop = Context.buildNow({}, nil)
+assert(outOfRangeDrop.nearbyItem == nil or outOfRangeDrop.usefulItemNearby == false,
+  "drop beyond the eight-tile approach radius must not be selected")
 
 itemDistance = 2.5
 local reachableDrop = Context.buildNow({}, nil)
 assert(reachableDrop.usefulItemNearby == true,
-  "drop inside legacy pickup radius should remain eligible for collection")
+  "drop inside the legacy pickup radius should remain eligible for direct collection")
 
 print("PASS: sensor and pickup-range regression tests")
