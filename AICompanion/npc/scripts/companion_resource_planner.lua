@@ -1,4 +1,4 @@
--- AICompanion resource planner v0.5.0
+-- AICompanion resource planner v0.5.1
 -- Selects only a small whitelist of vanilla ore tiles. It never chooses terrain,
 -- player-built blocks, plants, objects, or arbitrary materials for destruction.
 
@@ -216,6 +216,6 @@ function Planner.getDiagnostics()
   return result
 end
 
-Planner.version = "0.5.0"
+Planner.version = "0.5.1"
 CompanionResourcePlanner = Planner
 return Planner
