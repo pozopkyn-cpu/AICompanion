@@ -1112,14 +1112,14 @@ function WorldInterface.request(actionName, args)
       return { accepted = false, actionId = action.id, error = action.error }
     end
 
-    local accepted, reason = self.companionWorldMining.setPlantTarget(plantId)
+    local accepted, reason = self.companionWorldMining.setPlantTarget(plantId, args.position)
     if not accepted then
       action.error = reason or "plant_target_rejected"
       return { accepted = false, actionId = action.id, error = action.error }
     end
 
     action.status = "running"
-    action.args = { plantId = plantId }
+    action.args = { plantId = plantId, position = copyPosition(args.position) }
     current.activeActionId = action.id
     return { accepted = true, actionId = action.id, status = action.status }
   end
