@@ -559,6 +559,6 @@ function Actions.update(dt)
   -- The installed pickup routine remains responsible for its own cadence.
 end
 
-Actions.version = "0.5.0"
+Actions.version = "0.5.1"
 CompanionAIActions = Actions
 return Actions
