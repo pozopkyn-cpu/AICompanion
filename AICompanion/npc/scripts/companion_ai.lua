@@ -47,120 +47,45 @@ end
 
 local function chooseAutonomousDialogue(memory, relationship)
   local dialogues = {}
-  local recentEvent = getRecentEvent(memory)
+  local bond = math.max(-100, math.min(100, tonumber(memory.bond) or 0))
+  local sociability, curiosity = 50, 50
+  if type(CompanionPersonality) == "table" and type(CompanionPersonality.getTrait) == "function" then
+    sociability = tonumber(CompanionPersonality.getTrait("sociability")) or 50
+    curiosity = tonumber(CompanionPersonality.getTrait("curiosity")) or 50
+  end
 
-  -- Реакции на отношения
   if relationship == "hostile" then
-    dialogues = {
-      "Я же сказал тебе не подходить.",
-      "Убирайся. Я тебя прекрасно помню.",
-      "Не заставляй меня снова защищаться."
-    }
-
+    dialogues = { "Я не собираюсь снова терпеть нападения.", "Не приближайся. Я тебе не доверяю.", "Лучше держись от меня подальше." }
   elseif relationship == "angry" then
-    dialogues = {
-      "Я всё ещё помню, что ты сделал.",
-      "Не думай, что я тебе уже простил.",
-      "Надеюсь, ты пришёл не за новой дракой."
-    }
-
-  elseif relationship == "cautious" then
-    dialogues = {
-      "Я пока не уверен, что могу тебе доверять.",
-      "Снова ты. Посмотрим, как всё сложится на этот раз.",
-      "Я помню наши прошлые встречи."
-    }
-
+    dialogues = { "Я пока не готов забыть случившееся.", "Надеюсь, сегодня обойдётся без неприятностей.", "Доверие ещё придётся заслужить." }
+  elseif relationship == "cautious" or bond <= -20 then
+    dialogues = { "Я пока присматриваюсь к тебе.", "Не торопись ждать от меня доверия.", "Посмотрим, как ты поведёшь себя дальше." }
+  elseif bond >= 65 then
+    dialogues = { "Рад тебя видеть. Хорошо, что ты заглянул.", "С тобой даже обычный день становится интереснее.", "Как твои дела? Есть что рассказать?" }
+  elseif bond >= 30 then
+    dialogues = { "Рад нашей встрече.", "Если понадобится помощь, можешь рассчитывать на меня.", "Как продвигается твоё путешествие?" }
+  elseif sociability < 30 then
+    dialogues = { "Привет. Я сейчас немного занят.", "Хорошо, что ты заглянул. Как дела?", "Надеюсь, у тебя всё спокойно." }
+  elseif curiosity >= 70 then
+    dialogues = { "Что интересного ты успел увидеть?", "Ты не находил здесь ничего необычного?", "Расскажешь, куда собираешься дальше?" }
+  elseif memory.interactions >= 3 then
+    dialogues = { "Опять ты. Уже начинаю привыкать.", "Давно тебя не видел. Как поживаешь?", "Есть какие-нибудь новости?" }
+  elseif memory.interactions >= 1 then
+    dialogues = { "О, снова ты.", "Рад тебя видеть.", "Как прошла твоя дорога?", "Ты надолго здесь?" }
   else
-    -- Контекст последнего события
-if recentEvent and recentEvent.type == "interaction" then
-
-  local meeting = recentEvent.meeting or 0
-  local rememberedDialogue = recentEvent.dialogue
-
-  -- Вспоминаем конкретную реплику из прошлой встречи
-  if meeting > 0 and
-     memory.lastMentionedMeeting ~= meeting then
-
-    if rememberedDialogue and rememberedDialogue ~= "" then
-
-      dialogues = {
-        "В прошлый раз я сказал тебе: \"" ..
-        rememberedDialogue .. "\"",
-
-        "Помню нашу встречу №" ..
-        tostring(meeting) ..
-        ". Тогда я говорил: \"" ..
-        rememberedDialogue .. "\"",
-
-        "Интересно, помнишь ли ты? При нашей прошлой встрече я сказал: \"" ..
-        rememberedDialogue .. "\""
-      }
-
-    else
-
-      dialogues = {
-        "Мы ведь уже встречались. Я это помню."
-      }
-
-    end
-
-    memory.lastMentionedMeeting = meeting
-  end
-end
-
-    -- Обычные реплики, если контекстная фраза не выбрана
-    if #dialogues == 0 then
-
-      if memory.interactions >= 3 then
-        dialogues = {
-          "Опять ты. Уже начинаю привыкать.",
-          "Давно тебя не видел.",
-          "Есть какие-нибудь новости?",
-          "Рад, что ты заглянул.",
-          "Как поживаешь?"
-        }
-
-      elseif memory.interactions >= 1 then
-        dialogues = {
-          "О, снова ты.",
-          "Рад тебя видеть.",
-          "Как прошла твоя дорога?",
-          "Ты надолго здесь?",
-          "Что нового?"
-        }
-
-      else
-        dialogues = {
-          "Привет. Ты здесь недавно?",
-          "Здравствуй. Что привело тебя сюда?",
-          "О, путешественник. Не каждый день здесь встречаю гостей.",
-          "Привет. Хороший сегодня день, не так ли?"
-        }
-      end
-    end
+    dialogues = { "Привет. Ты здесь недавно?", "Здравствуй. Что привело тебя сюда?", "О, путешественник. Не каждый день здесь встречаю гостей.", "Привет. Хороший сегодня день, не так ли?" }
   end
 
-  -- Не повторяем последнюю автономную фразу
+  -- Avoid repeating a line; do not narrate stored meeting logs.
   local available = {}
-
   for _, dialogue in ipairs(dialogues) do
-    if dialogue ~= memory.lastAutonomousDialogue then
-      table.insert(available, dialogue)
-    end
+    if dialogue ~= memory.lastAutonomousDialogue then table.insert(available, dialogue) end
   end
-
-  if #available == 0 then
-    available = dialogues
-  end
-
+  if #available == 0 then available = dialogues end
   local selected = available[math.random(#available)]
-
   memory.lastAutonomousDialogue = selected
-
   return selected
 end
-
 
 function companionAutonomousSpeech()
   local players = world.entityQuery(
@@ -173,13 +98,13 @@ function companionAutonomousSpeech()
   )
 
   if #players == 0 then
-    return
+    return false, "no_player_in_dialogue_range"
   end
 
   local playerId = players[1]
 
   if not world.entityExists(playerId) then
-    return
+    return false, "player_entity_expired"
   end
 
   local memory = getPlayerMemory(playerId)
@@ -205,5 +130,7 @@ function companionAutonomousSpeech()
       " | Dialogue: " ..
       dialogue
     )
+    return true
   end
+  return false, "dialogue_unavailable"
 end
