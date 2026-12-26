@@ -219,6 +219,10 @@ local function startNavigation(decision, context)
   local selfPosition = context.sensorSelfPosition
   local target = nil
 
+  local metadata = {
+    playerIdentity = context.playerIdentity,
+    playerName = context.playerName
+  }
   if intent == "explore" then
     if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
     -- Alternate direction to reduce immediate back-and-forth oscillation.
@@ -229,14 +233,20 @@ local function startNavigation(decision, context)
       selfPosition[1] + lastExploreDirection * distance,
       selfPosition[2]
     }
+  elseif intent == "investigate" then
+    local point = context.pointOfInterestData
+    if type(point) ~= "table" or type(point.position) ~= "table" then
+      return false, "point_of_interest_unavailable"
+    end
+    target = { point.position[1], point.position[2] }
+    metadata.pointOfInterestKey = point.key
+    metadata.pointOfInterestName = point.name
+    metadata.pointOfInterestId = point.entityId
   else
     return false, "unsupported_navigation_intent"
   end
 
-  local accepted, requestId = navigation.begin(intent, target, {
-    playerIdentity = context.playerIdentity,
-    playerName = context.playerName
-  })
+  local accepted, requestId = navigation.begin(intent, target, metadata)
   if not accepted then return false, requestId end
   logInfo("NAVIGATION DISPATCHED | intent=" .. tostring(intent) ..
     " | request=" .. tostring(requestId))
@@ -262,10 +272,11 @@ function Actions.install(brainModule)
   brain.registerAction("socialize", startSocialize)
   brain.registerAction("collect_item", startCollectItem)
   brain.registerAction("explore", startNavigation, cancelNavigation)
+  brain.registerAction("investigate", startNavigation, cancelNavigation)
 
   if not installed then
     installed = true
-    logInfo("READY | connected=socialize,collect_item,explore | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected")
+    logInfo("READY | connected=socialize,collect_item,explore,investigate | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected")
   end
   return true
 end
