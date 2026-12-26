@@ -185,11 +185,16 @@ local function build(options, memory)
   local selfHealth = healthRatio(selfId)
   local ownThreats = findNearbyHostiles(selfPosition, tonumber(options.threatRadius) or 14, selfId)
   local nearbyItem = findUsefulItem(selfPosition, tonumber(options.itemRadius) or 8)
-  local nearbyResource = nil
+  local nearbyResource, resourceScanReason = nil, "resource_gathering_disabled"
   if options.resourceGatheringEnabled ~= false and type(resourcePlanner) == "table"
     and type(resourcePlanner.findNearest) == "function" then
-    nearbyResource = resourcePlanner.findNearest(selfPosition, tonumber(options.resourceRadius) or 6)
+    nearbyResource, resourceScanReason = resourcePlanner.findNearest(
+      selfPosition, tonumber(options.resourceRadius) or 6
+    )
   end
+  local resourceDiagnostics = type(resourcePlanner) == "table"
+    and type(resourcePlanner.getDiagnostics) == "function"
+    and resourcePlanner.getDiagnostics() or { reason = resourceScanReason }
   local pointOfInterest = findPointOfInterest(selfPosition, tonumber(options.poiRadius) or 14, memory)
   local threatLevel = math.min(1, ownThreats.count * 0.28)
   if ownThreats.nearestDistance and ownThreats.nearestDistance < 5 then
@@ -306,6 +311,11 @@ local function build(options, memory)
     nearbyItem = nearbyItem,
     resourceNearby = nearbyResource ~= nil,
     nearbyResource = nearbyResource,
+    resourceScanReason = resourceScanReason or (resourceDiagnostics and resourceDiagnostics.reason),
+    resourceScanTiles = resourceDiagnostics and resourceDiagnostics.scanned or 0,
+    resourceOreCandidates = resourceDiagnostics and resourceDiagnostics.oreCandidates or 0,
+    resourceToolCount = resourceDiagnostics and resourceDiagnostics.toolCount or 0,
+    resourceSelectedTool = resourceDiagnostics and resourceDiagnostics.selectedTool or nil,
     pointOfInterest = pointOfInterest ~= nil or options.pointOfInterest == true,
     pointOfInterestData = pointOfInterest,
     explorationAllowed = options.explorationAllowed ~= false,
@@ -332,7 +342,7 @@ local function logSensorSnapshot(context)
   local distance = type(context.sensorNearestPlayerDistance) == "number"
     and string.format("%.2f", context.sensorNearestPlayerDistance) or "none"
   sb.logInfo(string.format(
-    "[AICompanion][Sense] npcId=%s | selfAvailable=%s | playerQuery=%s | emptyConfirmed=%s | players=%s | visiblePlayers=%s | nearestId=%s | distance=%s | nearestVisible=%s | playerVisible=%s | identity=%s | relationship=%s | bond=%.1f | disposition=%s | threat=%.2f | hostileCount=%s | playerNeedsHelp=%s",
+    "[AICompanion][Sense] npcId=%s | selfAvailable=%s | playerQuery=%s | emptyConfirmed=%s | players=%s | visiblePlayers=%s | nearestId=%s | distance=%s | nearestVisible=%s | playerVisible=%s | identity=%s | relationship=%s | bond=%.1f | disposition=%s | threat=%.2f | hostileCount=%s | playerNeedsHelp=%s | ore=%s | oreTiles=%s | scanTiles=%s | miningTools=%s | miningTool=%s",
     value(context.sensorSelfId),
     value(context.sensorSelfAvailable, "false"),
     context.sensorPlayerQueryOk and "ok" or "failed",
@@ -349,7 +359,12 @@ local function logSensorSnapshot(context)
     value(context.playerDisposition, "stranger"),
     tonumber(context.threatLevel) or 0,
     value(context.hostileCount, "0"),
-    value(context.playerNeedsHelp, "false")
+    value(context.playerNeedsHelp, "false"),
+    value(context.resourceScanReason, "unknown"),
+    value(context.resourceOreCandidates, "0"),
+    value(context.resourceScanTiles, "0"),
+    value(context.resourceToolCount, "0"),
+    value(context.resourceSelectedTool, "none")
   ))
   if context.sensorPlayerQueryError then
     sb.logInfo("[AICompanion][Sense] playerQueryError | " .. string.sub(tostring(context.sensorPlayerQueryError), 1, 180))
