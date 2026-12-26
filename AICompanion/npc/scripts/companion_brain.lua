@@ -277,6 +277,21 @@ function Brain.completeGoal(success, outcome, details)
     end
   end
 
+  -- Satisfy motivational drives only after the executor confirms success.
+  if success == true and personality and type(personality.satisfyNeed) == "function" then
+    local rewards = {
+      socialize = { social = 35 },
+      explore = { discovery = 32, autonomy = 12 },
+      investigate = { discovery = 24 },
+      collect_item = { autonomy = 10 },
+      continue_task = { autonomy = 12 }
+    }
+    local reward = rewards[intent]
+    if reward then
+      for needName, amount in pairs(reward) do personality.satisfyNeed(needName, amount) end
+    end
+  end
+
   if success == true and intent == "socialize" then
     -- Match the dialogue adapter's cooldown: do not immediately choose
     -- the same social goal again while speech is intentionally suppressed.
