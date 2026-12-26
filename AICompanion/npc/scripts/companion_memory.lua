@@ -54,7 +54,7 @@ local function getStore()
   if type(storage) ~= "table" then return nil end
   if type(storage[STORAGE_KEY]) ~= "table" then
     storage[STORAGE_KEY] = {
-      version = 2,
+      version = 3,
       sequence = 0,
       sessionNumber = 0,
       events = {},
