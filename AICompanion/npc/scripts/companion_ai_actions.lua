@@ -6,6 +6,7 @@ local brain = nil
 local navigation = nil
 local taskRuntime = CompanionTaskRuntime
 local activeCollectItem = nil
+local activeResourceTask = nil
 local installed = false
 local speechCooldown = 0
 local speechWrapper = nil
@@ -316,6 +317,142 @@ local function startCollectItem(decision, context)
   return true, "approach_queued:" .. tostring(requestId)
 end
 
+local function startGatherResource(decision, context)
+  context = type(context) == "table" and context or {}
+  local resource = context.nearbyResource
+  local mining = CompanionMining
+  if context.manualActionActive == true then return false, "manual_action_active" end
+  if activeResourceTask then return false, "resource_task_already_active" end
+  if type(resource) ~= "table" or type(resource.position) ~= "table"
+    or type(resource.material) ~= "string" then
+    return false, "no_safe_resource_target"
+  end
+  if type(mining) ~= "table" or type(mining.setTarget) ~= "function"
+    or type(mining.canMine) ~= "function" then
+    return false, "mining_adapter_unavailable"
+  end
+  if mining.canMine() ~= true then return false, "no_usable_mining_tool" end
+
+  local position = { math.floor(resource.position[1]), math.floor(resource.position[2]) }
+  local layer = resource.layer or "foreground"
+  local currentMaterial = safeWorldCall("material", position, layer)
+  if currentMaterial ~= resource.material then return false, "resource_changed" end
+  if type(CompanionResourcePlanner) ~= "table"
+    or CompanionResourcePlanner.isAllowedMaterial(currentMaterial) ~= true then
+    return false, "material_not_on_safe_ore_whitelist"
+  end
+  if safeWorldCall("isTileProtected", position) == true then
+    return false, "resource_tile_protected"
+  end
+
+  local taskId = nil
+  if type(taskRuntime) == "table" and type(taskRuntime.getActive) == "function" then
+    local previous = taskRuntime.getActive()
+    if type(previous) == "table" and previous.status == "paused"
+      and previous.kind == "gather_resource" and type(previous.target) == "table"
+      and type(previous.target.position) == "table"
+      and previous.target.position[1] == position[1]
+      and previous.target.position[2] == position[2] then
+      local resumed, id = taskRuntime.resume(previous.id)
+      if resumed then taskId = id end
+    end
+  end
+  if not taskId and type(taskRuntime) == "table" and type(taskRuntime.begin) == "function" then
+    local created, id = taskRuntime.begin("gather_resource",
+      { position = position, layer = layer, material = currentMaterial },
+      { source = "autonomous_brain", bounded = true })
+    if not created then return false, id end
+    taskId = id
+  end
+
+  local accepted, reason = mining.setTarget(position, layer, "autonomous")
+  if not accepted then
+    if taskRuntime and taskId and type(taskRuntime.fail) == "function" then
+      taskRuntime.fail(reason or "mining_target_rejected")
+    end
+    return false, reason or "mining_target_rejected"
+  end
+
+  activeResourceTask = {
+    taskId = taskId,
+    position = position,
+    layer = layer,
+    material = currentMaterial,
+    elapsed = 0
+  }
+  logInfo("GATHER RESOURCE START | material=" .. currentMaterial ..
+    " | position=" .. tostring(position[1]) .. "," .. tostring(position[2]) ..
+    " | task=" .. tostring(taskId or "untracked"))
+  return true, "ore_target_assigned"
+end
+
+local function cancelResourceTask(decision, context, reason)
+  if not activeResourceTask then return false, "no_autonomous_resource_task" end
+  local pending = activeResourceTask
+  if type(CompanionMining) == "table" and type(CompanionMining.clearTarget) == "function" then
+    CompanionMining.clearTarget(reason or "autonomous_goal_interrupted")
+  end
+  if taskRuntime and pending.taskId and type(taskRuntime.pause) == "function" then
+    taskRuntime.pause(pending.taskId, reason or "autonomous_goal_interrupted")
+  end
+  activeResourceTask = nil
+  logInfo("GATHER RESOURCE PAUSED | material=" .. pending.material ..
+    " | reason=" .. tostring(reason or "interrupted"))
+  return true, "resource_task_paused"
+end
+
+local function finishAutonomousResourceTask(dt)
+  local pending = activeResourceTask
+  if not pending then return end
+  pending.elapsed = pending.elapsed + math.max(0, tonumber(dt) or 0)
+  local mining = CompanionMining
+  local status = type(mining) == "table" and type(mining.getStatus) == "function"
+    and mining.getStatus() or nil
+  if type(status) == "table" and status.active == true then
+    if status.reason == "no mining tool" then
+      mining.clearTarget("no_usable_mining_tool")
+      status = mining.getStatus()
+    elseif pending.elapsed > 90 then
+      mining.clearTarget("autonomous_mining_timeout")
+      status = mining.getStatus()
+    else
+      return
+    end
+  end
+
+  local reason = type(status) == "table" and status.reason or "mining_stopped_without_result"
+  local details = {
+    material = pending.material,
+    position = pending.position,
+    layer = pending.layer,
+    taskId = pending.taskId
+  }
+  if reason == "tile mined" then
+    if taskRuntime and pending.taskId and type(taskRuntime.complete) == "function" then
+      taskRuntime.complete(details)
+    end
+    if brain and type(brain.completeGoal) == "function" then
+      brain.completeGoal(true, "ore_tile_mined", {
+        material = pending.material,
+        position = pending.position,
+        learningEvent = "task_completed"
+      })
+    end
+    logInfo("GATHER RESOURCE COMPLETE | material=" .. pending.material)
+  else
+    details.reason = tostring(reason)
+    if taskRuntime and pending.taskId and type(taskRuntime.fail) == "function" then
+      taskRuntime.fail(reason, details)
+    end
+    if brain and type(brain.completeGoal) == "function" then
+      brain.completeGoal(false, reason, details)
+    end
+    logInfo("GATHER RESOURCE FAILED | material=" .. pending.material ..
+      " | reason=" .. tostring(reason))
+  end
+  activeResourceTask = nil
+end
+
 local function startNavigation(decision, context)
   context = type(context) == "table" and context or {}
   if type(navigation) ~= "table" or type(navigation.begin) ~= "function" then
@@ -378,12 +515,13 @@ function Actions.install(brainModule)
   installSpeechCooldown()
   brain.registerAction("socialize", startSocialize)
   brain.registerAction("collect_item", startCollectItem, cancelNavigation)
+  brain.registerAction("gather_resource", startGatherResource, cancelResourceTask)
   brain.registerAction("explore", startNavigation, cancelNavigation)
   brain.registerAction("investigate", startNavigation, cancelNavigation)
 
   if not installed then
     installed = true
-    logInfo("READY | connected=socialize,collect_item,explore,investigate | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected")
+    logInfo("READY | connected=socialize,collect_item,gather_resource,explore,investigate | legacy=dialogue,pickup | mining=ore_whitelist | combat=vanilla_hostiletracking+npccombat+tactical_equipment")
   end
   return true
 end
@@ -395,9 +533,10 @@ function Actions.update(dt)
     navigation.update(step)
   end
   finishApproachedCollection()
+  finishAutonomousResourceTask(step)
   -- The installed pickup routine remains responsible for its own cadence.
 end
 
-Actions.version = "0.4.3"
+Actions.version = "0.5.0"
 CompanionAIActions = Actions
 return Actions
