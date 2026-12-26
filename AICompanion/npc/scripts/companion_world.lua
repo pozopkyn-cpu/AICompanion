@@ -265,22 +265,21 @@ end
 
 local function observeTiles(origin, radius)
   local result = {}
-  if type(world) ~= "table" or type(world.radialTileQuery) ~= "function" or
-     type(world.material) ~= "function" then
+  if type(world) ~= "table" or type(world.material) ~= "function" then
     return result
   end
 
-  -- Tile scans are deliberately capped independently from entity observation.
-  -- The AI can request a fresh, small local scan instead of receiving an
-  -- expensive dump of the entire screen/world on every reasoning cycle.
+  -- Bounded direct material scan keeps observations consistent with the ore
+  -- planner and avoids relying on radialTileQuery collision-set semantics.
   local scanRadius = math.max(1, math.min(8, tonumber(radius) or 5))
+  local minX, maxX = math.floor(origin[1] - scanRadius), math.ceil(origin[1] + scanRadius)
+  local minY, maxY = math.floor(origin[2] - scanRadius), math.ceil(origin[2] + scanRadius)
   for _, layer in ipairs({ "foreground", "background" }) do
-    local ok, positions = pcall(world.radialTileQuery, origin, scanRadius, layer)
-    if ok and type(positions) == "table" then
-      for _, position in ipairs(positions) do
+    for x = minX, maxX do
+      for y = minY, maxY do
         if #result >= 64 then return result end
-        local tilePosition = copyPosition(position)
-        if tilePosition then
+        local tilePosition = { x, y }
+        if distance(origin, tilePosition) <= scanRadius then
           local materialOk, material = pcall(world.material, tilePosition, layer)
           if materialOk and material ~= false and material ~= nil then
             local tile = {
@@ -604,6 +603,14 @@ function WorldInterface.observe(options)
     objects = observedObjects,
     plants = observedPlants,
     nearbyTiles = observeTiles(position, options.tileRadius or 5),
+    resourceReadiness = {
+      scan = type(CompanionResourcePlanner) == "table"
+        and type(CompanionResourcePlanner.getDiagnostics) == "function"
+        and CompanionResourcePlanner.getDiagnostics() or nil,
+      miningTool = type(CompanionMining) == "table"
+        and type(CompanionMining.getToolStatus) == "function"
+        and CompanionMining.getToolStatus() or nil
+    },
     inventory = describeInventory(),
     memory = memorySnapshot(),
     capabilities = describeCapabilities(),
