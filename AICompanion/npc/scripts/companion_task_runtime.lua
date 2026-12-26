@@ -1,4 +1,4 @@
--- AICompanion task runtime v0.4.3
+-- AICompanion task runtime v0.5.1
 -- Persistent lifecycle for bounded, interruptible companion tasks.
 -- Stores only plain data in Starbound storage; no entity handles or functions.
 
@@ -203,7 +203,7 @@ function Runtime.update(dt)
   end
 end
 
-Runtime.version = "0.4.3"
+Runtime.version = "0.5.1"
 Runtime.init()
 CompanionTaskRuntime = Runtime
 return Runtime
