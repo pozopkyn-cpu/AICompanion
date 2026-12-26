@@ -176,7 +176,7 @@ function Brain.init(memoryModule, personalityModule, goalsModule)
   state.initialized = goals ~= nil and type(goals.evaluate) == "function"
 
   if state.initialized then
-    recordEvent("brain_initialized", { version = "0.5.0" }, 1)
+    recordEvent("brain_initialized", { version = "0.5.1" }, 1)
   end
 
   if personality and type(personality.getProfileSummary) == "function" then
@@ -457,6 +457,6 @@ function Brain.update(dt, context, actions)
   return decision
 end
 
-Brain.version = "0.5.0"
+Brain.version = "0.5.1"
 CompanionBrain = Brain
 return Brain
