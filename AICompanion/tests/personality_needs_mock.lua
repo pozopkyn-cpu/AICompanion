@@ -45,6 +45,7 @@ local emptyMemory = nil
 local aloneContext = {
   sensorPlayerQueryOk = true,
   sensorPlayerCount = 0,
+  sensorNoPlayersConfirmed = true,
   explorationAllowed = true,
   playerVisible = false
 }
