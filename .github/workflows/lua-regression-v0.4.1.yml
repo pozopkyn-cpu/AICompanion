@@ -6,6 +6,7 @@ on:
       - feature/v0.4.1-task-runtime
       - feature/v0.4.2-item-collection
       - feature/v0.4.3-item-approach
+      - feature/v0.5.0-agent-foundation
   pull_request:
     branches:
       - main
