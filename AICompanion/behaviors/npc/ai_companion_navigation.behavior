@@ -1,0 +1,16 @@
+{
+  "name": "ai_companion_navigation",
+  "description": "Execute one Brain navigation request using Starbound native pathfinding",
+  "scripts": [
+    "/scripts/behavior.lua",
+    "/scripts/actions/movement.lua",
+    "/npc/scripts/companion_navigation_actions.lua"
+  ],
+  "parameters": {},
+  "root": {
+    "title": "AI Companion Navigation",
+    "type": "action",
+    "name": "companionNavigationMoveToTarget",
+    "parameters": {}
+  }
+}
