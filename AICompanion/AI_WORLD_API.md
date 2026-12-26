@@ -255,3 +255,10 @@ place_tile, use_item, and craft remain false. The build planner does not mutate 
 The local Sense/Brain diagnostic snapshot includes the resource scan reason, inspected foreground tile count, ore candidate count, mining-tool count, and selected mining tool. A missing tool is reported distinctly from an empty ore scan or unavailable tile API.
 
 The companion may prioritize a real dropped miningtool/beamminingtool item when its own inventory has no usable mining tool. Acquisition still uses the existing bounded item-drop pickup and confirmation flow. No player inventory is read or modified.
+
+The `observe` response also contains `resourceReadiness`:
+- `scan`: latest bounded scan reason, number of inspected tiles, ore candidates, protected/cooling-down targets, selected ore and distance.
+- `miningTool`: whether a usable mining tool exists, the count of mining tools in companion inventory, and the selected tool name when available.
+
+`nearbyTiles` uses a bounded direct foreground/background material scan (maximum 64 returned tiles), matching the resource planner's tile-query method.
+
