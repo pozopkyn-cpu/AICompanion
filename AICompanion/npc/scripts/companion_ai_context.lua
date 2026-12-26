@@ -262,7 +262,7 @@ local function logSensorSnapshot(context)
   local distance = type(context.sensorNearestPlayerDistance) == "number"
     and string.format("%.2f", context.sensorNearestPlayerDistance) or "none"
   sb.logInfo(string.format(
-    "[AICompanion][Sense] npcId=%s | selfAvailable=%s | playerQuery=%s | players=%s | visiblePlayers=%s | nearestId=%s | distance=%s | nearestVisible=%s | playerVisible=%s | identity=%s | relationship=%s | threat=%.2f | hostileCount=%s | playerNeedsHelp=%s",
+    "[AICompanion][Sense] npcId=%s | selfAvailable=%s | playerQuery=%s | players=%s | visiblePlayers=%s | nearestId=%s | distance=%s | nearestVisible=%s | playerVisible=%s | identity=%s | relationship=%s | bond=%.1f | disposition=%s | threat=%.2f | hostileCount=%s | playerNeedsHelp=%s",
     value(context.sensorSelfId),
     value(context.sensorSelfAvailable, "false"),
     context.sensorPlayerQueryOk and "ok" or "failed",
@@ -274,6 +274,8 @@ local function logSensorSnapshot(context)
     value(context.playerVisible, "false"),
     value(context.sensorNearestPlayerIdentity),
     value(context.playerRelationship, "unknown"),
+    tonumber(context.playerBond) or 0,
+    value(context.playerDisposition, "stranger"),
     tonumber(context.threatLevel) or 0,
     value(context.hostileCount, "0"),
     value(context.playerNeedsHelp, "false")
