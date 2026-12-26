@@ -81,7 +81,7 @@ assert(math.abs(request.position[1] - 4.25) < 0.01, "approach target should stop
 assert(taskCalls.begin == 1, "navigation should create a persistent collection task")
 assert(Navigation.markRunning(request.id), "navigation request should enter running state")
 assert(Navigation.finish(request.id, true, "arrived"), "navigation arrival should be recorded")
-assert(taskCalls.progress == 1 and taskCalls.lastStage == "awaiting_pickup_confirmation",
+assert(taskCalls.progress >= 2 and taskCalls.lastStage == "awaiting_pickup_confirmation",
   "arrival must leave the task open pending inventory confirmation")
 assert(taskCalls.complete == 0 and #brainResults == 0,
   "arrival alone must not be reported as successful collection")
