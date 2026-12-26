@@ -244,9 +244,10 @@ local function processResponse(label, response)
     end
     if response.status == "completed" or response.status == "failed" or response.status == "cancelled" then
       local result = response.result or {}
-      log("ACTION FINISHED | name=%s | actionId=%s | status=%s | mined=%s | felled=%s | reason=%s | error=%s",
+      log("ACTION FINISHED | name=%s | actionId=%s | status=%s | mined=%s | targetCleared=%s | felled=%s | reason=%s | error=%s",
         tostring(response.name), tostring(response.actionId), tostring(response.status),
-        tostring(result.mined), tostring(result.felled), tostring(result.reason), tostring(response.error))
+        tostring(result.mined), tostring(result.targetCleared), tostring(result.felled),
+        tostring(result.reason), tostring(response.error))
       self.actionId = nil
       self.actionNpcId = nil
       self.actionElapsed = 0
