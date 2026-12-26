@@ -76,6 +76,24 @@ local playerNearby = Goals.evaluate({
 assert(playerNearby.intent ~= "explore",
   "a player behind terrain must not trigger autonomous wandering")
 
+local emptyAreaUnconfirmed = Goals.evaluate({
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 0,
+  sensorNoPlayersConfirmed = false,
+  explorationAllowed = true
+}, personality, nil)
+assert(emptyAreaUnconfirmed.intent ~= "explore",
+  "a single empty player query must not trigger exploration")
+
+local emptyAreaConfirmed = Goals.evaluate({
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 0,
+  sensorNoPlayersConfirmed = true,
+  explorationAllowed = true
+}, personality, nil)
+assert(emptyAreaConfirmed.intent == "explore",
+  "exploration should be allowed after the sensor confirms the area is empty")
+
 local explorationBlocked = Goals.evaluate({
   sensorPlayerQueryOk = true,
   sensorPlayerCount = 0,
