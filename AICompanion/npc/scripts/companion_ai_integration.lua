@@ -1,6 +1,6 @@
--- AICompanion integration hook for AI Brain v0.3.3
+-- AICompanion integration hook for AI Brain v0.5.1
 -- Load this file at the VERY END of companion.lua, after existing callbacks are defined.
--- AI Brain integration version 0.4.3.
+-- AI Brain integration version 0.5.1.
 --
 -- companion.lua installs its legacy update wrapper inside extraInit().
 -- Install the AI wrapper only AFTER that function has completed, otherwise the
