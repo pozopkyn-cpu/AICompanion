@@ -14,6 +14,8 @@ local ok, plan = CompanionBuildPlanner.create("Small shelter", {
   { position = { 10, 21 }, material = "glass", layer = "foreground" }
 })
 assert(ok and plan.status == "planned", "plan should be created")
+assert(storage.aicBuildPlanV1.active.steps[1].position[1] == 10,
+  "persistent copy must retain nested tile coordinates")
 assert(plan.requiredMaterials.wood == 2 and plan.requiredMaterials.glass == 1, "material totals expected")
 local confirmed, nextPlan = CompanionBuildPlanner.confirmStep(1)
 assert(confirmed and nextPlan.completed == 1 and nextPlan.status == "building", "step should be confirmed")
