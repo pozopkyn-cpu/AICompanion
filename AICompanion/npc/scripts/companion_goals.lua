@@ -1,5 +1,5 @@
 -- AICompanion: autonomous desire and goal selection
--- Version: 0.3.0
+-- Version: 0.3.1
 -- This module selects intentions only. It never directly moves, attacks or mines.
 
 local Goals = {}
@@ -193,6 +193,19 @@ function Goals.evaluate(context, personality, memory)
     candidate.score = candidate.score - recentOutcomePenalty(memory, candidate.intent)
   end
 
+  -- A rejected or unsupported action must not remain the top choice forever.
+  -- Brain supplies these temporary blocks; idle is deliberately never filtered.
+  for index = #candidates, 1, -1 do
+    local candidate = candidates[index]
+    local unavailable = type(context.unavailableIntents) == "table"
+      and context.unavailableIntents[candidate.intent] == true
+    local cooldown = type(context.intentCooldowns) == "table"
+      and (tonumber(context.intentCooldowns[candidate.intent]) or 0) > 0
+    if candidate.intent ~= "idle" and (unavailable or cooldown) then
+      table.remove(candidates, index)
+    end
+  end
+
   table.sort(candidates, function(a, b)
     if a.score == b.score then return a.urgency > b.urgency end
     return a.score > b.score
@@ -216,5 +229,6 @@ function Goals.evaluate(context, personality, memory)
   }
 end
 
+Goals.version = "0.3.1"
 CompanionGoals = Goals
 return Goals
