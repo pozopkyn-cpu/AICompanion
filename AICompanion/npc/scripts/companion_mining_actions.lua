@@ -56,8 +56,15 @@ function companionMiningMoveToTarget(args, board, node)
     avoidLiquid = true
   }, board, node)
 
-  if moved == false then
-    miningNavLog("PATH FAILED")
+  local inReach, targetDistance = false, nil
+  if type(companionMiningIsInReach) == "function" then
+    inReach, targetDistance = companionMiningIsInReach()
+  end
+
+  if moved == false or not inReach then
+    miningNavLog("PATH FAILED | moveResult=" .. tostring(moved) ..
+      " | targetDistance=" .. tostring(targetDistance) ..
+      " | reachCheck=" .. tostring(inReach))
     if companionIsMiningActive() and
        type(companionMiningPathFailed) == "function" then
       companionMiningPathFailed()
@@ -65,7 +72,7 @@ function companionMiningMoveToTarget(args, board, node)
     return false
   end
 
-  miningNavLog("PATH ARRIVED | within mining approach range")
+  miningNavLog("PATH ARRIVED | targetDistance=" .. string.format("%.2f", targetDistance))
   return moved
 end
 
@@ -75,6 +82,11 @@ function companionMiningWaitForCompletion(args, board, node)
   end
 
   while companionIsMiningActive() do
+    local status = type(companionGetMiningStatus) == "function" and
+      companionGetMiningStatus() or nil
+    if status and status.reason == "out of reach" then
+      companionMiningMoveToTarget(args, board, node)
+    end
     coroutine.yield()
   end
 
