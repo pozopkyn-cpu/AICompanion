@@ -99,24 +99,50 @@ local function inventoryHasRoom()
   return used < capacity
 end
 
+local function isMiningToolDrop(descriptor)
+  if type(descriptor) ~= "table" or type(descriptor.name) ~= "string"
+    or type(root) ~= "table" or type(root.itemType) ~= "function" then
+    return false
+  end
+  local ok, itemType = pcall(root.itemType, descriptor.name)
+  return ok and (itemType == "miningtool" or itemType == "beamminingtool")
+end
+
 local function findUsefulItem(center, radius)
   if not inventoryHasRoom() then return nil end
   local drops = safeCall(world, "itemDropQuery", center, radius, { order = "nearest" }) or {}
   if type(drops) ~= "table" then return nil end
+
+  local needsMiningTool = type(CompanionMining) == "table"
+    and type(CompanionMining.canMine) == "function"
+    and CompanionMining.canMine() ~= true
+  local bestItem, bestTool
   for _, dropId in ipairs(drops) do
     local descriptor = safeCall(world, "itemDropItem", dropId)
     if type(descriptor) == "table" and type(descriptor.name) == "string" and descriptor.name ~= "" then
       local position = safeCall(world, "entityPosition", dropId)
-      return {
-        entityId = dropId,
-        name = descriptor.name,
-        count = tonumber(descriptor.count) or 1,
-        position = position,
-        distance = position and vectorDistance(center, position) or nil
-      }
+      local distance = position and vectorDistance(center, position) or nil
+      if type(position) == "table" and type(distance) == "number" then
+        local candidate = {
+          entityId = dropId,
+          name = descriptor.name,
+          count = tonumber(descriptor.count) or 1,
+          position = { position[1], position[2] },
+          distance = distance,
+          itemRole = isMiningToolDrop(descriptor) and "mining_tool" or "general"
+        }
+        if candidate.itemRole == "mining_tool" and needsMiningTool then
+          if not bestTool or distance < bestTool.distance then bestTool = candidate end
+        elseif not bestItem or distance < bestItem.distance then
+          bestItem = candidate
+        end
+      end
     end
   end
-  return nil
+
+  -- When the companion cannot mine, a dropped mining tool is a strategic
+  -- prerequisite and takes priority over ordinary nearby loot.
+  return bestTool or bestItem
 end
 
 local function findPointOfInterest(center, radius, memory)
