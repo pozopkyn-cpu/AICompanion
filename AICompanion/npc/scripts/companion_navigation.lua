@@ -1,10 +1,13 @@
 -- AICompanion navigation request state shared by Brain adapters and behavior nodes.
 -- Movement itself is executed only by Starbound's behavior-tree moveToPosition action.
+-- Native path calls may yield; this module measures long paths but does not
+-- claim that a cancellation flag can interrupt an in-flight engine call.
 
 local Navigation = {}
 local nextId = 0
 local activeRequest = nil
 local lastResult = nil
+local elapsed = 0
 
 local function validPosition(position)
   return type(position) == "table"
@@ -34,7 +37,9 @@ function Navigation.begin(intent, position, metadata)
     position = { position[1], position[2] },
     metadata = type(metadata) == "table" and metadata or {},
     status = "queued",
-    cancelRequested = false
+    cancelRequested = false,
+    startedAt = elapsed,
+    lastWarningAt = 0
   }
   lastResult = nil
 
@@ -54,7 +59,8 @@ function Navigation.getRequest()
     position = { activeRequest.position[1], activeRequest.position[2] },
     status = activeRequest.status,
     cancelRequested = activeRequest.cancelRequested,
-    cancelReason = activeRequest.cancelReason
+    cancelReason = activeRequest.cancelReason,
+    age = math.max(0, elapsed - (tonumber(activeRequest.startedAt) or elapsed))
   }
 end
 
@@ -91,7 +97,9 @@ function Navigation.finish(id, success, outcome)
     intent = request.intent,
     status = cancelled and "cancelled" or (confirmedSuccess and "completed" or "failed"),
     outcome = finalOutcome,
-    position = { request.position[1], request.position[2] }
+    position = { request.position[1], request.position[2] },
+    age = math.max(0, elapsed - (tonumber(request.startedAt) or elapsed)),
+    cancelReason = request.cancelReason
   }
   activeRequest = nil
 
@@ -114,6 +122,22 @@ function Navigation.getLastResult()
   return lastResult
 end
 
-Navigation.version = "0.1.0"
+function Navigation.update(dt)
+  elapsed = elapsed + math.max(0, tonumber(dt) or 0)
+  if not activeRequest then return end
+  local age = math.max(0, elapsed - (tonumber(activeRequest.startedAt) or elapsed))
+  local lastWarning = tonumber(activeRequest.lastWarningAt) or 0
+  if age >= 15.0 and age - lastWarning >= 15.0 then
+    activeRequest.lastWarningAt = age
+    if type(sb) == "table" and type(sb.logInfo) == "function" then
+      sb.logInfo("[AICompanion][Navigation] PATH STILL ACTIVE | id=" ..
+        tostring(activeRequest.id) .. " | age=" .. string.format("%.1f", age) ..
+        " | status=" .. tostring(activeRequest.status) ..
+        " | cancelRequested=" .. tostring(activeRequest.cancelRequested))
+    end
+  end
+end
+
+Navigation.version = "0.4.0"
 CompanionNavigation = Navigation
 return Navigation
