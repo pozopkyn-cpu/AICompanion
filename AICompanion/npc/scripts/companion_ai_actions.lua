@@ -3,6 +3,7 @@
 
 local Actions = {}
 local brain = nil
+local navigation = nil
 local installed = false
 local speechCooldown = 0
 local speechWrapper = nil
@@ -204,8 +205,70 @@ local function startCollectItem(decision, context)
   return true, "legacy_pickup_confirmed"
 end
 
+local function startNavigation(decision, context)
+  context = type(context) == "table" and context or {}
+  if type(navigation) ~= "table" or type(navigation.begin) ~= "function" then
+    return false, "navigation_module_unavailable"
+  end
+
+  local intent = decision and decision.intent
+  local selfPosition = context.sensorSelfPosition
+  local target = nil
+
+  if intent == "stay_near_player" then
+    if context.playerVisible ~= true or type(context.playerPosition) ~= "table" then
+      return false, "visible_player_position_unavailable"
+    end
+    local distance = tonumber(context.playerDistance)
+    if not distance then return false, "player_distance_unavailable" end
+    if distance <= 7 then
+      if brain and type(brain.completeGoal) == "function" then
+        brain.completeGoal(true, "already_within_follow_distance", {
+          playerIdentity = context.playerIdentity,
+          distance = distance
+        })
+      end
+      return true, "already_within_follow_distance"
+    end
+    if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
+
+    local side = selfPosition[1] <= context.playerPosition[1] and -1 or 1
+    target = {
+      context.playerPosition[1] + side * 5.0,
+      context.playerPosition[2]
+    }
+  elseif intent == "explore" then
+    if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
+    local direction = math.random(0, 1) == 0 and -1 or 1
+    local distance = math.random(7, 11)
+    target = {
+      selfPosition[1] + direction * distance,
+      selfPosition[2]
+    }
+  else
+    return false, "unsupported_navigation_intent"
+  end
+
+  local accepted, requestId = navigation.begin(intent, target, {
+    playerIdentity = context.playerIdentity,
+    playerName = context.playerName
+  })
+  if not accepted then return false, requestId end
+  logInfo("NAVIGATION DISPATCHED | intent=" .. tostring(intent) ..
+    " | request=" .. tostring(requestId))
+  return true, "navigation_queued:" .. tostring(requestId)
+end
+
+local function cancelNavigation(decision, context, reason)
+  if type(navigation) ~= "table" or type(navigation.cancel) ~= "function" then
+    return false, "navigation_module_unavailable"
+  end
+  return navigation.cancel(reason or "brain_goal_interrupted")
+end
+
 function Actions.install(brainModule)
   brain = brainModule or CompanionBrain
+  navigation = CompanionNavigation
   if not brain or type(brain.registerAction) ~= "function" then
     return false
   end
@@ -214,10 +277,12 @@ function Actions.install(brainModule)
   installSpeechCooldown()
   brain.registerAction("socialize", startSocialize)
   brain.registerAction("collect_item", startCollectItem)
+  brain.registerAction("explore", startNavigation, cancelNavigation)
+  brain.registerAction("stay_near_player", startNavigation, cancelNavigation)
 
   if not installed then
     installed = true
-    logInfo("READY | connected=socialize,collect_item | legacy=dialogue,pickup | movement=combat=not_connected")
+    logInfo("READY | connected=socialize,collect_item,explore,stay_near_player | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected")
   end
   return true
 end
@@ -227,6 +292,6 @@ function Actions.update(dt)
   -- The installed pickup routine remains responsible for its own cadence.
 end
 
-Actions.version = "0.2.3"
+Actions.version = "0.3.3"
 CompanionAIActions = Actions
 return Actions
