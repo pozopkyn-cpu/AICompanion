@@ -1,5 +1,5 @@
 -- AICompanion: persistent traits, mood and gradual character development
--- Version: 0.3.0
+-- Version: 0.3.1
 
 local Personality = {}
 local STORAGE_KEY = "aicPersonalityV1"
@@ -42,6 +42,7 @@ local MOOD_EFFECTS = {
   task_completed = { mood = "satisfied", duration = 30 },
   task_failed = { mood = "frustrated", duration = 25 },
   abandoned_by_player = { mood = "lonely", duration = 45 },
+  player_interaction = { mood = "happy", duration = 12 },
   protected_player = { mood = "proud", duration = 40 },
   discovered_safe_route = { mood = "confident", duration = 25 }
 }
@@ -130,6 +131,20 @@ function Personality.applyExperience(eventName, intensity)
     profile.moodStrength = clamp(0.30 + intensity * 0.18, 0.25, 0.9)
     profile.moodTime = moodEffect.duration
   end
+
+  local dominant = "balanced"
+  local highest = 55
+  for name, value in pairs(profile.traits) do
+    if value > highest then highest, dominant = name, name end
+  end
+  if type(sb) == "table" and type(sb.logInfo) == "function" then
+    sb.logInfo(string.format(
+      "[AICompanion][Personality] EXPERIENCE | event=%s | dominantTrait=%s | mood=%s | strength=%.2f | duration=%.1f | learned=%d",
+      tostring(eventName), tostring(dominant), tostring(profile.mood),
+      tonumber(profile.moodStrength) or 0, tonumber(profile.moodTime) or 0,
+      tonumber(profile.eventsLearned) or 0
+    ))
+  end
   return true
 end
 
@@ -180,5 +195,6 @@ function Personality.getProfileSummary()
   }
 end
 
+Personality.version = "0.3.1"
 CompanionPersonality = Personality
 return Personality
