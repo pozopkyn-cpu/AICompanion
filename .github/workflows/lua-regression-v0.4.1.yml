@@ -21,6 +21,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y lua5.4
+      - name: Syntax-check Lua modules
+        working-directory: AICompanion
+        run: |
+          find npc/scripts tests -name '*.lua' -print0 | xargs -0 -n1 luac5.4 -p
       - name: Run AICompanion regression mocks
         working-directory: AICompanion
         run: |
