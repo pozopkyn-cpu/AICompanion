@@ -137,6 +137,17 @@ function Goals.evaluate(context, personality, memory)
       "active_task_in_progress", 0.55)
   end
 
+  -- Autonomous gathering is restricted to ore tiles selected by the resource
+  -- planner. The planner never proposes ordinary terrain or player-built blocks.
+  if context.manualActionActive ~= true and context.resourceNearby == true
+    and type(context.nearbyResource) == "table"
+    and health > 0.35 and threat < 0.65 then
+    addCandidate(candidates, "gather_resource",
+      28 + independence * 0.25 + curiosity * 0.10
+        + needs.autonomy * 0.18 - caution * threat * 0.20,
+      "safe_ore_detected", 0.25)
+  end
+
   if context.manualActionActive ~= true and context.usefulItemNearby == true then
     addCandidate(candidates, "collect_item",
       34 + curiosity * 0.22 + independence * 0.10 - caution * threat * 0.12,
@@ -241,6 +252,6 @@ function Goals.evaluate(context, personality, memory)
   }
 end
 
-Goals.version = "0.4.3"
+Goals.version = "0.5.0"
 CompanionGoals = Goals
 return Goals
