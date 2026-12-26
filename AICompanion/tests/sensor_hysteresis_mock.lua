@@ -5,6 +5,8 @@
 local queryMode = "empty"
 local itemAvailable = false
 local itemDistance = 4.5
+local toolDropAvailable = false
+local toolDropDistance = 6.0
 local playerId = 77
 world = {
   playerQuery = function()
@@ -13,14 +15,22 @@ world = {
     return {}
   end,
   monsterQuery = function() return {} end,
-  itemDropQuery = function() return itemAvailable and { 99 } or {} end,
-  itemDropItem = function(id) return id == 99 and { name = "test_item", count = 1 } or nil end,
+  itemDropQuery = function()
+    if not itemAvailable then return {} end
+    return toolDropAvailable and { 99, 100 } or { 99 }
+  end,
+  itemDropItem = function(id)
+    if id == 99 then return { name = "test_item", count = 1 } end
+    if id == 100 then return { name = "copperpickaxe", count = 1 } end
+    return nil
+  end,
   objectQuery = function() return {} end,
   entityHealth = function() return { 100, 100 } end,
   entityAggressive = function() return false end,
   entityCanDamage = function() return false end,
   entityPosition = function(id)
     if id == 99 then return { itemDistance, 0 } end
+    if id == 100 then return { toolDropDistance, 0 } end
     return { 2, 0 }
   end,
   entityUniqueId = function(id) return "player-unique-id" end,
@@ -36,6 +46,12 @@ entity = {
   entityInSight = function() return true end
 }
 storage = { companionInventory = { slots = {}, capacity = 20 } }
+root = {
+  itemType = function(name)
+    return name == "copperpickaxe" and "miningtool" or "material"
+  end
+}
+CompanionMining = { canMine = function() return false end }
 sb = { logInfo = function() end }
 
 local Context = dofile("npc/scripts/companion_ai_context.lua")
@@ -78,4 +94,11 @@ local reachableDrop = Context.buildNow({}, nil)
 assert(reachableDrop.usefulItemNearby == true,
   "drop inside the legacy pickup radius should remain eligible for direct collection")
 
-print("PASS: sensor and pickup-range regression tests")
+toolDropAvailable = true
+local toolPriority = Context.buildNow({}, nil)
+assert(toolPriority.nearbyItem and toolPriority.nearbyItem.name == "copperpickaxe",
+  "a mining tool drop should outrank ordinary loot when no mining tool is usable")
+assert(toolPriority.nearbyItem.itemRole == "mining_tool",
+  "the prioritized drop should be classified as a mining tool")
+
+print("PASS: sensor, pickup-range and mining-tool priority regression tests")
