@@ -35,3 +35,6 @@ jobs:
           lua5.4 tests/collect_item_approach_mock.lua
           lua5.4 tests/resource_planner_mock.lua
           lua5.4 tests/build_plan_mock.lua
+          lua5.4 tests/companion_memory_bond_mock.lua
+          lua5.4 tests/personality_needs_mock.lua
+          lua5.4 tests/world_api_object_inspection_mock.lua
