@@ -108,11 +108,30 @@ function Navigation.finish(id, success, outcome)
       " | status=" .. lastResult.status .. " | " .. finalOutcome)
   end
 
+  if not cancelled and confirmedSuccess and request.intent == "investigate"
+    and type(CompanionBrain) == "table" then
+    local metadata = type(request.metadata) == "table" and request.metadata or {}
+    if type(metadata.pointOfInterestKey) == "string"
+      and type(CompanionBrain.rememberFact) == "function" then
+      CompanionBrain.rememberFact(metadata.pointOfInterestKey, {
+        name = metadata.pointOfInterestName or "unknown_object",
+        position = lastResult.position
+      }, 0.75, "successful_investigation")
+    end
+    if type(CompanionBrain.reportEvent) == "function" then
+      CompanionBrain.reportEvent("unfamiliar_object_seen", {
+        name = metadata.pointOfInterestName or "unknown_object",
+        position = lastResult.position
+      }, 1, 1)
+    end
+  end
+
   if not cancelled and type(CompanionBrain) == "table"
     and type(CompanionBrain.completeGoal) == "function" then
     CompanionBrain.completeGoal(confirmedSuccess, finalOutcome, {
       target = lastResult.position,
-      navigationId = request.id
+      navigationId = request.id,
+      pointOfInterestName = request.metadata and request.metadata.pointOfInterestName
     })
   end
   return true
