@@ -280,7 +280,7 @@ function Mining.init()
   log("MODULE INITIALIZED | explicit-target mode | v0.3.7")
 end
 
-function Mining.setTarget(position, layer)
+function Mining.setTarget(position, layer, owner)
   if not validPosition(position) then
     return false, "invalid position"
   end
@@ -295,6 +295,7 @@ function Mining.setTarget(position, layer)
     position = tilePosition(position),
     layer = layer
   }
+  self.companionMining.owner = type(owner) == "string" and owner or "manual"
   self.companionMining.timer = 0
   self.companionMining.lastStatus = nil
   self.companionMining.pathFailures = 0
@@ -339,6 +340,7 @@ function Mining.setPlantTarget(plantId, requestedTile)
     entityId = plantId,
     position = targetTile
   }
+  self.companionMining.owner = "manual"
   self.companionMining.timer = 0
   self.companionMining.lastStatus = nil
   self.companionMining.pathFailures = 0
@@ -418,6 +420,7 @@ function Mining.getStatus()
   return {
     active = state.enabled and state.target ~= nil,
     reason = state.lastStatus,
+    owner = state.owner or "manual",
     target = state.target and {
       kind = state.target.kind or "tile",
       position = state.target.position and { state.target.position[1], state.target.position[2] } or nil,
