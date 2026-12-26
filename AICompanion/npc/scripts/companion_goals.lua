@@ -109,8 +109,6 @@ function Goals.evaluate(context, personality, memory)
   local desires = Goals.getDesires(context, personality, memory)
   local needs = personality and type(personality.getNeeds) == "function"
     and personality.getNeeds() or { discovery = 0, social = 0, autonomy = 0 }
-  local needs = personality and type(personality.getNeeds) == "function"
-    and personality.getNeeds() or { discovery = 0, social = 0, autonomy = 0 }
 
   -- Immediate survival must dominate social and exploration desires.
   if context.underAttack == true or (threat >= 0.65 and health <= 0.35) then
