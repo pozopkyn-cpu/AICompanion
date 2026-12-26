@@ -196,16 +196,37 @@ local function nearestPlantTile(plantId, fromPosition)
   local spaces = getPlantSpaces(plantId)
   if not spaces then return nil end
 
+  -- objectSpaces() may expose plant cells relative to the plant entity origin.
+  -- Other entity implementations expose absolute world tile coordinates.
+  -- Compare both interpretations and select the cell nearest to the NPC.
+  local entityPosition
+  if type(world) == "table" and type(world.entityPosition) == "function" then
+    local ok, position = pcall(world.entityPosition, plantId)
+    if ok and validPosition(position) then entityPosition = position end
+  end
+
   local bestTile, bestDistance
+  local function consider(tile)
+    local center = tileCenter(tile)
+    local dx = center[1] - fromPosition[1]
+    local dy = center[2] - fromPosition[2]
+    local currentDistance = math.sqrt(dx * dx + dy * dy)
+    if not bestDistance or currentDistance < bestDistance then
+      bestTile, bestDistance = tile, currentDistance
+    end
+  end
+
   for _, space in ipairs(spaces) do
     if validPosition(space) then
-      local tile = tilePosition(space)
-      local center = tileCenter(tile)
-      local dx = center[1] - fromPosition[1]
-      local dy = center[2] - fromPosition[2]
-      local currentDistance = math.sqrt(dx * dx + dy * dy)
-      if not bestDistance or currentDistance < bestDistance then
-        bestTile, bestDistance = tile, currentDistance
+      -- Absolute-coordinate interpretation.
+      consider(tilePosition(space))
+
+      -- Local-coordinate interpretation, translated by the plant origin.
+      if entityPosition then
+        consider({
+          math.floor(entityPosition[1] + space[1]),
+          math.floor(entityPosition[2] + space[2])
+        })
       end
     end
   end
