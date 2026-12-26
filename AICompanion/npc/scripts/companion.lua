@@ -2090,6 +2090,9 @@ function preservedStorage()
   local result = companionVanillaPreservedStorage()
   result.companionInventory = storage.companionInventory
   result.playersMemory = storage.playersMemory
+  -- Keep the autonomous NPC's long-term identity across vanilla NPC recreation.
+  result.aicMemoryV1 = storage.aicMemoryV1
+  result.aicPersonalityV1 = storage.aicPersonalityV1
   return result
 end
 
