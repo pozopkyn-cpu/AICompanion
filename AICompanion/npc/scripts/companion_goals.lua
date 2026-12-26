@@ -1,5 +1,5 @@
 -- AICompanion: autonomous desire and goal selection
--- Version: 0.4.3
+-- Version: 0.5.0
 -- This module selects intentions only. It never directly moves, attacks or mines.
 
 local Goals = {}
