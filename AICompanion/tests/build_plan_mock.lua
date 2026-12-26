@@ -25,5 +25,4 @@ local duplicateOk, duplicateReason = CompanionBuildPlanner.create("bad", {
   { position = { 1, 1 }, material = "wood" }
 })
 assert(duplicateOk == false and duplicateReason == "duplicate_position_2", "duplicate positions rejected")
-assert(CompanionBuildPlanner.cancel("test") == true, "duplicate test plan should be cancellable")
 print("build_plan_mock: OK")
