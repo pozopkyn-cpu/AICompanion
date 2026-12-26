@@ -9,10 +9,6 @@ local speechCooldown = 0
 local speechWrapper = nil
 local previousPickupUpdate = nil
 local pickupWrapped = false
--- Keep a stable side of the player so a tiny position change cannot make the
--- follow target jump from one side to the other on successive decisions.
-local followSideByIdentity = {}
-
 local SPEECH_COOLDOWN = 25.0
 
 local function logInfo(message)
@@ -218,37 +214,7 @@ local function startNavigation(decision, context)
   local selfPosition = context.sensorSelfPosition
   local target = nil
 
-  if intent == "stay_near_player" then
-    if context.playerVisible ~= true or type(context.playerPosition) ~= "table" then
-      return false, "visible_player_position_unavailable"
-    end
-    local distance = tonumber(context.playerDistance)
-    if not distance then return false, "player_distance_unavailable" end
-    if distance <= 8.5 then
-      if brain and type(brain.completeGoal) == "function" then
-        brain.completeGoal(true, "already_within_follow_distance", {
-          playerIdentity = context.playerIdentity,
-          distance = distance
-        })
-      end
-      return true, "already_within_follow_distance"
-    end
-    if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
-
-    local identity = tostring(context.playerIdentity or context.playerId or "nearest")
-    local side = followSideByIdentity[identity]
-    if side ~= -1 and side ~= 1 then
-      side = selfPosition[1] <= context.playerPosition[1] and -1 or 1
-      followSideByIdentity[identity] = side
-    end
-    target = {
-      context.playerPosition[1] + side * 5.0,
-      context.playerPosition[2]
-    }
-    logInfo("FOLLOW TARGET | player=" .. identity ..
-      " | side=" .. tostring(side) ..
-      " | distance=" .. string.format("%.2f", distance))
-  elseif intent == "explore" then
+  if intent == "explore" then
     if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
     local direction = math.random(0, 1) == 0 and -1 or 1
     local distance = math.random(7, 11)
@@ -289,11 +255,10 @@ function Actions.install(brainModule)
   brain.registerAction("socialize", startSocialize)
   brain.registerAction("collect_item", startCollectItem)
   brain.registerAction("explore", startNavigation, cancelNavigation)
-  brain.registerAction("stay_near_player", startNavigation, cancelNavigation)
 
   if not installed then
     installed = true
-    logInfo("READY | connected=socialize,collect_item,explore,stay_near_player | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected")
+    logInfo("READY | connected=socialize,collect_item,explore | legacy=dialogue,pickup | navigation=behavior_tree | combat=not_connected")
   end
   return true
 end
