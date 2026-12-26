@@ -169,8 +169,7 @@ function Goals.evaluate(context, personality, memory)
   -- Do not send the companion wandering merely because a nearby player is
   -- temporarily behind terrain or outside line of sight. Explore only after a
   -- successful player query confirms nobody is within the sensor radius.
-  local noNearbyPlayers = context.sensorPlayerQueryOk == true
-    and (tonumber(context.sensorPlayerCount) or 0) == 0
+  local noNearbyPlayers = context.sensorNoPlayersConfirmed == true
   if context.manualActionActive ~= true and context.explorationAllowed ~= false and noNearbyPlayers then
     addCandidate(candidates, "explore",
       18 + desires.discovery * 0.25 + desires.autonomy * 0.24
