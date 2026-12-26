@@ -447,8 +447,14 @@ local function describeCapabilities()
     automatic_pickup = true,
     pickup_item = type(world) == "table" and type(world.takeItemDrop) == "function" and type(world.spawnItem) == "function" and type(inventoryCanAddDescriptor) == "function" and type(inventoryAddDescriptor) == "function",
     move_to_position = false,
+    build_plan_create = type(CompanionBuildPlanner) == "table" and type(CompanionBuildPlanner.create) == "function",
+    build_plan_status = type(CompanionBuildPlanner) == "table" and type(CompanionBuildPlanner.getStatus) == "function",
+    build_plan_confirm_step = type(CompanionBuildPlanner) == "table" and type(CompanionBuildPlanner.confirmStep) == "function",
+    build_plan_cancel = type(CompanionBuildPlanner) == "table" and type(CompanionBuildPlanner.cancel) == "function",
+    autonomous_ore_gathering = type(CompanionResourcePlanner) == "table" and type(CompanionResourcePlanner.findNearest) == "function",
     place_tile = false,
-    use_item = false
+    use_item = false,
+    craft = false
   }
 end
 
@@ -930,6 +936,83 @@ function WorldInterface.request(actionName, args)
 
   local action = newAction(actionName, args)
   local current = state()
+
+  if actionName == "build_plan_create" then
+    local planner = CompanionBuildPlanner
+    if type(planner) ~= "table" or type(planner.create) ~= "function" then
+      action.status = "failed"
+      action.error = "build_planner_unavailable"
+    else
+      local steps = args.steps
+      if type(steps) ~= "table" or #steps < 1 or #steps > 128 then
+        action.status = "failed"
+        action.error = "invalid_step_count"
+      else
+        local valid, reason = true, nil
+        for index, step in ipairs(steps) do
+          if type(step) ~= "table" or type(step.position) ~= "table"
+            or type(step.position[1]) ~= "number" or type(step.position[2]) ~= "number" then
+            valid, reason = false, "invalid_step_" .. tostring(index)
+            break
+          end
+          if distance(mcontroller.position(), step.position) > MAX_COMMAND_RANGE then
+            valid, reason = false, "build_step_out_of_command_range_" .. tostring(index)
+            break
+          end
+          if type(world.isTileProtected) == "function" then
+            local protectedOk, protected = pcall(world.isTileProtected, step.position)
+            if protectedOk and protected == true then
+              valid, reason = false, "build_step_protected_" .. tostring(index)
+              break
+            end
+          end
+        end
+        if valid then
+          local ok, result = planner.create(args.name, steps)
+          action.status = ok and "completed" or "failed"
+          action.result = { ok = ok, plan = ok and result or nil, error = ok and nil or result }
+          action.error = ok and nil or result
+        else
+          action.status = "failed"
+          action.error = reason
+        end
+      end
+    end
+    action.result = action.result or { ok = false, error = action.error }
+    return { accepted = true, actionId = action.id, status = action.status, result = action.result, error = action.error }
+  end
+
+  if actionName == "build_plan_status" then
+    local planner = CompanionBuildPlanner
+    local plan = type(planner) == "table" and planner.getStatus and planner.getStatus() or nil
+    action.status = "completed"
+    action.result = { ok = true, plan = plan }
+    return { accepted = true, actionId = action.id, status = action.status, result = action.result }
+  end
+
+  if actionName == "build_plan_confirm_step" then
+    local planner = CompanionBuildPlanner
+    local ok, result = false, "build_planner_unavailable"
+    if type(planner) == "table" and type(planner.confirmStep) == "function" then
+      ok, result = planner.confirmStep(args.stepIndex)
+    end
+    action.status = ok and "completed" or "failed"
+    action.result = { ok = ok, plan = ok and result or nil, error = ok and nil or result }
+    action.error = ok and nil or result
+    return { accepted = true, actionId = action.id, status = action.status, result = action.result, error = action.error }
+  end
+
+  if actionName == "build_plan_cancel" then
+    local planner = CompanionBuildPlanner
+    local ok, reason = false, "build_planner_unavailable"
+    if type(planner) == "table" and type(planner.cancel) == "function" then
+      ok, reason = planner.cancel(args.reason)
+    end
+    action.status = ok and "completed" or "failed"
+    action.result = { ok = ok, error = ok and nil or reason }
+    action.error = ok and nil or reason
+    return { accepted = true, actionId = action.id, status = action.status, result = action.result, error = action.error }
+  end
 
   if actionName == "memory_get" then
     action.status = "completed"
