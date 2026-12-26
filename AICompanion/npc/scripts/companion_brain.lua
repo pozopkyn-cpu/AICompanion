@@ -181,7 +181,7 @@ function Brain.init(memoryModule, personalityModule, goalsModule)
 
   if personality and type(personality.getProfileSummary) == "function" then
     local profile = personality.getProfileSummary()
-    logInfo("READY | version=0.4.3 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
+    logInfo("READY | version=0.5.0 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
   end
   return state.initialized
 end
