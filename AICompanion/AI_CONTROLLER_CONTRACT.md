@@ -71,3 +71,39 @@ Most world-interface actions complete synchronously. `mine_tile` is asynchronous
 7. End-to-end tests in Starbound with real objects, containers, item drops, and mining targets.
 
 This is a deliberately honest boundary: the game-facing action protocol and several core interactions are implemented, but it is not yet a finished autonomous player or an LLM-connected release.
+
+
+## v0.5.0 additions — resources and construction plans
+
+### Autonomous resource gathering
+
+The local Brain may emit the internal intent gather_resource. This is not an external World API action. The resource planner scans foreground tiles within a bounded radius and returns only exact whitelisted ore material names. It requires a usable mining tool and delegates execution to the existing CompanionMining module and mining behavior tree. It never selects ordinary terrain, background tiles, plants, objects, or arbitrary modded materials. A protected tile is skipped when the runtime exposes world.isTileProtected.
+
+Manual mining owns the mining controller by default. Brain-owned mining marks its owner as autonomous; the integration layer prevents the two from issuing competing movement/mining requests. The Task Runtime records the ore target and the executor reports success only when the mining module returns tile mined.
+
+### Construction blueprint actions
+
+The following bounded actions are available through companionWorldRequest:
+
+| Action | Arguments | Result |
+|---|---|---|
+| build_plan_create | name, steps (1–128 entries of position, material, optional layer) | Creates a persistent blueprint and calculates material totals |
+| build_plan_status | none | Returns the current blueprint and per-step status |
+| build_plan_confirm_step | optional stepIndex | Confirms the next step only if world.material(position, layer) matches the planned material |
+| build_plan_cancel | optional reason | Cancels and archives the blueprint |
+
+A blueprint step must have integer tile coordinates and a foreground/background layer. Plan creation is bounded to the current command range and skips protected positions where the protection API is available.
+
+Tile placement remains disabled. capabilities.place_tile is intentionally false; the blueprint planner cannot place or remove blocks. A later placement adapter must validate the exact inventory item-to-material mapping, consume only one confirmed item, reject occupied/protected/liquid/unsafe positions, and verify the resulting tile before advancing.
+
+### Capability contract
+
+observe now advertises autonomous_ore_gathering and the build_plan_* actions when their modules are loaded. place_tile, use_item, and craft remain false. The LLM must use capabilities as authoritative and must not infer support from a roadmap item.
+
+### Combat boundary
+
+The existing combat pipeline remains vanilla hostiletracking + npccombat, with the companion's tactical weapon/equipment selection. v0.5.0 does not add a second combat controller or change damage-team behavior.
+
+### LLM integration status
+
+This release is LLM-ready at the action-contract level only. It does not include an external model, network transport, or trusted player-side relay. The controller must continue to use structured observations, named actions, bounded arguments, polling, and explicit result confirmation; arbitrary Lua execution is not permitted.
