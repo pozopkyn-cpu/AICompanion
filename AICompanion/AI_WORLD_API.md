@@ -248,3 +248,10 @@ Argument: reason (optional string). Cancels and archives the active blueprint.
 
 place_tile, use_item, and craft remain false. The build planner does not mutate the world. Tile placement requires a later adapter that maps inventory item descriptors to material names, consumes items transactionally, validates collisions/protection/liquids, and confirms the resulting tile.
 
+
+
+## v0.5.1 diagnostics and autonomous tool readiness
+
+The local Sense/Brain diagnostic snapshot includes the resource scan reason, inspected foreground tile count, ore candidate count, mining-tool count, and selected mining tool. A missing tool is reported distinctly from an empty ore scan or unavailable tile API.
+
+The companion may prioritize a real dropped miningtool/beamminingtool item when its own inventory has no usable mining tool. Acquisition still uses the existing bounded item-drop pickup and confirmation flow. No player inventory is read or modified.
