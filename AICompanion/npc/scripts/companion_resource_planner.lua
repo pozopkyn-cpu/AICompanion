@@ -3,7 +3,6 @@
 -- player-built blocks, plants, objects, or arbitrary materials for destruction.
 
 local Planner = {}
-local MAX_SCAN_TILES = 256
 local elapsed = 0
 local failedTargets = {}
 local lastDiagnostics = { reason = "not_scanned", scanned = 0, oreCandidates = 0 }
