@@ -61,6 +61,7 @@ function Navigation.getRequest()
   if not activeRequest then return nil end
   return {
     id = activeRequest.id,
+    taskId = activeRequest.taskId,
     intent = activeRequest.intent,
     position = { activeRequest.position[1], activeRequest.position[2] },
     status = activeRequest.status,
