@@ -52,6 +52,19 @@ local resourceGoal = Goals.evaluate({
 assert(resourceGoal.intent == "gather_resource",
   "a safe discovered ore target should create an autonomous gathering goal")
 
+local toolAcquisitionGoal = Goals.evaluate({
+  usefulItemNearby = true,
+  nearbyItem = { name = "copperpickaxe", itemRole = "mining_tool", distance = 5 },
+  playerVisible = true,
+  playerDistance = 2,
+  speechReady = true,
+  sensorPlayerQueryOk = true,
+  sensorPlayerCount = 1
+}, personality, nil)
+assert(toolAcquisitionGoal.intent == "collect_item"
+  and toolAcquisitionGoal.reason == "mining_tool_needed",
+  "a needed mining tool should outrank routine socializing")
+
 local manualTask = evaluate(5, { manualActionActive = true })
 assert(manualTask.intent ~= "socialize",
   "manual player-directed actions must suppress autonomous social goals")
