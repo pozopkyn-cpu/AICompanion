@@ -149,9 +149,13 @@ function Goals.evaluate(context, personality, memory)
   end
 
   if context.manualActionActive ~= true and context.usefulItemNearby == true then
+    local miningToolNeeded = type(context.nearbyItem) == "table"
+      and context.nearbyItem.itemRole == "mining_tool"
     addCandidate(candidates, "collect_item",
-      34 + curiosity * 0.22 + independence * 0.10 - caution * threat * 0.12,
-      "useful_item_detected", 0.25)
+      34 + curiosity * 0.22 + independence * 0.10
+        + (miningToolNeeded and 28 or 0) - caution * threat * 0.12,
+      miningToolNeeded and "mining_tool_needed" or "useful_item_detected",
+      miningToolNeeded and 0.45 or 0.25)
   end
 
   if context.manualActionActive ~= true and context.pointOfInterest == true then
