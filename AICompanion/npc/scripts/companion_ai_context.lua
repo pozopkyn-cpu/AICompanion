@@ -1,5 +1,5 @@
 -- AICompanion: safe snapshot of nearby players and hostile creatures
--- Version: 0.3.3
+-- Version: 0.4.0
 -- Uses documented Starbound world/entity queries. No movement or combat actions here.
 
 local Context = {}
@@ -113,6 +113,35 @@ local function findUsefulItem(center, radius)
   return nil
 end
 
+local function findPointOfInterest(center, radius, memory)
+  if type(world) ~= "table" or type(world.objectQuery) ~= "function" then return nil end
+  local ok, objectIds = pcall(world.objectQuery, center, radius or 14)
+  if not ok or type(objectIds) ~= "table" then return nil end
+
+  for _, objectId in ipairs(objectIds) do
+    local position = safeCall(world, "entityPosition", objectId)
+    local name = safeCall(world, "entityName", objectId)
+    if type(position) == "table" and type(name) == "string" and name ~= "" then
+      local distance = vectorDistance(center, position)
+      if distance and distance >= 2.5 then
+        local tileX, tileY = math.floor(position[1]), math.floor(position[2])
+        local key = "poi:" .. name .. ":" .. tostring(tileX) .. ":" .. tostring(tileY)
+        local known = memory and type(memory.getFact) == "function" and memory.getFact(key) ~= nil
+        if not known then
+          return {
+            entityId = objectId,
+            name = name,
+            key = key,
+            position = { position[1], position[2] },
+            distance = distance
+          }
+        end
+      end
+    end
+  end
+  return nil
+end
+
 local function build(options, memory)
   options = type(options) == "table" and options or {}
   local selfId = safeCall(entity, "id")
@@ -145,6 +174,7 @@ local function build(options, memory)
   local selfHealth = healthRatio(selfId)
   local ownThreats = findNearbyHostiles(selfPosition, tonumber(options.threatRadius) or 14, selfId)
   local nearbyItem = findUsefulItem(selfPosition, tonumber(options.itemRadius) or 8)
+  local pointOfInterest = findPointOfInterest(selfPosition, tonumber(options.poiRadius) or 14, memory)
   local threatLevel = math.min(1, ownThreats.count * 0.28)
   if ownThreats.nearestDistance and ownThreats.nearestDistance < 5 then
     threatLevel = math.max(threatLevel, 0.75)
@@ -238,7 +268,8 @@ local function build(options, memory)
     taskBlocked = options.taskBlocked == true,
     usefulItemNearby = nearbyItem ~= nil or options.usefulItemNearby == true,
     nearbyItem = nearbyItem,
-    pointOfInterest = options.pointOfInterest == true,
+    pointOfInterest = pointOfInterest ~= nil or options.pointOfInterest == true,
+    pointOfInterestData = pointOfInterest,
     explorationAllowed = options.explorationAllowed ~= false,
     sensorSelfAvailable = true,
     sensorSelfId = selfId,
@@ -305,6 +336,6 @@ function Context.buildNow(options, memory)
   return cachedContext
 end
 
-Context.version = "0.3.3"
+Context.version = "0.4.0"
 CompanionAIContext = Context
 return Context
