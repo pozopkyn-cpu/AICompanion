@@ -51,6 +51,7 @@ function Navigation.begin(intent, position, metadata)
   if type(sb) == "table" and type(sb.logInfo) == "function" then
     sb.logInfo("[AICompanion][Navigation] REQUEST | id=" .. activeRequest.id ..
       " | intent=" .. intent ..
+      " | task=" .. tostring(activeRequest.taskId or "untracked") ..
       " | target=" .. string.format("%.2f,%.2f", position[1], position[2]))
   end
   return true, activeRequest.id
