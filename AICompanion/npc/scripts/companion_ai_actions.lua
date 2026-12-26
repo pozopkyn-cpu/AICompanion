@@ -1,4 +1,4 @@
--- AICompanion action adapters v0.4.3
+-- AICompanion action adapters v0.5.1
 -- Connects only to existing, verified routines. It does not fake movement or combat.
 
 local Actions = {}
