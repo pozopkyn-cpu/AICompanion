@@ -415,11 +415,14 @@ function Brain.update(dt, context, actions)
 
   if changed then
     if state.currentGoalStarted then cancelActiveGoal("higher_priority_goal", context) end
-    logInfo(string.format("INTENT | npcId=%s | %s | score=%.2f | reason=%s | relationship=%s | playerVisible=%s | distance=%s",
+    local needs = personality and type(personality.getNeeds) == "function"
+      and personality.getNeeds() or { discovery = 0, social = 0, autonomy = 0 }
+    logInfo(string.format("INTENT | npcId=%s | %s | score=%.2f | reason=%s | relationship=%s | playerVisible=%s | distance=%s | needs=discovery:%.1f,social:%.1f,autonomy:%.1f",
       currentNpcId(context), tostring(decision.intent), tonumber(decision.score) or 0,
       tostring(decision.reason), tostring(decision.relationship or "unknown"),
       tostring(context.playerVisible == true),
-      tonumber(context.playerDistance) and string.format("%.2f", tonumber(context.playerDistance)) or "none"))
+      tonumber(context.playerDistance) and string.format("%.2f", tonumber(context.playerDistance)) or "none",
+      tonumber(needs.discovery) or 0, tonumber(needs.social) or 0, tonumber(needs.autonomy) or 0))
     dispatchGoal(decision, context)
   else
     -- An adapter may be registered after the intent was first selected.
