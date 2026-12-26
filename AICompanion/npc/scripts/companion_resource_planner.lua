@@ -4,6 +4,8 @@
 
 local Planner = {}
 local MAX_SCAN_TILES = 256
+local elapsed = 0
+local failedTargets = {}
 local ALLOWED_ORES = {
   copperore = true,
   silverore = true,
@@ -55,8 +57,41 @@ local function activeAutonomousTarget()
   }
 end
 
+local function targetKey(position)
+  if type(position) ~= "table" then return nil end
+  local x, y = tonumber(position[1]), tonumber(position[2])
+  if not x or not y then return nil end
+  return tostring(math.floor(x)) .. ":" .. tostring(math.floor(y))
+end
+
 function Planner.isAllowedMaterial(material)
   return type(material) == "string" and ALLOWED_ORES[material] == true
+end
+
+function Planner.markFailed(position, reason, duration)
+  local key = targetKey(position)
+  if not key then return false end
+  failedTargets[key] = {
+    untilTime = elapsed + math.max(5, tonumber(duration) or 30),
+    reason = tostring(reason or "unreachable")
+  }
+  return true
+end
+
+function Planner.clearFailure(position)
+  local key = targetKey(position)
+  if not key then return false end
+  failedTargets[key] = nil
+  return true
+end
+
+function Planner.update(dt)
+  elapsed = elapsed + math.max(0, tonumber(dt) or 0)
+  for key, failure in pairs(failedTargets) do
+    if type(failure) ~= "table" or (tonumber(failure.untilTime) or 0) <= elapsed then
+      failedTargets[key] = nil
+    end
+  end
 end
 
 function Planner.getAllowedMaterials()
@@ -100,7 +135,11 @@ function Planner.findNearest(center, radius)
       local tileDistance = distance(center, position)
       if tileDistance <= radius and (not best or tileDistance < best.distance) then
         local material = safeCall(world, "material", position, "foreground")
-        if Planner.isAllowedMaterial(material) then
+        local key = targetKey(position)
+        local failure = key and failedTargets[key] or nil
+        local coolingDown = type(failure) == "table"
+          and (tonumber(failure.untilTime) or 0) > elapsed
+        if Planner.isAllowedMaterial(material) and not coolingDown then
           local protected = safeCall(world, "isTileProtected", position)
           if protected ~= true then
             best = {
