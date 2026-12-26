@@ -970,8 +970,13 @@ function WorldInterface.request(actionName, args)
         if valid then
           local ok, result = planner.create(args.name, steps)
           action.status = ok and "completed" or "failed"
-          action.result = { ok = ok, plan = ok and result or nil, error = ok and nil or result }
-          action.error = ok and nil or result
+          action.result = { ok = ok }
+          if ok then
+            action.result.plan = result
+          else
+            action.result.error = result
+            action.error = result
+          end
         else
           action.status = "failed"
           action.error = reason
@@ -997,8 +1002,13 @@ function WorldInterface.request(actionName, args)
       ok, result = planner.confirmStep(args.stepIndex)
     end
     action.status = ok and "completed" or "failed"
-    action.result = { ok = ok, plan = ok and result or nil, error = ok and nil or result }
-    action.error = ok and nil or result
+    action.result = { ok = ok }
+    if ok then
+      action.result.plan = result
+    else
+      action.result.error = result
+      action.error = result
+    end
     return { accepted = true, actionId = action.id, status = action.status, result = action.result, error = action.error }
   end
 
@@ -1009,8 +1019,11 @@ function WorldInterface.request(actionName, args)
       ok, reason = planner.cancel(args.reason)
     end
     action.status = ok and "completed" or "failed"
-    action.result = { ok = ok, error = ok and nil or reason }
-    action.error = ok and nil or reason
+    action.result = { ok = ok }
+    if not ok then
+      action.result.error = reason
+      action.error = reason
+    end
     return { accepted = true, actionId = action.id, status = action.status, result = action.result, error = action.error }
   end
 
