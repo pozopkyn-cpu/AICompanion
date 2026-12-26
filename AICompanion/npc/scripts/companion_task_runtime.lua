@@ -137,6 +137,7 @@ function Runtime.resume(id)
   if state.active and state.active.status == "paused" and (id == nil or state.active.id == id) then
     state.active.status = "running"
     state.active.pauseReason = nil
+    state.active.attempts = (tonumber(state.active.attempts) or 1) + 1
     state.active.updatedAt = clock
     persist()
     log("RESUMED | id=" .. state.active.id)
@@ -149,6 +150,7 @@ function Runtime.resume(id)
   state.active = task
   state.active.status = "running"
   state.active.pauseReason = nil
+  state.active.attempts = (tonumber(state.active.attempts) or 1) + 1
   state.active.updatedAt = clock
   persist()
   log("RESUMED | id=" .. state.active.id)
