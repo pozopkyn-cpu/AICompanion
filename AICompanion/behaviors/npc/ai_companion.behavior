@@ -60,6 +60,12 @@
         "parameters": {}
       },
       {
+        "title": "AI Companion Brain Navigation",
+        "type": "module",
+        "name": "ai_companion_navigation",
+        "parameters": {}
+      },
+      {
         "title": "Tenant Baseline Behavior",
         "type": "module",
         "name": "Tenant Baseline Behavior",
