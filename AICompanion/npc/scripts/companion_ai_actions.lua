@@ -9,6 +9,9 @@ local speechCooldown = 0
 local speechWrapper = nil
 local previousPickupUpdate = nil
 local pickupWrapped = false
+-- Keep a stable side of the player so a tiny position change cannot make the
+-- follow target jump from one side to the other on successive decisions.
+local followSideByIdentity = {}
 
 local SPEECH_COOLDOWN = 25.0
 
