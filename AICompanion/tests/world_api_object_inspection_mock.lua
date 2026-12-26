@@ -57,6 +57,9 @@ world = {
     local dx, dy = a[1] - b[1], a[2] - b[2]
     return math.sqrt(dx * dx + dy * dy)
   end,
+  material = function(position, layer)
+    return layer == "foreground" and "copperore" or "backgroundstone"
+  end,
   objectQuery = function(_, radius)
     local found = {}
     for _, id in ipairs(objects) do
@@ -131,7 +134,11 @@ world = {
 
 local api = dofile("npc/scripts/companion_world.lua")
 api.init(nil)
-local observation = api.observe({ radius = 12 })
+local observation = api.observe({ radius = 12, tileRadius = 3 })
+assert(#observation.nearbyTiles > 0 and #observation.nearbyTiles <= 64,
+  "world observation should include a bounded direct tile scan without radialTileQuery")
+assert(type(observation.resourceReadiness) == "table",
+  "LLM observation should expose mining/resource readiness")
 assert(#observation.objects == 6, "should report nearby objects")
 assert(observation.objects[1].name == "woodenchest", "should report object name")
 assert(observation.objects[1].interaction.adapters.container == true, "chest should be identified as a container")
