@@ -5,6 +5,7 @@ on:
     branches:
       - feature/v0.4.1-task-runtime
       - feature/v0.4.2-item-collection
+      - feature/v0.4.3-item-approach
   pull_request:
     branches:
       - main
@@ -25,3 +26,4 @@ jobs:
           lua5.4 tests/autonomy_stability_mock.lua
           lua5.4 tests/task_runtime_mock.lua
           lua5.4 tests/sensor_hysteresis_mock.lua
+          lua5.4 tests/collect_item_approach_mock.lua
