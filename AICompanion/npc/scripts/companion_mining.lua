@@ -6,7 +6,7 @@
 
 local Mining = {}
 
-local DEFAULT_REACH = 2.5 -- close-range limit; navigation brings the NPC beside the tile
+local DEFAULT_REACH = 5.0 -- practical NPC mining reach after grounded pathfinding; measured to tile center
 local DEFAULT_DAMAGE_TYPE = "blockish"
 local DEFAULT_LAYER = "foreground"
 local TARGET_EPSILON = 0.15
@@ -402,6 +402,11 @@ function Mining.isInReach()
     local dx, dy = center[1] - position[1], center[2] - position[2]
     distance = math.sqrt(dx * dx + dy * dy)
   end
+  log("REACH CHECK | kind=" .. tostring(state.target.kind or "tile") ..
+    " | npc=" .. string.format("%.2f,%.2f", position[1], position[2]) ..
+    " | target=" .. string.format("%.2f,%.2f", center[1], center[2]) ..
+    " | distance=" .. string.format("%.2f", distance) ..
+    " | limit=" .. tostring(DEFAULT_REACH))
   return distance <= DEFAULT_REACH, distance
 end
 
@@ -615,7 +620,10 @@ function Mining.update(dt)
 
   if distance > DEFAULT_REACH then
     if state.lastStatus ~= "out of reach" then
-      log("TARGET OUT OF REACH | distance=" .. string.format("%.2f", distance))
+      log("TARGET OUT OF REACH | npc=" .. string.format("%.2f,%.2f", position[1], position[2]) ..
+        " | target=" .. string.format("%.2f,%.2f", center[1], center[2]) ..
+        " | distance=" .. string.format("%.2f", distance) ..
+        " | limit=" .. tostring(DEFAULT_REACH))
       state.lastStatus = "out of reach"
     end
     state.timer = 0.25
@@ -642,6 +650,12 @@ function Mining.update(dt)
     state.timer = 1.0
     return
   end
+
+  log("TILE DAMAGE REQUEST | tile=" .. target.position[1] .. "," .. target.position[2] ..
+    " | material=" .. tostring(material) ..
+    " | tool=" .. tostring(tool.descriptor.name) ..
+    " | damage=" .. tostring(damage) ..
+    " | harvestLevel=" .. tostring(tool.stats.harvestLevel))
 
   -- Vanilla pickslash uses beamish, while vanilla laser mining uses blockish.
   -- Native miningtool configs do not expose a damage-type field; blockish is
