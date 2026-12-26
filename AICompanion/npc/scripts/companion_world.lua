@@ -1181,7 +1181,12 @@ function WorldInterface.poll(actionId)
     local miningStatus = self.companionWorldMining.getStatus()
     if not miningStatus.active then
       local reason = miningStatus.reason or "finished"
-      if reason == "tile mined" or reason == "plant felled" then
+      -- Reaching an empty tile is a successful terminal state for a mining
+      -- request, even if another game event removed it between acceptance and
+      -- the NPC's next mining tick. Keep attribution separate: only the
+      -- post-damage confirmation is reported as mined=true.
+      local tileCleared = reason == "tile mined" or reason == "tile already empty"
+      if tileCleared or reason == "plant felled" then
         action.status = "completed"
       elseif reason == "cancelled_by_agent" or reason == "stopped by player" or reason == "stopped by command" then
         action.status = "cancelled"
@@ -1191,6 +1196,7 @@ function WorldInterface.poll(actionId)
       action.result = {
         reason = reason,
         mined = reason == "tile mined",
+        targetCleared = tileCleared,
         felled = reason == "plant felled",
         target = action.args
       }
