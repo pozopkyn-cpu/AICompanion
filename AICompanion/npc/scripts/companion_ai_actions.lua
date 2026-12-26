@@ -1,4 +1,4 @@
--- AICompanion action adapters v0.4.0
+-- AICompanion action adapters v0.4.1
 -- Connects only to existing, verified routines. It does not fake movement or combat.
 
 local Actions = {}
@@ -290,6 +290,6 @@ function Actions.update(dt)
   -- The installed pickup routine remains responsible for its own cadence.
 end
 
-Actions.version = "0.4.0"
+Actions.version = "0.4.1"
 CompanionAIActions = Actions
 return Actions
