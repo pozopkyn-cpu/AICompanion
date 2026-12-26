@@ -1,5 +1,5 @@
 -- AICompanion: safe snapshot of nearby players and hostile creatures
--- Version: 0.4.1
+-- Version: 0.4.2
 -- Uses documented Starbound world/entity queries. No movement or combat actions here.
 
 local Context = {}
@@ -284,7 +284,12 @@ local function build(options, memory)
     playerNeedsCompany = options.playerNeedsCompany == true,
     activeTask = options.activeTask == true,
     taskBlocked = options.taskBlocked == true,
-    usefulItemNearby = nearbyItem ~= nil or options.usefulItemNearby == true,
+    -- The legacy pickup executor only confirms drops within three tiles.
+    -- Keep wider sensing for future approach behavior, but do not dispatch a
+    -- pickup action until the drop is actually inside the executor radius.
+    usefulItemNearby = (nearbyItem ~= nil
+      and tonumber(nearbyItem.distance) ~= nil
+      and nearbyItem.distance <= 3.0) or options.usefulItemNearby == true,
     nearbyItem = nearbyItem,
     pointOfInterest = pointOfInterest ~= nil or options.pointOfInterest == true,
     pointOfInterestData = pointOfInterest,
