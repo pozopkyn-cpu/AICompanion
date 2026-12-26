@@ -280,8 +280,10 @@ function Mining.setTarget(position, layer)
   self.companionMining.pathRetryTimer = 0
   self.companionMining.outOfReachElapsed = 0
   self.companionMining.approachSide = nil
+  local initialMaterial = getTargetMaterial(self.companionMining.target)
   log("TARGET SET | " .. self.companionMining.target.position[1] .. "," ..
-    self.companionMining.target.position[2] .. " | " .. layer)
+    self.companionMining.target.position[2] .. " | layer=" .. layer ..
+    " | material=" .. tostring(initialMaterial))
   return true
 end
 
@@ -586,6 +588,14 @@ function Mining.update(dt)
   -- Vanilla pickslash uses beamish, while vanilla laser mining uses blockish.
   -- Native miningtool configs do not expose a damage-type field; blockish is
   -- therefore used as the standard mining damage type for this first pass.
+  log("TILE DAMAGE REQUEST | tile=" .. target.position[1] .. "," .. target.position[2] ..
+    " | layer=" .. tostring(target.layer) ..
+    " | material=" .. tostring(material) ..
+    " | tool=" .. tostring(tool.descriptor.name) ..
+    " | damageType=" .. DEFAULT_DAMAGE_TYPE ..
+    " | damage=" .. tostring(damage) ..
+    " | harvestLevel=" .. tostring(tool.stats.harvestLevel) ..
+    " | source=" .. tostring(entity.id()))
   local ok, damaged = pcall(
     world.damageTiles,
     { target.position },
@@ -598,10 +608,18 @@ function Mining.update(dt)
   )
 
   if not ok then
-    log("DAMAGE CALL FAILED | " .. tostring(damaged))
+    log("TILE DAMAGE RESULT | ok=false | error=" .. tostring(damaged) ..
+      " | tile=" .. target.position[1] .. "," .. target.position[2] ..
+      " | layer=" .. tostring(target.layer))
     state.timer = 1.0
     return
   end
+
+  local materialAfterDamage = getTargetMaterial(target)
+  log("TILE DAMAGE RESULT | ok=true | damaged=" .. tostring(damaged) ..
+    " | materialBefore=" .. tostring(material) ..
+    " | materialAfter=" .. tostring(materialAfterDamage) ..
+    " | tile=" .. target.position[1] .. "," .. target.position[2])
 
   if damaged then
     decrementToolDurability(tool)
@@ -613,16 +631,24 @@ function Mining.update(dt)
   else
     -- A false result can mean the tile cannot be damaged by this tool or the
     -- target has become invalid. Stop rather than repeatedly hitting it.
+    log("TILE DAMAGE REJECTED | tile=" .. target.position[1] .. "," .. target.position[2] ..
+      " | layer=" .. tostring(target.layer) ..
+      " | material=" .. tostring(material) ..
+      " | tool=" .. tostring(tool.descriptor.name) ..
+      " | damageType=" .. DEFAULT_DAMAGE_TYPE ..
+      " | damage=" .. tostring(damage))
     Mining.clearTarget("tile rejected damage")
     return
   end
 
   state.timer = tool.stats.fireTime
 
-  local after = getTargetMaterial(target)
+  local after = materialAfterDamage
   if after == false then
     Mining.clearTarget("tile mined")
-    log("TARGET MINED | " .. tostring(material))
+    log("TILE MINED | material=" .. tostring(material) ..
+      " | tool=" .. tostring(tool.descriptor.name) ..
+      " | hits=1_or_more")
   end
 end
 
