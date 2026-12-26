@@ -118,7 +118,11 @@ local function findPointOfInterest(center, radius, memory)
   local ok, objectIds = pcall(world.objectQuery, center, radius or 14)
   if not ok or type(objectIds) ~= "table" then return nil end
 
+  local best = nil
+  local checked = 0
   for _, objectId in ipairs(objectIds) do
+    checked = checked + 1
+    if checked > 32 then break end
     local position = safeCall(world, "entityPosition", objectId)
     local name = safeCall(world, "entityName", objectId)
     if type(position) == "table" and type(name) == "string" and name ~= "" then
@@ -128,8 +132,8 @@ local function findPointOfInterest(center, radius, memory)
         local keyName = string.sub(name, 1, 32)
         local key = "poi:" .. keyName .. ":" .. tostring(tileX) .. ":" .. tostring(tileY)
         local known = memory and type(memory.getFact) == "function" and memory.getFact(key) ~= nil
-        if not known then
-          return {
+        if not known and (not best or distance < best.distance) then
+          best = {
             entityId = objectId,
             name = name,
             key = key,
@@ -140,7 +144,7 @@ local function findPointOfInterest(center, radius, memory)
       end
     end
   end
-  return nil
+  return best
 end
 
 local function build(options, memory)
