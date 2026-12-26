@@ -4,7 +4,8 @@
 
 local Context = {}
 
-require "/npc/scripts/companion_resource_planner.lua"
+-- Loaded by companion_ai_integration.lua before this context module.
+-- Keep this optional so isolated Lua mocks can run without Starbound's require path.
 local resourcePlanner = CompanionResourcePlanner
 local UPDATE_INTERVAL = 1.0
 local elapsed = 0
