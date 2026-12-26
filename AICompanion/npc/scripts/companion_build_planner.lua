@@ -102,7 +102,7 @@ function Planner.getStatus()
   return data and copy(data.active) or nil
 end
 
-function Planner.confirmStep(stepIndex, observedMaterial)
+function Planner.confirmStep(stepIndex)
   local data = store()
   local plan = data and data.active
   if not plan then return false, "no_active_build_plan" end
@@ -113,7 +113,13 @@ function Planner.confirmStep(stepIndex, observedMaterial)
   if index ~= plan.currentStep then return false, "unexpected_step_index" end
   local step = plan.steps[index]
   if not step then return false, "step_not_found" end
-  if observedMaterial ~= step.material then return false, "placed_material_not_confirmed" end
+  if type(world) ~= "table" or type(world.material) ~= "function" then
+    return false, "material_observation_unavailable"
+  end
+  local ok, observedMaterial = pcall(world.material, step.position, step.layer)
+  if not ok or observedMaterial ~= step.material then
+    return false, "placed_material_not_confirmed"
+  end
 
   step.status = "completed"
   plan.completed = plan.completed + 1
