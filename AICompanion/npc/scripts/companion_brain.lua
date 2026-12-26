@@ -1,5 +1,5 @@
 -- AICompanion: central autonomous decision coordinator
--- Version: 0.3.0
+-- Version: 0.3.1
 -- The brain chooses and tracks goals; concrete game actions are delegated to adapters.
 
 local Brain = {}
@@ -20,7 +20,9 @@ local state = {
   lastDispatchIntent = nil,
   decisionDiagnosticElapsed = 0,
   nextDispatchAt = 0,
-  dispatchRetryDelay = 3.0
+  dispatchRetryDelay = 3.0,
+  unavailableIntents = {},
+  intentCooldowns = {}
 }
 
 local function currentNpcId(context)
@@ -74,6 +76,17 @@ end
 
 local function dispatchGoal(decision, context)
   local intent = decision and decision.intent
+  if intent == "idle" then
+    state.lastActionResult = {
+      intent = intent,
+      status = "idle",
+      detail = tostring(decision.reason or "no_higher_priority_goal"),
+      confirmed = true
+    }
+    state.lastDispatchIntent = intent
+    state.nextDispatchAt = math.huge
+    return true
+  end
   local callback = intent and registeredActions[intent]
   if type(callback) ~= "function" then
     state.lastActionResult = {
@@ -82,10 +95,11 @@ local function dispatchGoal(decision, context)
       detail = "adapter_not_registered",
       confirmed = false
     }
-    -- Leave this unset so a later adapter registration can start this same intent.
+    -- Keep unsupported goals out of the scorer until an adapter is registered.
     state.lastDispatchIntent = intent
-    state.nextDispatchAt = state.elapsed + 5.0
-    logInfo("NO_ACTION_ADAPTER | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | intention selected, execution not connected; retry in 5s")
+    state.unavailableIntents[intent] = true
+    state.nextDispatchAt = 0
+    logInfo("NO_ACTION_ADAPTER | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | execution disabled until an adapter is registered")
     return false
   end
 
@@ -104,15 +118,17 @@ local function dispatchGoal(decision, context)
       state.currentGoalStarted = false
       state.activeIntent = nil
     end
+    local retryDelay = tostring(detail or ""):find("speech_cooldown", 1, true) and 25.0 or state.dispatchRetryDelay
+    state.intentCooldowns[intent] = state.elapsed + retryDelay
     state.lastActionResult = {
       intent = intent,
       status = "adapter_rejected",
       detail = tostring(detail or "adapter_rejected"),
       confirmed = false,
-      retryAt = state.elapsed + state.dispatchRetryDelay
+      retryAt = state.elapsed + retryDelay
     }
-    state.nextDispatchAt = state.elapsed + state.dispatchRetryDelay
-    logInfo("ACTION_ADAPTER_REJECTED | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | " .. tostring(detail) .. " | retryIn=" .. tostring(state.dispatchRetryDelay))
+    state.nextDispatchAt = state.elapsed + retryDelay
+    logInfo("ACTION_ADAPTER_REJECTED | npcId=" .. currentNpcId(context) .. " | " .. tostring(intent) .. " | " .. tostring(detail) .. " | retryIn=" .. tostring(retryDelay))
     return false
   end
 
@@ -148,15 +164,17 @@ function Brain.init(memoryModule, personalityModule, goalsModule)
   state.lastDispatchIntent = nil
   state.decisionDiagnosticElapsed = 0
   state.nextDispatchAt = 0
+  state.unavailableIntents = {}
+  state.intentCooldowns = {}
   state.initialized = goals ~= nil and type(goals.evaluate) == "function"
 
   if state.initialized then
-    recordEvent("brain_initialized", { version = "0.3.0" }, 1)
+    recordEvent("brain_initialized", { version = "0.3.1" }, 1)
   end
 
   if personality and type(personality.getProfileSummary) == "function" then
     local profile = personality.getProfileSummary()
-    logInfo("READY | version=0.3.0 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
+    logInfo("READY | version=0.3.1 | npcId=" .. currentNpcId(nil) .. " | dominantTrait=" .. tostring(profile.dominantTrait or "unknown"))
   end
   return state.initialized
 end
@@ -166,6 +184,7 @@ function Brain.setActions(actions)
   registeredCancels = {}
   state.lastDispatchIntent = nil
   state.nextDispatchAt = 0
+  state.unavailableIntents = {}
   if type(actions) ~= "table" then return true end
   for intent, entry in pairs(actions) do
     if type(intent) == "string" then
@@ -183,6 +202,8 @@ end
 function Brain.registerAction(intent, callback, cancelCallback)
   if type(intent) ~= "string" or type(callback) ~= "function" then return false end
   registeredActions[intent] = callback
+  state.unavailableIntents[intent] = nil
+  state.intentCooldowns[intent] = nil
   if type(cancelCallback) == "function" then registeredCancels[intent] = cancelCallback end
   if not state.currentGoalStarted and state.lastDecision and state.lastDecision.intent == intent then
     state.lastDispatchIntent = nil
@@ -214,7 +235,8 @@ function Brain.rememberPlayerInteraction(identity, interaction, details, aggress
       helped_player = "player_helped",
       protected_player = "protected_player",
       attacked_companion = "player_attacked",
-      abandoned_companion = "abandoned_by_player"
+      abandoned_companion = "abandoned_by_player",
+      interacted = "player_interaction"
     }
     local eventName = eventMap[interaction]
     if eventName then personality.applyExperience(eventName, 1) end
@@ -253,6 +275,14 @@ function Brain.completeGoal(success, outcome, details)
     if type(details.learningEvent) == "string" then
       personality.applyExperience(details.learningEvent, 1)
     end
+  end
+
+  if success == true and intent == "socialize" then
+    -- Match the dialogue adapter's cooldown: do not immediately choose
+    -- the same social goal again while speech is intentionally suppressed.
+    state.intentCooldowns[intent] = state.elapsed + 25.0
+  elseif success ~= true then
+    state.intentCooldowns[intent] = state.elapsed + state.dispatchRetryDelay
   end
 
   state.lastActionResult = {
@@ -312,7 +342,19 @@ function Brain.update(dt, context, actions)
   end
 
   context = type(context) == "table" and context or {}
-  local evaluated = goals.evaluate(context, personality, memory)
+  local goalContext = {}
+  for key, value in pairs(context) do goalContext[key] = value end
+  goalContext.unavailableIntents = state.unavailableIntents
+  goalContext.intentCooldowns = {}
+  for intent, untilAt in pairs(state.intentCooldowns) do
+    local remaining = (tonumber(untilAt) or 0) - state.elapsed
+    if remaining > 0 then
+      goalContext.intentCooldowns[intent] = remaining
+    else
+      state.intentCooldowns[intent] = nil
+    end
+  end
+  local evaluated = goals.evaluate(goalContext, personality, memory)
   local previous = state.lastDecision
   local decision = evaluated
   local changed = previous == nil or previous.intent ~= evaluated.intent
@@ -375,6 +417,6 @@ function Brain.update(dt, context, actions)
   return decision
 end
 
-Brain.version = "0.3.0"
+Brain.version = "0.3.1"
 CompanionBrain = Brain
 return Brain
