@@ -79,7 +79,7 @@ This is a deliberately honest boundary: the game-facing action protocol and seve
 
 The local Brain may emit the internal intent gather_resource. This is not an external World API action. The resource planner scans foreground tiles within a bounded radius and returns only exact whitelisted ore material names. It requires a usable mining tool and delegates execution to the existing CompanionMining module and mining behavior tree. It never selects ordinary terrain, background tiles, plants, objects, or arbitrary modded materials. A protected tile is skipped when the runtime exposes world.isTileProtected.
 
-Manual mining owns the mining controller by default. Brain-owned mining marks its owner as autonomous; the integration layer prevents the two from issuing competing movement/mining requests. The Task Runtime records the ore target and the executor reports success only when the mining module returns tile mined.
+Manual mining owns the mining controller by default. Brain-owned mining marks its owner as autonomous; the integration layer prevents the two from issuing competing movement/mining requests. The Task Runtime records the ore target, updates approaching/mining stages, and the executor reports success only when the mining module returns tile mined. A failed target is temporarily excluded from selection to prevent repeated pathfinding loops.
 
 ### Construction blueprint actions
 
