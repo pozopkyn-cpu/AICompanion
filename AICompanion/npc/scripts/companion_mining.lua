@@ -277,7 +277,7 @@ function Mining.init()
     pathRetryTimer = 0,
     outOfReachElapsed = 0
   }
-  log("MODULE INITIALIZED | explicit-target mode | v0.3.7")
+  log("MODULE INITIALIZED | explicit-target mode | v0.5.1")
 end
 
 function Mining.setTarget(position, layer, owner)
