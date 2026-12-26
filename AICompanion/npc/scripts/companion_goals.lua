@@ -152,17 +152,6 @@ function Goals.evaluate(context, personality, memory)
       addCandidate(candidates, "socialize",
         18 + desires.companionship * 0.30 + distanceBonus,
         "player_is_nearby", 0.15)
-      -- Follow only after a meaningful separation. The action adapter uses a
-      -- lower completion threshold, creating hysteresis instead of a 7-9 tile
-      -- band that can repeatedly start and stop movement.
-      if context.playerNeedsCompany == true or (playerDistance and playerDistance > 12) then
-        local followDistanceBonus = playerDistance and clamp((playerDistance - 10) * 0.65, 0, 12) or 0
-        addCandidate(candidates, "stay_near_player",
-          31 + loyalty * 0.24 - independence * 0.10
-            + math.max(0, relationshipScore) * 0.8 + followDistanceBonus,
-          context.playerNeedsCompany and "player_may_need_company" or "player_is_far_away",
-          0.25)
-      end
     end
   end
 
@@ -189,7 +178,7 @@ function Goals.evaluate(context, personality, memory)
     if mood == "curious" and (candidate.intent == "explore" or candidate.intent == "investigate") then
       candidate.score = candidate.score + 9 * moodWeight
     elseif (mood == "happy" or mood == "grateful" or mood == "lonely")
-      and (candidate.intent == "socialize" or candidate.intent == "stay_near_player") then
+      and (candidate.intent == "socialize" ) then
       candidate.score = candidate.score + 8 * moodWeight
     elseif mood == "wary" and (candidate.intent == "keep_distance" or candidate.intent == "evade_threat") then
       candidate.score = candidate.score + 8 * moodWeight
