@@ -142,7 +142,7 @@ function Goals.evaluate(context, personality, memory)
       "point_of_interest_detected", 0.2)
   end
 
-  if context.playerVisible == true then
+  if context.manualActionActive ~= true and context.playerVisible == true then
     local distanceBonus = playerDistance and clamp((12 - playerDistance) * 0.7, -5, 7) or 0
     if relationship == "hostile" or relationship == "angry" then
       addCandidate(candidates, "keep_distance",
@@ -171,7 +171,7 @@ function Goals.evaluate(context, personality, memory)
   -- successful player query confirms nobody is within the sensor radius.
   local noNearbyPlayers = context.sensorPlayerQueryOk == true
     and (tonumber(context.sensorPlayerCount) or 0) == 0
-  if context.explorationAllowed ~= false and noNearbyPlayers then
+  if context.manualActionActive ~= true and context.explorationAllowed ~= false and noNearbyPlayers then
     addCandidate(candidates, "explore",
       18 + desires.discovery * 0.25 + desires.autonomy * 0.24 - caution * threat * 0.15,
       "no_player_detected", 0.1)
