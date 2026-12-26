@@ -1,4 +1,4 @@
--- AICompanion action adapters v0.2.3
+-- AICompanion action adapters v0.4.0
 -- Connects only to existing, verified routines. It does not fake movement or combat.
 
 local Actions = {}
@@ -10,6 +10,7 @@ local speechWrapper = nil
 local previousPickupUpdate = nil
 local pickupWrapped = false
 local SPEECH_COOLDOWN = 25.0
+local lastExploreDirection = 1
 
 local function logInfo(message)
   if type(sb) == "table" and type(sb.logInfo) == "function" then
@@ -216,10 +217,12 @@ local function startNavigation(decision, context)
 
   if intent == "explore" then
     if type(selfPosition) ~= "table" then return false, "companion_position_unavailable" end
-    local direction = math.random(0, 1) == 0 and -1 or 1
+    -- Alternate direction to reduce immediate back-and-forth oscillation.
+    -- This is a bounded excursion, never a player-follow target.
+    lastExploreDirection = -lastExploreDirection
     local distance = math.random(7, 11)
     target = {
-      selfPosition[1] + direction * distance,
+      selfPosition[1] + lastExploreDirection * distance,
       selfPosition[2]
     }
   else
@@ -264,10 +267,14 @@ function Actions.install(brainModule)
 end
 
 function Actions.update(dt)
-  speechCooldown = math.max(0, speechCooldown - math.max(0, tonumber(dt) or 0))
+  local step = math.max(0, tonumber(dt) or 0)
+  speechCooldown = math.max(0, speechCooldown - step)
+  if type(navigation) == "table" and type(navigation.update) == "function" then
+    navigation.update(step)
+  end
   -- The installed pickup routine remains responsible for its own cadence.
 end
 
-Actions.version = "0.3.3"
+Actions.version = "0.4.0"
 CompanionAIActions = Actions
 return Actions
