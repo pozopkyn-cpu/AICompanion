@@ -12,6 +12,7 @@ require "/npc/scripts/companion_goals.lua"
 require "/npc/scripts/companion_brain.lua"
 require "/npc/scripts/companion_ai_context.lua"
 require "/npc/scripts/companion_task_runtime.lua"
+require "/npc/scripts/companion_build_planner.lua"
 require "/npc/scripts/companion_navigation.lua"
 require "/npc/scripts/companion_ai_actions.lua"
 
@@ -41,15 +42,25 @@ local function installAIUpdate()
   update = function(dt)
     previousUpdate(dt)
 
-    local context = aicContext.update(dt, { itemRadius = 8.0, dialogueRange = 12.0 }, aicMemory)
-    -- Diagnostic Bridge mining is a player-directed task with its own
-    -- navigation loop. Do not let autonomous follow/explore issue a second
-    -- movement request while that explicit task is active.
-    context.manualActionActive = type(CompanionMining) == "table"
-      and type(CompanionMining.isActive) == "function"
-      and CompanionMining.isActive() == true
-    aicBrain.update(dt, context)
+    local context = aicContext.update(dt, {
+      itemRadius = 8.0,
+      dialogueRange = 12.0,
+      resourceRadius = 6.0,
+      resourceGatheringEnabled = true
+    }, aicMemory)
+    -- Distinguish player-directed mining from a Brain-owned ore task. The
+    -- two systems must never issue competing movement or mining requests.
+    local miningStatus = type(CompanionMining) == "table"
+      and type(CompanionMining.getStatus) == "function"
+      and CompanionMining.getStatus() or nil
+    context.manualActionActive = type(miningStatus) == "table"
+      and miningStatus.active == true and miningStatus.owner ~= "autonomous"
+    context.autonomousMiningActive = type(miningStatus) == "table"
+      and miningStatus.active == true and miningStatus.owner == "autonomous"
+    -- Resolve completed asynchronous actions before the Brain scores the next
+    -- intent; otherwise a vanished resource could cancel its own success.
     aicActions.update(dt, context)
+    aicBrain.update(dt, context)
   end
 
   aiUpdateInstalled = true
@@ -71,7 +82,7 @@ function extraInit()
   installAIUpdate()
 
   if type(sb) == "table" and type(sb.logInfo) == "function" then
-    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.4.1 | taskRuntime=" .. tostring(type(CompanionTaskRuntime) == "table"))
+    sb.logInfo("[AICompanion] AI BRAIN INTEGRATED | v0.5.0 | taskRuntime=" .. tostring(type(CompanionTaskRuntime) == "table"))
   end
 end
 
